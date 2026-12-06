@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajClimateBox – Explore Weather. Understand Climate.</title>
+    <meta
+      name="description"
+      content="Explore live weather forecasts, global climate datasets, and 25 scientific environmental calculators on RajClimateBox, part of RajToolBox Network."
+    />
+    <link rel="canonical" href="https://rajclimatebox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#087F8C" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajClimateBox" />
+    <meta property="og:title" content="RajClimateBox – Explore Weather. Understand Climate." />
+    <meta
+      property="og:description"
+      content="Explore live weather forecasts, global climate datasets, and 25 scientific environmental calculators on RajClimateBox, part of RajToolBox Network."
+    />
+    <meta property="og:url" content="https://rajclimatebox.online/" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajClimateBox – Explore Weather. Understand Climate." />
+    <meta
+      name="twitter:description"
+      content="Explore live weather forecasts, global climate datasets, and 25 scientific environmental calculators on RajClimateBox."
+    />
+
+    <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Base WebSite Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajClimateBox",
+        "url": "https://rajclimatebox.online",
+        "description": "Explore live weather, discover climate insights, and calculate environmental impact with 25 online scientific tools.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RajToolBox Network",
+          "founder": {
+            "@type": "Person",
+            "name": "Raj Singh"
+          }
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rajclimatebox.online/all-tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rajclimatebox-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4FAFA] text-[#172C35] dark:bg-[#091D27] dark:text-[#EAF5F6] antialiased selection:bg-[#087F8C]/20 selection:text-[#087F8C] dark:selection:bg-[#65C7A5]/25 dark:selection:text-[#65C7A5]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

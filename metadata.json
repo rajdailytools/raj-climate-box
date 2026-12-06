@@ -1,0 +1,6 @@
+{
+  "name": "RajClimateBox",
+  "description": "Explore Weather. Understand Climate. Live weather intelligence, climate science visualizers, and 25 environmental calculators by RajToolBox Network.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
