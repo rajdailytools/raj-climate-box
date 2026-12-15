@@ -15,6 +15,7 @@ import { ToolRenderer } from '../tools/ToolRenderer';
 import { ToolCard, ToolIcon } from '../components/ToolCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ToolPage() {
@@ -111,8 +112,13 @@ export function ToolPage() {
         <ToolRenderer slug={tool.slug} />
       </section>
 
-      {/* Scientific Reference Grid: Formula + Worked Example */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <AdsterraBanner variant="320x50" slotName="tool-mobile-below-calculator" mobileOnly />
+
+      {/* Documentation & Reference with Desktop Sidebar (160x300) */}
+      <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+        <div className="flex-1 min-w-0 space-y-12">
+          {/* Scientific Reference Grid: Formula + Worked Example */}
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-3.5">
           <div className="flex items-center gap-2 text-[#087F8C] dark:text-[#65C7A5]">
             <FlaskConical className="w-4 h-4" aria-hidden="true" />
@@ -229,7 +235,14 @@ export function ToolPage() {
             );
           })}
         </div>
-      </section>
+          </section>
+        </div>
+
+        {/* Desktop Sidebar (160x300) alongside reference & FAQ documentation */}
+        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+          <AdsterraBanner variant="160x300" slotName="tool-desktop-sidebar" desktopOnly />
+        </div>
+      </div>
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (

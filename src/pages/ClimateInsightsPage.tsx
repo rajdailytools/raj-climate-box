@@ -16,6 +16,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { SITE_MEDIA } from '../assets/media';
 import { ResilientImage } from '../components/ResilientImage';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import {
   CLIMATE_DATA_CITATIONS,
   IPCC_SEA_LEVEL_PROJECTIONS,
@@ -74,8 +76,12 @@ export function ClimateInsightsPage() {
         ))}
       </section>
 
-      {/* Three Interactive Charts */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <AdsterraBanner variant="320x50" slotName="climate-insights-mobile" mobileOnly />
+
+      <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+        <div className="flex-1 min-w-0 space-y-12">
+          {/* Three Interactive Charts */}
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
@@ -173,10 +179,12 @@ export function ClimateInsightsPage() {
             </div>
           </div>
         </div>
-      </section>
+          </section>
 
-      {/* Editorial Climate Briefings */}
-      <section className="space-y-6">
+          <AdsterraBanner variant="300x250" slotName="climate-insights-mid" />
+
+          {/* Editorial Climate Briefings */}
+          <section className="space-y-6">
         <h2 className="text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">Scientific Briefings</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
@@ -217,7 +225,16 @@ export function ClimateInsightsPage() {
             </article>
           ))}
         </div>
-      </section>
+          </section>
+
+          <AdsterraNativeBanner slotName="climate-insights-native" />
+        </div>
+
+        {/* Tall Desktop Sidebar (160x600) alongside long-form charts & scientific briefings */}
+        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+          <AdsterraBanner variant="160x600" slotName="climate-insights-desktop-sidebar" desktopOnly />
+        </div>
+      </div>
     </div>
   );
 }

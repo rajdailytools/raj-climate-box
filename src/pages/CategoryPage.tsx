@@ -7,6 +7,7 @@ import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { CATEGORY_PAGES, getCategoryPageBySlug, SITE_ORIGIN } from '../seo/siteRoutes';
 import { getToolsByCategory } from '../tools/toolsCatalog';
 import { getPublishedArticles } from '../data/climateArticles';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { NotFoundPage } from './NotFoundPage';
 
 export function CategoryPage() {
@@ -91,15 +92,22 @@ export function CategoryPage() {
         </ul>
       </section>
 
-      {/* Tools Grid */}
+      <AdsterraBanner variant="320x50" slotName="category-mobile" mobileOnly />
+
+      {/* Tools Grid with Desktop Sidebar */}
       <section className="space-y-5">
         <h2 className="text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
           All {category.name}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {tools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
+        <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+          <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {tools.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} />
+            ))}
+          </div>
+          <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+            <AdsterraBanner variant="160x300" slotName="category-desktop-sidebar" desktopOnly />
+          </div>
         </div>
       </section>
 

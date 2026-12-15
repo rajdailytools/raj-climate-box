@@ -29,6 +29,8 @@ import { ResilientImage } from '../components/ResilientImage';
 import { LiveWeatherDashboard } from '../components/LiveWeatherDashboard';
 import { GlobalClimateMap } from '../components/GlobalClimateMap';
 import { ToolCard } from '../components/ToolCard';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { useWeather, formatTemp, formatWind } from '../hooks/useWeather';
 import { useSeo } from '../hooks/useSeo';
 import { DEFAULT_LOCATIONS } from '../services/weatherApi';
@@ -413,6 +415,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraBanner variant="320x50" slotName="homepage-mobile-mid" mobileOnly />
+      </div>
+
       {/* SECTION 6: EXPLORE TOOLS BY CATEGORY */}
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -786,6 +792,11 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Editorial Native Ad Placement between Latest Climate Articles and FAQ */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdsterraNativeBanner slotName="homepage-articles-native" />
+      </div>
 
       {/* SECTION 13: FAQ SECTION */}
       <section>

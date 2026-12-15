@@ -8,6 +8,8 @@ import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { getArticleBySlug, getPublishedArticles } from '../data/climateArticles';
 import { TOOLS_CATALOG } from '../tools/toolsCatalog';
 import { SITE_ORIGIN } from '../seo/siteRoutes';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
+import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
 import { NotFoundPage } from './NotFoundPage';
 
 export function GuideDetailPage() {
@@ -64,73 +66,89 @@ export function GuideDetailPage() {
   const otherGuides = getPublishedArticles().filter((a) => a.slug !== article.slug).slice(0, 3);
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
-      <Breadcrumbs
-        items={[
-          { label: 'Home', to: '/' },
-          { label: 'Weather & Climate Guides', to: '/guides' },
-          { label: article.title },
-        ]}
-      />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+        <article className="flex-1 min-w-0 max-w-5xl space-y-10">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', to: '/' },
+              { label: 'Weather & Climate Guides', to: '/guides' },
+              { label: article.title },
+            ]}
+          />
 
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#556B73] dark:text-[#8DA9B3]">
-          <span className="font-semibold text-[#087F8C] dark:text-[#65C7A5]">{article.category}</span>
-          <span aria-hidden="true">·</span>
-          <span>{article.readTime}</span>
-          <span aria-hidden="true">·</span>
-          <span>Published <time dateTime={article.publishedAt} className="font-data">{article.publishedAt}</time></span>
-          <span aria-hidden="true">·</span>
-          <span>Updated <time dateTime={article.updatedAt} className="font-data">{article.updatedAt}</time></span>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6] leading-tight">
-          {article.title}
-        </h1>
-
-        <p className="text-base sm:text-lg leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
-          {article.excerpt}
-        </p>
-      </header>
-
-      <div className="rounded-2xl overflow-hidden border border-[#DFEBEB] dark:border-[#1E3F4F] bg-[#091D27]">
-        <ResilientImage
-          src={article.image.src}
-          alt={article.image.alt}
-          priority
-          className="w-full aspect-[16/8] object-cover"
-        />
-      </div>
-
-      {/* Article Body */}
-      <div className="p-6 sm:p-9 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-8">
-        {article.sections.map((sec) => (
-          <section key={sec.heading} className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
-              {sec.heading}
-            </h2>
-            {sec.subheading && (
-              <h3 className="text-base font-semibold text-[#087F8C] dark:text-[#65C7A5]">
-                {sec.subheading}
-              </h3>
-            )}
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#556B73] dark:text-[#B3CBD2]">
-              {sec.paragraphs.map((p) => (
-                <p key={p.slice(0, 32)}>{p}</p>
-              ))}
+          <header className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#556B73] dark:text-[#8DA9B3]">
+              <span className="font-semibold text-[#087F8C] dark:text-[#65C7A5]">{article.category}</span>
+              <span aria-hidden="true">·</span>
+              <span>{article.readTime}</span>
+              <span aria-hidden="true">·</span>
+              <span>Published <time dateTime={article.publishedAt} className="font-data">{article.publishedAt}</time></span>
+              <span aria-hidden="true">·</span>
+              <span>Updated <time dateTime={article.updatedAt} className="font-data">{article.updatedAt}</time></span>
             </div>
-          </section>
-        ))}
 
-        <div className="pt-6 border-t border-[#EDF5F5] dark:border-[#183847] flex items-start gap-2.5 text-xs text-[#556B73] dark:text-[#8DA9B3]">
-          <Database className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] shrink-0 mt-0.5" aria-hidden="true" />
-          <p>
-            <strong className="text-[#172C35] dark:text-[#EAF5F6]">References & Data Sources:</strong> {article.dataSources}
-          </p>
-        </div>
-      </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6] leading-tight">
+              {article.title}
+            </h1>
 
-      {/* Related Interactive Tools */}
+            <p className="text-base sm:text-lg leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+              {article.excerpt}
+            </p>
+          </header>
+
+          <div className="rounded-2xl overflow-hidden border border-[#DFEBEB] dark:border-[#1E3F4F] bg-[#091D27]">
+            <ResilientImage
+              src={article.image.src}
+              alt={article.image.alt}
+              priority
+              className="w-full aspect-[16/8] object-cover"
+            />
+          </div>
+
+          <AdsterraBanner variant="320x50" slotName="guide-mobile-top" mobileOnly />
+
+          {/* Article Body */}
+          <div className="p-6 sm:p-9 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-8">
+            {article.sections.map((sec, index) => (
+              <React.Fragment key={sec.heading}>
+                <section className="space-y-3">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
+                    {sec.heading}
+                  </h2>
+                  {sec.subheading && (
+                    <h3 className="text-base font-semibold text-[#087F8C] dark:text-[#65C7A5]">
+                      {sec.subheading}
+                    </h3>
+                  )}
+                  <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#556B73] dark:text-[#B3CBD2]">
+                    {sec.paragraphs.map((p) => (
+                      <p key={p.slice(0, 32)}>{p}</p>
+                    ))}
+                  </div>
+                </section>
+                {index === 0 && (
+                  <AdsterraBanner
+                    variant="300x250"
+                    slotName="guide-in-article"
+                    className="py-2"
+                  />
+                )}
+              </React.Fragment>
+            ))}
+
+            <div className="pt-6 border-t border-[#EDF5F5] dark:border-[#183847] flex items-start gap-2.5 text-xs text-[#556B73] dark:text-[#8DA9B3]">
+              <Database className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] shrink-0 mt-0.5" aria-hidden="true" />
+              <p>
+                <strong className="text-[#172C35] dark:text-[#EAF5F6]">References & Data Sources:</strong> {article.dataSources}
+              </p>
+            </div>
+          </div>
+
+          {/* Native Banner between informational article content and related tools */}
+          <AdsterraNativeBanner slotName="guide-detail-native" />
+
+          {/* Related Interactive Tools */}
       {relatedTools.length > 0 && (
         <section className="space-y-5">
           <h2 className="text-xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
@@ -165,7 +183,14 @@ export function GuideDetailPage() {
             </Link>
           ))}
         </div>
-      </section>
-    </article>
+          </section>
+        </article>
+
+        {/* Tall Desktop Sidebar (160x600) — only renders on xl viewports with ample vertical height */}
+        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+          <AdsterraBanner variant="160x600" slotName="guide-desktop-sidebar" desktopOnly />
+        </div>
+      </div>
+    </div>
   );
 }

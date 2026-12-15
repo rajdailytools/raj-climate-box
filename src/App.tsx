@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './hooks/useTheme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { AdNetworkManager } from './components/ads/AdNetworkManager';
 import { HomePage } from './pages/HomePage';
 
 const ToolPage = lazy(() => import('./pages/ToolPage').then((m) => ({ default: m.ToolPage })));
@@ -48,6 +49,7 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <AdNetworkManager />
         <div className="min-h-screen flex flex-col bg-[#F4FAFA] text-[#172C35] dark:bg-[#091D27] dark:text-[#EAF5F6] transition-colors duration-200">
           <Header />
           <main className="flex-1">

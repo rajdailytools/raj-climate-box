@@ -10,6 +10,7 @@ import {
 } from '../tools/toolsCatalog';
 import { CATEGORY_PAGES } from '../seo/siteRoutes';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 
 type FilterTab = 'all' | 'popular' | ToolCategoryId;
 
@@ -143,33 +144,43 @@ export function AllToolsPage() {
         </div>
       </div>
 
-      {/* Results Grid or Empty State */}
-      {filteredTools.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] text-center space-y-3">
-          <h2 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">
-            No matching tools found
-          </h2>
-          <p className="text-sm text-[#556B73] dark:text-[#9BB5BF] max-w-md mx-auto">
-            No tools matched “{query}” in the selected category. Reset your filters to browse all 25 climate and weather tools.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery('');
-              handleTabChange('all');
-            }}
-            className="mt-2 px-5 py-2.5 rounded-xl bg-[#087F8C] text-white text-sm font-semibold hover:bg-[#066873] cursor-pointer"
-          >
-            Reset Filters
-          </button>
+      <AdsterraBanner variant="320x50" slotName="all-tools-mobile" mobileOnly />
+
+      {/* Results Grid or Empty State with Desktop Sidebar */}
+      <div className="flex flex-col xl:flex-row xl:items-start gap-8">
+        <div className="flex-1 min-w-0">
+          {filteredTools.length === 0 ? (
+            <div className="p-12 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] text-center space-y-3">
+              <h2 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">
+                No matching tools found
+              </h2>
+              <p className="text-sm text-[#556B73] dark:text-[#9BB5BF] max-w-md mx-auto">
+                No tools matched “{query}” in the selected category. Reset your filters to browse all 25 climate and weather tools.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  handleTabChange('all');
+                }}
+                className="mt-2 px-5 py-2.5 rounded-xl bg-[#087F8C] text-white text-sm font-semibold hover:bg-[#066873] cursor-pointer"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredTools.map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filteredTools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} />
-          ))}
+
+        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+          <AdsterraBanner variant="160x300" slotName="all-tools-desktop-sidebar" desktopOnly />
         </div>
-      )}
+      </div>
     </div>
   );
 }

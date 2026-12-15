@@ -6,6 +6,7 @@ import { ResilientImage } from '../components/ResilientImage';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { getPublishedArticles } from '../data/climateArticles';
 import { SITE_ORIGIN } from '../seo/siteRoutes';
+import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 
 export function GuidesIndexPage() {
   const articles = useMemo(() => getPublishedArticles(), []);
@@ -81,6 +82,8 @@ export function GuidesIndexPage() {
         ))}
       </div>
 
+      <AdsterraBanner variant="320x50" slotName="guides-index-mobile" mobileOnly />
+
       {/* Articles Grid */}
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {visible.map((article) => (
@@ -124,6 +127,8 @@ export function GuidesIndexPage() {
           </article>
         ))}
       </section>
+
+      <AdsterraBanner variant="300x250" slotName="guides-index-bottom" className="pt-2" />
     </div>
   );
 }
