@@ -48,14 +48,17 @@ export function Footer() {
 
           {/* Platform & Legal */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-sm font-semibold text-[#172C35] dark:text-[#EAF5F6]">Platform</h3>
+            <h3 className="text-sm font-semibold text-[#172C35] dark:text-[#EAF5F6]">Platform & Sitemap</h3>
             <ul className="space-y-2 text-sm text-[#556B73] dark:text-[#9BB5BF]">
               <li><Link to="/climate-insights" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Climate Insights</Link></li>
-              <li><Link to="/about" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">About RajClimateBox</Link></li>
-              <li><Link to="/contact" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Contact</Link></li>
+              <li><Link to="/guides" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Climate & Weather Guides</Link></li>
+              <li><Link to="/about" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">About Us</Link></li>
+              <li><Link to="/contact" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Contact Us</Link></li>
               <li><Link to="/privacy-policy" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms-and-conditions" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Terms & Conditions</Link></li>
               <li><Link to="/disclaimer" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">Scientific Disclaimer</Link></li>
+              <li><Link to="/sitemap" className="font-medium text-[#087F8C] dark:text-[#65C7A5] hover:underline">HTML Sitemap</Link></li>
+              <li><a href="/sitemap.xml" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors">XML Sitemap</a></li>
             </ul>
           </div>
         </div>

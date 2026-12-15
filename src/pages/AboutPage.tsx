@@ -1,20 +1,33 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Database, Globe2, ShieldCheck } from 'lucide-react';
-import { useSeo } from '../hooks/useSeo';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { SITE_MEDIA } from '../assets/media';
 import { ResilientImage } from '../components/ResilientImage';
 
 export function AboutPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'About Us', path: '/about' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'About RajClimateBox – Mission & Founder | RajToolBox Network',
     description:
       'Learn about RajClimateBox, founded by Raj Singh as part of the RajToolBox Network to make weather intelligence, climate datasets, and environmental calculators accessible to everyone.',
     canonicalPath: '/about',
+    jsonLd,
   });
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
+
       <header className="space-y-4">
         <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">
           About RajClimateBox · Part of RajToolBox Network

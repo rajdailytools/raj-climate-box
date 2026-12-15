@@ -10,7 +10,8 @@ const NAV_ITEMS = [
   { label: 'Live Weather', to: '/tools/live-weather' },
   { label: 'Climate Tools', to: '/all-tools' },
   { label: 'Climate Insights', to: '/climate-insights' },
-  { label: 'Environment', to: '/all-tools?category=environment' },
+  { label: 'Guides', to: '/guides' },
+  { label: 'Environment', to: '/category/environmental-calculators' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
@@ -55,28 +56,22 @@ export function Header() {
 
           {/* Zone 2: Clean Single-Line Navigation */}
           <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-6">
-            {NAV_ITEMS.map((item) => {
-              const isEnv = item.to.includes('category=environment');
-              return (
-                <NavLink
-                  key={item.label}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) => {
-                    const active = isEnv
-                      ? location.pathname === '/all-tools' && location.search.includes('environment')
-                      : isActive && !(item.to === '/all-tools' && location.search.includes('environment'));
-                    return `text-sm font-medium whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 ${
-                      active
-                        ? 'text-[#087F8C] dark:text-[#65C7A5] border-[#087F8C] dark:border-[#65C7A5]'
-                        : 'text-[#556B73] dark:text-[#9BB5BF] border-transparent hover:text-[#172C35] dark:hover:text-[#EAF5F6]'
-                    }`;
-                  }}
-                >
-                  {item.label}
-                </NavLink>
-              );
-            })}
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `text-sm font-medium whitespace-nowrap shrink-0 transition-colors pb-0.5 border-b-2 ${
+                    isActive
+                      ? 'text-[#087F8C] dark:text-[#65C7A5] border-[#087F8C] dark:border-[#65C7A5]'
+                      : 'text-[#556B73] dark:text-[#9BB5BF] border-transparent hover:text-[#172C35] dark:hover:text-[#EAF5F6]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
 
           {/* Zone 3: Utility Controls (Search, Theme, Mobile Menu) */}

@@ -55,7 +55,7 @@ const HOMEPAGE_ARTICLES = [
     excerpt:
       'Surface currents carry enormous thermal energy from equatorial waters toward higher latitudes, moderating coastal winters and fueling monsoon systems.',
     image: SITE_MEDIA.articleOcean,
-    linkTo: '/climate-insights',
+    linkTo: '/guides/ocean-heat-transport-and-weather',
   },
   {
     id: 'solar-grid-shift',
@@ -66,7 +66,7 @@ const HOMEPAGE_ARTICLES = [
     excerpt:
       'Why identical rooftop solar panels produce very different annual kilowatt-hours across latitudes, cloud regimes, and regional electricity grids.',
     image: SITE_MEDIA.articleRenewable,
-    linkTo: '/tools/solar-radiation-calculator',
+    linkTo: '/guides/solar-irradiance-and-grid-carbon-intensity',
   },
   {
     id: 'cryosphere-sea-level',
@@ -77,7 +77,7 @@ const HOMEPAGE_ARTICLES = [
     excerpt:
       'Satellite altimetry since 1993 shows global sea level rising faster each decade as ocean warming and glacier mass loss compound.',
     image: SITE_MEDIA.articleGlacier,
-    linkTo: '/tools/sea-level-rise-explorer',
+    linkTo: '/guides/thermal-expansion-vs-land-ice-sea-level',
   },
 ];
 
@@ -619,7 +619,7 @@ export function HomePage() {
               </p>
             </div>
             <Link
-              to="/all-tools?category=environment"
+              to="/category/environmental-calculators"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline whitespace-nowrap shrink-0"
             >
               <span>All Environmental Tools</span>
@@ -736,10 +736,10 @@ export function HomePage() {
               </h2>
             </div>
             <Link
-              to="/climate-insights"
+              to="/guides"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline whitespace-nowrap shrink-0"
             >
-              <span>Read Climate Insights</span>
+              <span>Browse All Climate Guides</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>

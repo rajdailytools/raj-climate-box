@@ -1,5 +1,6 @@
-import React from 'react';
-import { useSeo } from '../hooks/useSeo';
+import React, { useMemo } from 'react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 
 function LegalShell({
   kicker,
@@ -14,6 +15,7 @@ function LegalShell({
 }) {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: title }]} />
       <header className="space-y-2 border-b border-[#DFEBEB] dark:border-[#1E3F4F] pb-6">
         <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">{kicker}</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">
@@ -31,10 +33,20 @@ function LegalShell({
 }
 
 export function PrivacyPolicyPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Privacy Policy', path: '/privacy-policy' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'Privacy Policy | RajClimateBox',
     description: 'Read how RajClimateBox handles browser preferences, optional geolocation permissions, and third-party weather API requests.',
     canonicalPath: '/privacy-policy',
+    jsonLd,
   });
 
   return (
@@ -68,10 +80,20 @@ export function PrivacyPolicyPage() {
 }
 
 export function TermsPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Terms and Conditions', path: '/terms-and-conditions' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'Terms and Conditions | RajClimateBox',
     description: 'Terms and conditions governing the use of RajClimateBox weather dashboards, climate visualizations, and environmental calculators.',
     canonicalPath: '/terms-and-conditions',
+    jsonLd,
   });
 
   return (
@@ -99,10 +121,20 @@ export function TermsPage() {
 }
 
 export function DisclaimerPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Weather & Environmental Disclaimer', path: '/disclaimer' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'Scientific & Weather Disclaimer | RajClimateBox',
     description: 'Important disclaimer explaining forecast uncertainty, environmental estimate assumptions, and non-emergency use of RajClimateBox tools.',
     canonicalPath: '/disclaimer',
+    jsonLd,
   });
 
   return (

@@ -7,6 +7,7 @@ export function NotFoundPage() {
   useSeo({
     title: 'Page Not Found | RajClimateBox',
     description: 'The page you requested was not found on RajClimateBox. Explore live weather and all 25 climate and environmental tools.',
+    noindex: true,
   });
 
   return (

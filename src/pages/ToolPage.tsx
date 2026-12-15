@@ -4,32 +4,35 @@ import {
   AlertCircle,
   BookOpen,
   ChevronDown,
-  ChevronRight,
   Database,
   FlaskConical,
   HelpCircle,
   ListChecks,
 } from 'lucide-react';
 import { getToolBySlug, TOOLS_CATALOG } from '../tools/toolsCatalog';
+import { getCategoryPageById } from '../seo/siteRoutes';
 import { ToolRenderer } from '../tools/ToolRenderer';
 import { ToolCard, ToolIcon } from '../components/ToolCard';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ToolPage() {
   const { slug } = useParams<{ slug: string }>();
   const tool = slug ? getToolBySlug(slug) : undefined;
+  const categoryPage = tool ? getCategoryPageById(tool.category) : undefined;
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const jsonLd = useMemo(() => {
     if (!tool) return undefined;
+    const catPath = categoryPage ? categoryPage.path : '/all-tools';
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajclimatebox.online/' },
-          { '@type': 'ListItem', position: 2, name: 'All Tools', item: 'https://rajclimatebox.online/all-tools' },
+          { '@type': 'ListItem', position: 2, name: tool.categoryLabel, item: `https://rajclimatebox.online${catPath}` },
           { '@type': 'ListItem', position: 3, name: tool.name, item: `https://rajclimatebox.online${tool.path}` },
         ],
       },
@@ -52,7 +55,7 @@ export function ToolPage() {
         },
       },
     ];
-  }, [tool]);
+  }, [tool, categoryPage]);
 
   useSeo({
     title: tool ? tool.seoTitle : 'Tool Not Found | RajClimateBox',
@@ -60,6 +63,7 @@ export function ToolPage() {
       ? tool.seoDescription
       : 'The requested weather or climate tool could not be found on RajClimateBox.',
     canonicalPath: tool ? tool.path : '/all-tools',
+    noindex: !tool,
     jsonLd,
   });
 
@@ -74,17 +78,13 @@ export function ToolPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#556B73] dark:text-[#8DA9B3]">
-        <Link to="/" className="hover:text-[#087F8C] dark:hover:text-[#65C7A5]">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <Link to={`/all-tools?category=${tool.category}`} className="hover:text-[#087F8C] dark:hover:text-[#65C7A5]">
-          {tool.categoryLabel}
-        </Link>
-        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-semibold text-[#172C35] dark:text-[#EAF5F6]" aria-current="page">
-          {tool.name}
-        </span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: 'Home', to: '/' },
+          { label: tool.categoryLabel, to: categoryPage?.path ?? '/all-tools' },
+          { label: tool.name },
+        ]}
+      />
 
       {/* Tool Header */}
       <header className="space-y-4">

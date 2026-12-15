@@ -4,6 +4,8 @@ export interface SeoConfig {
   title: string;
   description: string;
   canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -19,19 +21,28 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export function useSeo({ title, description, canonicalPath, jsonLd }: SeoConfig) {
+export function useSeo({
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+}: SeoConfig) {
   useEffect(() => {
     document.title = title;
 
-    const path = canonicalPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
-    const canonicalUrl = `${DOMAIN}${path.startsWith('/') ? path : `/${path}`}`;
+    const rawPath = canonicalPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+    const normalizedPath = rawPath === '/' ? '/' : `/${rawPath.replace(/^\/+|\/+$/g, '')}`;
+    const canonicalUrl = `${DOMAIN}${normalizedPath}`;
 
     upsertMeta('name', 'description', description);
+    upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:site_name', 'RajClimateBox');
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', ogType);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
@@ -62,5 +73,21 @@ export function useSeo({ title, description, canonicalPath, jsonLd }: SeoConfig)
       const cleanupScripts = document.querySelectorAll('script[data-rcb-seo="true"]');
       cleanupScripts.forEach((node) => node.remove());
     };
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, ogType, noindex, jsonLd]);
+}
+
+export function buildBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => {
+      const cleanPath = item.path === '/' ? '/' : `/${item.path.replace(/^\/+|\/+$/g, '')}`;
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: `${DOMAIN}${cleanPath}`,
+      };
+    }),
+  };
 }

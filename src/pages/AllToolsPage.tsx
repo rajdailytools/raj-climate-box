@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolCard } from '../components/ToolCard';
 import {
   TOOL_CATEGORIES,
   ToolCategoryId,
   TOOLS_CATALOG,
 } from '../tools/toolsCatalog';
-import { useSeo } from '../hooks/useSeo';
+import { CATEGORY_PAGES } from '../seo/siteRoutes';
+import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 
 type FilterTab = 'all' | 'popular' | ToolCategoryId;
 
@@ -23,11 +25,21 @@ export function AllToolsPage() {
   );
   const [query, setQuery] = useState(initialQuery);
 
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'All Tools', path: '/all-tools' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'All 25 Weather, Climate & Environmental Tools | RajClimateBox',
     description:
       'Browse and search all 25 free online weather checkers, climate data explorers, environmental footprint calculators, and meteorological unit converters on RajClimateBox.',
     canonicalPath: '/all-tools',
+    jsonLd,
   });
 
   const handleTabChange = (next: FilterTab) => {
@@ -55,6 +67,8 @@ export function AllToolsPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All Tools' }]} />
+
       <header className="max-w-3xl space-y-3">
         <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">
           Complete Directory · 25 Tools
@@ -63,7 +77,15 @@ export function AllToolsPage() {
           All Weather, Climate & Environmental Tools
         </h1>
         <p className="text-base text-[#556B73] dark:text-[#9BB5BF] leading-relaxed">
-          Search by tool name, meteorological parameter, or environmental metric. Every tool opens on its own dedicated page with documented formulas and transparent data attribution.
+          Search by tool name, meteorological parameter, or environmental metric. Or browse dedicated category hubs:{' '}
+          {CATEGORY_PAGES.map((cat, idx) => (
+            <React.Fragment key={cat.slug}>
+              {idx > 0 && ' · '}
+              <Link to={cat.path} className="font-medium text-[#087F8C] dark:text-[#65C7A5] hover:underline">
+                {cat.name}
+              </Link>
+            </React.Fragment>
+          ))}.
         </p>
       </header>
 

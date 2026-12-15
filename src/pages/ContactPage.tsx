@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, MapPin } from 'lucide-react';
-import { useSeo } from '../hooks/useSeo';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 
 interface FormState {
   name: string;
@@ -10,11 +11,21 @@ interface FormState {
 }
 
 export function ContactPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Contact Us', path: '/contact' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'Contact RajClimateBox | RajToolBox Network',
     description:
       'Get in touch with RajClimateBox for feedback, formula corrections, tool suggestions, or data source inquiries.',
     canonicalPath: '/contact',
+    jsonLd,
   });
 
   const [form, setForm] = useState<FormState>({
@@ -43,6 +54,8 @@ export function ContactPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
+
       <header className="max-w-2xl space-y-3">
         <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">Contact & Feedback</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">

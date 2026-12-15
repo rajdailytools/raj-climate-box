@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -12,7 +12,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { useSeo } from '../hooks/useSeo';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { SITE_MEDIA } from '../assets/media';
 import { ResilientImage } from '../components/ResilientImage';
 import {
@@ -24,15 +25,27 @@ import {
 } from '../services/climateData';
 
 export function ClimateInsightsPage() {
+  const jsonLd = useMemo(
+    () =>
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Climate Insights', path: '/climate-insights' },
+      ]),
+    []
+  );
+
   useSeo({
     title: 'Climate Insights & Global Data Observatory | RajClimateBox',
     description:
       'Explore verified historical global warming trends (NASA GISTEMP), Mauna Loa atmospheric CO₂ (NOAA), global sea level rise, and IPCC AR6 climate projections.',
     canonicalPath: '/climate-insights',
+    jsonLd,
   });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-14">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Climate Insights' }]} />
+
       <header className="max-w-3xl space-y-3">
         <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">
           Planetary Indicators · Historical Observed Datasets
