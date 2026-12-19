@@ -5,23 +5,40 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-ocean: #087F8C;
-  --color-teal: #12A6A6;
-  --color-emerald-accent: #65C7A5;
+  /* Permanent RajClimateBox Climate Theme Palette */
+  --color-climate-green: #15803D;
+  --color-forest-green: #166534;
+  --color-ocean-blue: #0284C7;
+  --color-sky-cyan: #06B6D4;
+  --color-earth-brown: #92400E;
+  --color-sustainability-lime: #84CC16;
+
+  --color-canvas-light: #F3FAF6;
+  --color-canvas-dark: #0B1712;
+  --color-surface-dark: #12261E;
+  --color-ink: #163326;
+  --color-ink-muted: #4A6B5C;
+  --color-border-light: #D2E7DC;
+  --color-border-dark: #214034;
+
+  /* Legacy alias mappings so existing modules align cleanly with the Climate Green theme */
+  --color-ocean: #15803D;
+  --color-teal: #0284C7;
+  --color-emerald-accent: #84CC16;
   --color-solar: #F5C76B;
-  --color-canvas-light: #F4FAFA;
-  --color-ink: #172C35;
-  --color-ink-muted: #556B73;
-  --color-border-light: #DFEBEB;
-  --color-canvas-dark: #091D27;
-  --color-surface-dark: #102B37;
-  --color-border-dark: #1E3F4F;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    background-color: #F3FAF6;
+    color: #163326;
+  }
+
+  html.dark {
+    background-color: #0B1712;
+    color: #EBF5EF;
   }
 
   body {
@@ -38,7 +55,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #12A6A6;
+    outline: 2px solid #0284C7;
     outline-offset: 2px;
   }
 }

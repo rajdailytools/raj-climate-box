@@ -90,25 +90,25 @@ export function ToolPage() {
       {/* Tool Header */}
       <header className="space-y-4">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#087F8C] to-[#12A6A6] text-white shrink-0">
+          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#15803D] to-[#0284C7] text-white shrink-0">
             <ToolIcon name={tool.icon} className="w-6 h-6" />
           </div>
           <div className="space-y-1.5">
-            <p className="text-xs font-medium text-[#556B73] dark:text-[#8DA9B3]">
+            <p className="text-xs font-medium text-[#4F6B5D] dark:text-[#8AA697]">
               {tool.categoryLabel} · {tool.dataNature}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
               {tool.name}
             </h1>
           </div>
         </div>
-        <p className="text-base leading-relaxed text-[#556B73] dark:text-[#9BB5BF] max-w-3xl">
+        <p className="text-base leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9] max-w-3xl">
           {tool.intro}
         </p>
       </header>
 
       {/* Interactive Tool Workspace */}
-      <section aria-label={`${tool.name} interactive calculator`} className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+      <section aria-label={`${tool.name} interactive calculator`} className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034]">
         <ToolRenderer slug={tool.slug} />
       </section>
 
@@ -119,32 +119,32 @@ export function ToolPage() {
         <div className="flex-1 min-w-0 space-y-12">
           {/* Scientific Reference Grid: Formula + Worked Example */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-3.5">
-          <div className="flex items-center gap-2 text-[#087F8C] dark:text-[#65C7A5]">
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3.5">
+          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
             <FlaskConical className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">
+            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
               Formula Explanation: {tool.formulaTitle}
             </h2>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] font-data text-xs sm:text-sm text-[#087F8C] dark:text-[#65C7A5] overflow-x-auto">
+          <div className="p-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] font-data text-xs sm:text-sm text-[#15803D] dark:text-[#84CC16] overflow-x-auto">
             {tool.formulaExpression}
           </div>
-          <p className="text-sm leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
             {tool.formulaExplanation}
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-3.5">
-          <div className="flex items-center gap-2 text-[#087F8C] dark:text-[#65C7A5]">
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3.5">
+          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
             <BookOpen className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">
+            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
               Example Calculation & How It Works
             </h2>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] leading-relaxed">
+          <div className="p-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] leading-relaxed">
             {tool.exampleCalculation}
           </div>
-          <p className="text-sm leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
             {tool.howItWorks}
           </p>
         </div>
@@ -152,15 +152,15 @@ export function ToolPage() {
 
       {/* How to Use + Assumptions & Data Attribution */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
-          <div className="flex items-center gap-2 text-[#087F8C] dark:text-[#65C7A5]">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
+          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
             <ListChecks className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">How to Use</h2>
+            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">How to Use</h2>
           </div>
-          <ol className="space-y-2.5 text-sm text-[#556B73] dark:text-[#9BB5BF]">
+          <ol className="space-y-2.5 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
             {tool.howToUse.map((step, i) => (
               <li key={step} className="flex items-start gap-3">
-                <span className="font-data text-xs font-bold text-[#087F8C] dark:text-[#65C7A5] mt-0.5 shrink-0">
+                <span className="font-data text-xs font-bold text-[#15803D] dark:text-[#84CC16] mt-0.5 shrink-0">
                   0{i + 1}.
                 </span>
                 <span className="leading-relaxed">{step}</span>
@@ -169,27 +169,27 @@ export function ToolPage() {
           </ol>
         </div>
 
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-[#D99B26] dark:text-[#F5C76B]">
               <AlertCircle className="w-4 h-4" aria-hidden="true" />
-              <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">
+              <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
                 Assumptions & Scientific Limitations
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+            <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
               {tool.assumptionsAndLimitations}
             </p>
           </div>
 
-          <div className="pt-4 border-t border-[#EDF5F5] dark:border-[#183847] space-y-1.5">
-            <div className="flex items-center gap-2 text-[#087F8C] dark:text-[#65C7A5]">
+          <div className="pt-4 border-t border-[#E3F0E8] dark:border-[#1B352A] space-y-1.5">
+            <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
               <Database className="w-4 h-4" aria-hidden="true" />
-              <h3 className="text-sm font-bold text-[#172C35] dark:text-[#EAF5F6]">
+              <h3 className="text-sm font-bold text-[#163326] dark:text-[#E8F4ED]">
                 Data Source Attribution
               </h3>
             </div>
-            <p className="text-xs leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+            <p className="text-xs leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
               {tool.dataSourceAttribution}
             </p>
           </div>
@@ -199,13 +199,13 @@ export function ToolPage() {
       {/* Tool-Specific FAQs */}
       <section className="space-y-4">
         <div className="flex items-center gap-2">
-          <HelpCircle className="w-5 h-5 text-[#087F8C] dark:text-[#65C7A5]" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
+          <HelpCircle className="w-5 h-5 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
+          <h2 className="text-xl font-bold text-[#163326] dark:text-[#E8F4ED]">
             Frequently Asked Questions
           </h2>
         </div>
 
-        <div className="divide-y divide-[#DFEBEB] dark:divide-[#1E3F4F] rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] overflow-hidden">
+        <div className="divide-y divide-[#D2E7DC] dark:divide-[#214034] rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] overflow-hidden">
           {tool.faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -214,20 +214,20 @@ export function ToolPage() {
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F4FAFA] dark:hover:bg-[#143442] transition-colors cursor-pointer"
+                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F3FAF6] dark:hover:bg-[#173227] transition-colors cursor-pointer"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#172C35] dark:text-[#EAF5F6]">
+                  <span className="text-sm sm:text-base font-semibold text-[#163326] dark:text-[#E8F4ED]">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] shrink-0 transition-transform ${
+                    className={`w-4 h-4 text-[#15803D] dark:text-[#84CC16] shrink-0 transition-transform ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
                     {faq.answer}
                   </div>
                 )}
@@ -248,9 +248,9 @@ export function ToolPage() {
       {relatedTools.length > 0 && (
         <section className="space-y-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-[#172C35] dark:text-[#EAF5F6]">Related Climate & Weather Tools</h2>
-            <Link to="/all-tools" className="text-sm font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline">
-              Browse All 25 Tools
+            <h2 className="text-xl font-bold text-[#163326] dark:text-[#E8F4ED]">Related Climate & Weather Tools</h2>
+            <Link to="/all-tools" className="text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline">
+              Browse All {TOOLS_CATALOG.length} Tools
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

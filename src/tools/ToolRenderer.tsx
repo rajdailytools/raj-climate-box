@@ -32,8 +32,38 @@ import {
   WeatherUnitConverterTool,
   WindSpeedConverterTool,
 } from './implementations/UtilityTools';
+import {
+  AbsoluteHumidityCalculatorTool,
+  CelsiusToFahrenheitTool,
+  FahrenheitToCelsiusTool,
+  TemperatureDifferenceCalculatorTool,
+} from './implementations/TemperatureNewTools';
+import {
+  BusinessCarbonFootprintTool,
+  CarCarbonEmissionsTool,
+  DailyTravelEmissionsTool,
+  ElectricityCarbonFootprintTool,
+  ElectricityUsageCalculatorTool,
+  EnergyEfficiencyCalculatorTool,
+  FlightCarbonEmissionsTool,
+  HomeEnergyCostTool,
+  HouseholdCarbonFootprintTool,
+  LedEnergySavingsTool,
+  RenewableEnergyPercentageTool,
+  SolarEnergySavingsTool,
+} from './implementations/CarbonEnergyNewTools';
+import {
+  HouseholdWaterUsageTool,
+  RainfallUnitConverterTool,
+  RainwaterHarvestingTool,
+  RecyclingSavingsTool,
+  TreeCarbonAbsorptionTool,
+  WasteGenerationTool,
+  WaterTankCapacityTool,
+} from './implementations/WaterWasteNewTools';
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
+  // Existing 25 preserved tools
   'live-weather': LiveWeatherTool,
   '7-day-weather-forecast': SevenDayForecastTool,
   'temperature-converter': TemperatureConverterTool,
@@ -59,13 +89,39 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'sunrise-sunset-calculator': SunriseSunsetCalculatorTool,
   'daylight-hours-calculator': DaylightHoursCalculatorTool,
   'weather-unit-converter': WeatherUnitConverterTool,
+
+  // 24 New tools completing the 36-tool Climate & Environment catalogue
+  'celsius-to-fahrenheit': CelsiusToFahrenheitTool,
+  'fahrenheit-to-celsius': FahrenheitToCelsiusTool,
+  'temperature-difference-calculator': TemperatureDifferenceCalculatorTool,
+  'absolute-humidity-calculator': AbsoluteHumidityCalculatorTool,
+  'household-carbon-footprint-calculator': HouseholdCarbonFootprintTool,
+  'car-carbon-emissions-calculator': CarCarbonEmissionsTool,
+  'flight-carbon-emissions-estimator': FlightCarbonEmissionsTool,
+  'electricity-carbon-footprint-calculator': ElectricityCarbonFootprintTool,
+  'daily-travel-emissions-calculator': DailyTravelEmissionsTool,
+  'business-carbon-footprint-estimator': BusinessCarbonFootprintTool,
+  'electricity-usage-calculator': () => <ElectricityUsageCalculatorTool mode="usage" />,
+  'home-energy-cost-calculator': HomeEnergyCostTool,
+  'renewable-energy-percentage-calculator': RenewableEnergyPercentageTool,
+  'solar-energy-savings-calculator': SolarEnergySavingsTool,
+  'energy-efficiency-calculator': EnergyEfficiencyCalculatorTool,
+  'led-energy-savings-calculator': LedEnergySavingsTool,
+  'appliance-electricity-cost-calculator': () => <ElectricityUsageCalculatorTool mode="appliance" />,
+  'household-water-usage-calculator': HouseholdWaterUsageTool,
+  'rainwater-harvesting-calculator': RainwaterHarvestingTool,
+  'water-tank-capacity-calculator': WaterTankCapacityTool,
+  'rainfall-unit-converter': RainfallUnitConverterTool,
+  'waste-generation-calculator': WasteGenerationTool,
+  'recycling-savings-estimator': RecyclingSavingsTool,
+  'tree-carbon-absorption-estimator': TreeCarbonAbsorptionTool,
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {
   const Component = TOOL_COMPONENTS[slug];
   if (!Component) {
     return (
-      <div className="p-6 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#556B73] dark:text-[#9BB5BF]">
+      <div className="p-6 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#4A6B5C] dark:text-[#95B3A4]">
         This tool module is currently unavailable.
       </div>
     );

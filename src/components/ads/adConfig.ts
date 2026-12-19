@@ -97,8 +97,7 @@ export function isAdEligibleRoute(pathname: string): boolean {
     normalized === '/' ||
     normalized === '/all-tools' ||
     normalized === '/climate-insights' ||
-    normalized === '/guides' ||
-    normalized.startsWith('/guides/') ||
+    normalized.startsWith('/country/') ||
     normalized.startsWith('/tools/') ||
     normalized.startsWith('/category/')
   );

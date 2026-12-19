@@ -23,11 +23,11 @@ import { MONTH_LABELS } from '../../services/climateData';
 import { ResultTile } from './WeatherTools';
 
 const inputCls =
-  'w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-data text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-data text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const selectCls =
-  'w-full h-11 px-3 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-medium text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'w-full h-11 px-3 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const resetBtnCls =
-  'inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#DFEBEB] dark:border-[#1E3F4F] bg-white dark:bg-[#091D27] text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] hover:text-[#172C35] dark:hover:text-white cursor-pointer';
+  'inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0B1712] text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] hover:text-[#163326] dark:hover:text-white cursor-pointer';
 
 const SOLAR_PRESETS = [
   { name: 'New Delhi, IN', lat: 28.61, lon: 77.21, tz: 5.5 },
@@ -50,11 +50,11 @@ export function WindSpeedConverterTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-5">
-          <label htmlFor="ws-val" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Wind Speed Value</label>
+          <label htmlFor="ws-val" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Wind Speed Value</label>
           <input id="ws-val" type="number" min="0" step="any" value={val} onChange={(e) => setVal(e.target.value)} className={inputCls} />
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="ws-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Input Unit</label>
+          <label htmlFor="ws-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Input Unit</label>
           <select id="ws-unit" value={unit} onChange={(e) => setUnit(e.target.value as WindUnit)} className={selectCls}>
             <option value="kmh">Kilometers per hour (km/h)</option>
             <option value="ms">Meters per second (m/s)</option>
@@ -70,10 +70,10 @@ export function WindSpeedConverterTool() {
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">
-            Beaufort Wind Force: <strong className="text-[#087F8C] dark:text-[#65C7A5]">Force {res.beaufortNumber} — {res.beaufortLabel}</strong>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">
+            Beaufort Wind Force: <strong className="text-[#15803D] dark:text-[#84CC16]">Force {res.beaufortNumber} — {res.beaufortLabel}</strong>
           </span>
           <CopyResultButton text={copyText} />
         </div>
@@ -108,11 +108,11 @@ export function PressureConverterTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-5">
-          <label htmlFor="pr-val" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Barometric Pressure</label>
+          <label htmlFor="pr-val" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Barometric Pressure</label>
           <input id="pr-val" type="number" min="0" step="any" value={val} onChange={(e) => setVal(e.target.value)} className={inputCls} />
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="pr-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Input Unit</label>
+          <label htmlFor="pr-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Input Unit</label>
           <select id="pr-unit" value={unit} onChange={(e) => setUnit(e.target.value as PressureUnit)} className={selectCls}>
             <option value="hpa">Hectopascals / Millibars (hPa / mbar)</option>
             <option value="inhg">Inches of Mercury (inHg)</option>
@@ -130,9 +130,9 @@ export function PressureConverterTool() {
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#556B73] dark:text-[#8DA9B3]">{synopticNote}</span>
+          <span className="text-xs font-medium text-[#4F6B5D] dark:text-[#8AA697]">{synopticNote}</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -169,7 +169,7 @@ export function SunriseSunsetCalculatorTool() {
             key={p.name}
             type="button"
             onClick={() => { setLat(p.lat); setLon(p.lon); setTz(p.tz); }}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-[#556B73] dark:text-[#9BB5BF] hover:border-[#087F8C] hover:text-[#087F8C] dark:hover:text-[#65C7A5] cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9] hover:border-[#15803D] hover:text-[#15803D] dark:hover:text-[#84CC16] cursor-pointer"
           >
             {p.name}
           </button>
@@ -178,26 +178,26 @@ export function SunriseSunsetCalculatorTool() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
-          <label htmlFor="ss-lat" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Latitude (°)</label>
+          <label htmlFor="ss-lat" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Latitude (°)</label>
           <input id="ss-lat" type="number" step="0.01" min="-89.9" max="89.9" value={lat} onChange={(e) => setLat(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="ss-lon" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Longitude (°)</label>
+          <label htmlFor="ss-lon" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Longitude (°)</label>
           <input id="ss-lon" type="number" step="0.01" min="-180" max="180" value={lon} onChange={(e) => setLon(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="ss-tz" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">UTC Offset (hrs)</label>
+          <label htmlFor="ss-tz" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">UTC Offset (hrs)</label>
           <input id="ss-tz" type="number" step="0.5" min="-12" max="14" value={tz} onChange={(e) => setTz(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="ss-date" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Calendar Date</label>
+          <label htmlFor="ss-date" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Calendar Date</label>
           <input id="ss-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">
             NOAA Astronomical Ephemeris · Solar Declination {res.declinationDeg.toFixed(2)}°
           </span>
           <CopyResultButton text={copyText} />
@@ -251,7 +251,7 @@ export function DaylightHoursCalculatorTool() {
             key={p.label}
             type="button"
             onClick={() => setLat(p.val)}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-[#556B73] dark:text-[#9BB5BF] hover:border-[#087F8C] cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9] hover:border-[#15803D] cursor-pointer"
           >
             {p.label}
           </button>
@@ -260,18 +260,18 @@ export function DaylightHoursCalculatorTool() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="dl-lat" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Latitude (−89° to +89°)</label>
+          <label htmlFor="dl-lat" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Latitude (−89° to +89°)</label>
           <input id="dl-lat" type="number" step="0.1" min="-89" max="89" value={lat} onChange={(e) => setLat(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="dl-date" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Target Date</label>
+          <label htmlFor="dl-date" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Target Date</label>
           <input id="dl-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-5">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">Seasonal Photoperiod Analysis</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">Seasonal Photoperiod Analysis</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -291,9 +291,9 @@ export function DaylightHoursCalculatorTool() {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#71838A" />
-              <YAxis domain={[0, 24]} tick={{ fontSize: 11 }} stroke="#71838A" unit="h" />
-              <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
+              <XAxis dataKey="month" tick={{ fontSize: 11 }} stroke="#6B8778" />
+              <YAxis domain={[0, 24]} tick={{ fontSize: 11 }} stroke="#6B8778" unit="h" />
+              <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
               <Area type="monotone" dataKey="hours" name="Daylight (hours)" stroke="#D99B26" strokeWidth={2.4} fill="url(#rcbDaylightFill)" />
             </AreaChart>
           </ResponsiveContainer>
@@ -413,8 +413,8 @@ export function WeatherUnitConverterTool() {
             onClick={() => handleDomainSwitch(id)}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               domain === id
-                ? 'bg-[#087F8C] text-white'
-                : 'bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-[#556B73] dark:text-[#9BB5BF]'
+                ? 'bg-[#15803D] text-white'
+                : 'bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9]'
             }`}
           >
             {label}
@@ -424,11 +424,11 @@ export function WeatherUnitConverterTool() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="wu-val" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Input Value</label>
+          <label htmlFor="wu-val" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Input Value</label>
           <input id="wu-val" type="number" step="any" value={value} onChange={(e) => setValue(e.target.value)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="wu-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Input Unit</label>
+          <label htmlFor="wu-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Input Unit</label>
           <select id="wu-unit" value={unit} onChange={(e) => setUnit(e.target.value)} className={selectCls}>
             {unitOptions[domain].map((opt) => (
               <option key={opt.id} value={opt.id}>{opt.label}</option>
@@ -437,9 +437,9 @@ export function WeatherUnitConverterTool() {
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3] capitalize">{domain} Equivalents</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697] capitalize">{domain} Equivalents</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">

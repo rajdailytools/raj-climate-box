@@ -49,13 +49,13 @@ export function ClimateInsightsPage() {
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Climate Insights' }]} />
 
       <header className="max-w-3xl space-y-3">
-        <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">
+        <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
           Planetary Indicators · Historical Observed Datasets
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
           Climate Insights & Global Science Observatory
         </h1>
-        <p className="text-base text-[#556B73] dark:text-[#9BB5BF] leading-relaxed">
+        <p className="text-base text-[#4F6B5D] dark:text-[#9DB8A9] leading-relaxed">
           All planetary trend charts below present published historical datasets from NASA GISS, NOAA Global Monitoring Laboratory, CSIRO, and IPCC AR6—clearly distinguished from live weather observations.
         </p>
       </header>
@@ -68,10 +68,10 @@ export function ClimateInsightsPage() {
           { label: 'Global Sea Level Rise', value: '+254 mm', detail: 'Cumulative 1900–2024 · CSIRO/NASA' },
           { label: 'Current Ocean Rise Rate', value: '4.6 mm/yr', detail: 'More than 3× early 20th-century pace' },
         ].map((item) => (
-          <div key={item.label} className="p-5 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F]">
-            <p className="text-xs font-medium text-[#556B73] dark:text-[#8DA9B3]">{item.label}</p>
-            <p className="text-3xl font-bold font-data text-[#087F8C] dark:text-[#65C7A5] mt-1.5">{item.value}</p>
-            <p className="text-xs text-[#556B73] dark:text-[#9BB5BF] mt-1">{item.detail}</p>
+          <div key={item.label} className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034]">
+            <p className="text-xs font-medium text-[#4F6B5D] dark:text-[#8AA697]">{item.label}</p>
+            <p className="text-3xl font-bold font-data text-[#15803D] dark:text-[#84CC16] mt-1.5">{item.value}</p>
+            <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9] mt-1">{item.detail}</p>
           </div>
         ))}
       </section>
@@ -82,13 +82,13 @@ export function ClimateInsightsPage() {
         <div className="flex-1 min-w-0 space-y-12">
           {/* Three Interactive Charts */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">Global Temperature Anomaly (1880–2024)</h2>
-              <p className="text-xs text-[#556B73] dark:text-[#8DA9B3]">{CLIMATE_DATA_CITATIONS.temperature.source}</p>
+              <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">Global Temperature Anomaly (1880–2024)</h2>
+              <p className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">{CLIMATE_DATA_CITATIONS.temperature.source}</p>
             </div>
-            <Link to="/tools/global-temperature-tracker" className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline whitespace-nowrap">
+            <Link to="/tools/global-temperature-tracker" className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap">
               Open Tracker
             </Link>
           </div>
@@ -102,22 +102,22 @@ export function ClimateInsightsPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#71838A" />
-                <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit="°C" />
-                <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
+                <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit="°C" />
+                <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
                 <Area type="monotone" dataKey="anomalyC" name="Annual Anomaly (°C)" stroke="#D99B26" strokeWidth={2.2} fill="url(#insTemp)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">Atmospheric CO₂ Concentration (1960–2024)</h2>
-              <p className="text-xs text-[#556B73] dark:text-[#8DA9B3]">{CLIMATE_DATA_CITATIONS.co2.source}</p>
+              <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">Atmospheric CO₂ Concentration (1960–2024)</h2>
+              <p className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">{CLIMATE_DATA_CITATIONS.co2.source}</p>
             </div>
-            <Link to="/tools/climate-change-explorer" className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline whitespace-nowrap">
+            <Link to="/tools/climate-change-explorer" className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap">
               Open Explorer
             </Link>
           </div>
@@ -126,29 +126,29 @@ export function ClimateInsightsPage() {
               <AreaChart data={NOAA_CO2_SERIES} margin={{ top: 8, right: 12, left: -10, bottom: 0 }}>
                 <defs>
                   <linearGradient id="insCo2" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#12A6A6" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#12A6A6" stopOpacity={0.03} />
+                    <stop offset="5%" stopColor="#0284C7" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#0284C7" stopOpacity={0.03} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#71838A" />
-                <YAxis domain={[310, 435]} tick={{ fontSize: 11 }} stroke="#71838A" unit=" ppm" />
-                <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
-                <Area type="monotone" dataKey="ppm" name="CO₂ (ppm)" stroke="#087F8C" strokeWidth={2.2} fill="url(#insCo2)" />
+                <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                <YAxis domain={[310, 435]} tick={{ fontSize: 11 }} stroke="#6B8778" unit=" ppm" />
+                <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
+                <Area type="monotone" dataKey="ppm" name="CO₂ (ppm)" stroke="#15803D" strokeWidth={2.2} fill="url(#insCo2)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </div>
 
-        <div className="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+        <div className="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h2 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">
+              <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">
                 Observed Sea Level Rise (1900–2024) & IPCC AR6 2100 Pathways
               </h2>
-              <p className="text-xs text-[#556B73] dark:text-[#8DA9B3]">{CLIMATE_DATA_CITATIONS.seaLevel.source}</p>
+              <p className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">{CLIMATE_DATA_CITATIONS.seaLevel.source}</p>
             </div>
-            <Link to="/tools/sea-level-rise-explorer" className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline whitespace-nowrap">
+            <Link to="/tools/sea-level-rise-explorer" className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap">
               Open Sea Level Explorer
             </Link>
           </div>
@@ -157,10 +157,10 @@ export function ClimateInsightsPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={SEA_LEVEL_SERIES} margin={{ top: 8, right: 12, left: -10, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                  <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#71838A" />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit=" mm" />
-                  <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
-                  <Area type="monotone" dataKey="gmslMm" name="Observed GMSL (+mm)" stroke="#087F8C" fill="#12A6A6" fillOpacity={0.22} strokeWidth={2.2} />
+                  <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                  <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit=" mm" />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
+                  <Area type="monotone" dataKey="gmslMm" name="Observed GMSL (+mm)" stroke="#15803D" fill="#0284C7" fillOpacity={0.22} strokeWidth={2.2} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -168,11 +168,11 @@ export function ClimateInsightsPage() {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={IPCC_SEA_LEVEL_PROJECTIONS} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                  <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#71838A" />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit=" m" />
-                  <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
-                  <Line type="monotone" dataKey="ssp119Meters" name="SSP1-1.9 Low (m)" stroke="#65C7A5" strokeWidth={2.2} />
-                  <Line type="monotone" dataKey="ssp245Meters" name="SSP2-4.5 Mid (m)" stroke="#12A6A6" strokeWidth={2.2} />
+                  <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                  <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit=" m" />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
+                  <Line type="monotone" dataKey="ssp119Meters" name="SSP1-1.9 Low (m)" stroke="#84CC16" strokeWidth={2.2} />
+                  <Line type="monotone" dataKey="ssp245Meters" name="SSP2-4.5 Mid (m)" stroke="#0284C7" strokeWidth={2.2} />
                   <Line type="monotone" dataKey="ssp585Meters" name="SSP5-8.5 High (m)" stroke="#F5C76B" strokeWidth={2.2} />
                 </LineChart>
               </ResponsiveContainer>
@@ -185,7 +185,7 @@ export function ClimateInsightsPage() {
 
           {/* Editorial Climate Briefings */}
           <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">Scientific Briefings</h2>
+        <h2 className="text-2xl font-bold text-[#163326] dark:text-[#E8F4ED]">Scientific Briefings</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
@@ -210,14 +210,14 @@ export function ClimateInsightsPage() {
               cta: 'Compare City Climates',
             },
           ].map((card) => (
-            <article key={card.title} className="rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] overflow-hidden flex flex-col">
+            <article key={card.title} className="rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] overflow-hidden flex flex-col">
               <ResilientImage src={card.img.src} alt={card.img.alt} className="w-full aspect-[4/3] object-cover" />
               <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                 <div className="space-y-2">
-                  <h3 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">{card.title}</h3>
-                  <p className="text-sm text-[#556B73] dark:text-[#9BB5BF] leading-relaxed">{card.body}</p>
+                  <h3 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">{card.title}</h3>
+                  <p className="text-sm text-[#4F6B5D] dark:text-[#9DB8A9] leading-relaxed">{card.body}</p>
                 </div>
-                <Link to={card.to} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline">
+                <Link to={card.to} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline">
                   <span>{card.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>

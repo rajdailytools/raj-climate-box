@@ -34,7 +34,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|assets/|src/assets/).*)",
+      "source": "/((?!sitemap\\.xml$|robots\\.txt$|favicon\\.svg$|assets/|src/assets/|api/).*)",
       "destination": "/index.html"
     }
   ]

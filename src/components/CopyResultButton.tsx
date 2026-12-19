@@ -37,16 +37,16 @@ export function CopyResultButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#DFEBEB] dark:border-[#1E3F4F] bg-white dark:bg-[#091D27] text-[#172C35] dark:text-[#EAF5F6] hover:border-[#087F8C] dark:hover:border-[#65C7A5] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
+      className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0B1712] text-[#163326] dark:text-[#E8F4ED] hover:border-[#15803D] dark:hover:border-[#84CC16] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${className}`}
     >
       {copied ? (
         <>
-          <Check className="w-3.5 h-3.5 text-[#087F8C] dark:text-[#65C7A5]" aria-hidden="true" />
+          <Check className="w-3.5 h-3.5 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
           <span>Copied</span>
         </>
       ) : (
         <>
-          <Copy className="w-3.5 h-3.5 text-[#556B73] dark:text-[#9BB5BF]" aria-hidden="true" />
+          <Copy className="w-3.5 h-3.5 text-[#4F6B5D] dark:text-[#9DB8A9]" aria-hidden="true" />
           <span>{label}</span>
         </>
       )}

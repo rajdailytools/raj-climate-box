@@ -13,7 +13,6 @@ function resolveDynamicLastmod(routePath: string, fallbackDate: string): string 
     '/': 'src/pages/HomePage.tsx',
     '/all-tools': 'src/pages/AllToolsPage.tsx',
     '/climate-insights': 'src/pages/ClimateInsightsPage.tsx',
-    '/guides': 'src/data/climateArticles.ts',
     '/sitemap': 'src/pages/HtmlSitemapPage.tsx',
     '/about': 'src/pages/AboutPage.tsx',
     '/contact': 'src/pages/ContactPage.tsx',
@@ -25,7 +24,7 @@ function resolveDynamicLastmod(routePath: string, fallbackDate: string): string 
   let targetRel = fileMap[routePath];
   if (!targetRel && routePath.startsWith('/tools/')) targetRel = 'src/tools/toolsCatalog.ts';
   if (!targetRel && routePath.startsWith('/category/')) targetRel = 'src/seo/siteRoutes.ts';
-  if (!targetRel && routePath.startsWith('/guides/')) targetRel = 'src/data/climateArticles.ts';
+  if (!targetRel && routePath.startsWith('/country/')) targetRel = 'src/data/countries.ts';
 
   if (targetRel) {
     const absPath = path.join(projectRoot, targetRel);

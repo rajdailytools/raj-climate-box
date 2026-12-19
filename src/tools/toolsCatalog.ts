@@ -1,4 +1,11 @@
-export type ToolCategoryId = 'weather' | 'climate' | 'environment' | 'utilities';
+import { NEW_TOOLS_CATALOG } from './newToolsCatalog';
+
+export type ToolCategoryId =
+  | 'temperature'
+  | 'carbon'
+  | 'energy'
+  | 'water'
+  | 'weather-calculators';
 
 export interface ToolFaq {
   question: string;
@@ -20,6 +27,9 @@ export interface ToolDefinition {
   seoDescription: string;
   keywords: string[];
   popular: boolean;
+  recentlyAdded?: boolean;
+  featured?: boolean;
+  countryTags?: string[];
   dataNature: 'Live Meteorological API' | 'Exact Scientific Formula' | 'Historical Observed Dataset' | 'Environmental Estimate Model';
   formulaTitle: string;
   formulaExpression: string;
@@ -35,42 +45,55 @@ export interface ToolDefinition {
 
 export const TOOL_CATEGORIES: Array<{
   id: ToolCategoryId;
+  slug: string;
   name: string;
   shortName: string;
   description: string;
   count: number;
 }> = [
   {
-    id: 'weather',
-    name: 'Weather Tools',
-    shortName: 'Weather',
-    description: 'Live observations, 7-day forecasts, thermal comfort indices, precipitation, and historical archives.',
-    count: 10,
+    id: 'temperature',
+    slug: 'temperature-climate-tools',
+    name: 'Temperature & Climate Tools',
+    shortName: 'Temperature',
+    description: 'Celsius/Fahrenheit converters, temperature difference, heat index, wind chill, dew point, and humidity calculators.',
+    count: 13,
   },
   {
-    id: 'climate',
-    name: 'Climate Tools',
-    shortName: 'Climate',
-    description: 'Global temperature records, atmospheric greenhouse gas trends, sea level projections, and city climate normals.',
-    count: 5,
+    id: 'carbon',
+    slug: 'carbon-footprint-tools',
+    name: 'Carbon Footprint Tools',
+    shortName: 'Carbon',
+    description: 'Personal, household, car, flight, electricity, commute, business, and offset CO₂e estimators with editable factors.',
+    count: 8,
   },
   {
-    id: 'environment',
-    name: 'Environmental Calculators',
-    shortName: 'Environment',
-    description: 'Transparent carbon, water, household energy, solar irradiance, and forestry offset estimators.',
-    count: 5,
+    id: 'energy',
+    slug: 'energy-sustainability-tools',
+    name: 'Energy & Sustainability Tools',
+    shortName: 'Energy',
+    description: 'Energy consumption, home utility cost, renewable share, solar savings, efficiency, LED savings, and appliance calculators.',
+    count: 8,
   },
   {
-    id: 'utilities',
-    name: 'Weather & Science Utilities',
-    shortName: 'Utilities',
-    description: 'Precision converters for wind velocity, barometric pressure, solar ephemeris, daylight hours, and meteorological units.',
-    count: 5,
+    id: 'water',
+    slug: 'water-environment-tools',
+    name: 'Water & Environment Tools',
+    shortName: 'Water & Env',
+    description: 'Water footprint, household usage, rainwater harvesting, tank capacity, waste generation, recycling, and tree carbon tools.',
+    count: 8,
+  },
+  {
+    id: 'weather-calculators',
+    slug: 'weather-climate-calculators',
+    name: 'Climate & Weather Calculators',
+    shortName: 'Weather Calc',
+    description: 'Live weather, 7-day forecasts, wind speed, rainfall, pressure, UV index, solar radiation, daylight, and climate unit converters.',
+    count: 12,
   },
 ];
 
-export const TOOLS_CATALOG: ToolDefinition[] = [
+const EXISTING_TOOLS_CATALOG: ToolDefinition[] = [
   // A. WEATHER TOOLS (1-10)
   {
     id: 1,
@@ -78,8 +101,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/live-weather',
     name: 'Live Weather Checker',
     shortTitle: 'Live Weather',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'CloudSun',
     summary: 'Real-time temperature, feels-like, wind, pressure, UV, visibility, and daylight conditions for any city worldwide.',
     intro: 'Inspect current atmospheric conditions for any global city or GPS coordinate using Open-Meteo meteorological model blends with transparent observation timestamps.',
@@ -113,8 +136,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/7-day-weather-forecast',
     name: '7-Day Weather Forecast',
     shortTitle: '7-Day Forecast',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'CalendarDays',
     summary: 'Multi-day high/low temperature curves, precipitation probability, daily rainfall totals, UV peaks, and wind outlooks.',
     intro: 'Plan ahead with a structured 7-day meteorological outlook displaying daily temperature ranges, rainfall volume, wind maxima, and interactive trend charts.',
@@ -148,8 +171,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/temperature-converter',
     name: 'Temperature Converter',
     shortTitle: 'Temp Converter',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Thermometer',
     summary: 'Convert instantly between Celsius (°C), Fahrenheit (°F), Kelvin (K), and Rankine (°R) with absolute-zero validation.',
     intro: 'Convert temperatures across meteorological, aviation, and thermodynamic scales with exact SI definitions and reference physical benchmarks.',
@@ -181,10 +204,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 4,
     slug: 'humidity-calculator',
     path: '/tools/humidity-calculator',
-    name: 'Humidity Calculator',
-    shortTitle: 'Humidity Calc',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    name: 'Relative Humidity Calculator',
+    shortTitle: 'Relative Humidity',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Droplets',
     summary: 'Compute relative humidity, absolute humidity (g/m³), vapor pressure (hPa), and vapor pressure deficit (VPD).',
     intro: 'Calculate complete atmospheric moisture metrics from air temperature and dew point using the Magnus-Tetens saturation vapor pressure equations.',
@@ -218,8 +241,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/heat-index-calculator',
     name: 'Heat Index Calculator',
     shortTitle: 'Heat Index',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Flame',
     summary: 'Calculate NOAA apparent heat index temperature and outdoor heat stress caution levels from temperature and humidity.',
     intro: 'Evaluate how hot ambient air feels to the human body when high relative humidity slows evaporative cooling from perspiration, using the official NOAA NWS Rothfusz equation.',
@@ -253,8 +276,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/wind-chill-calculator',
     name: 'Wind Chill Calculator',
     shortTitle: 'Wind Chill',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Wind',
     summary: 'Compute apparent wind chill temperature and cold exposure risk using the NWS / Environment Canada standard formula.',
     intro: 'Measure how moving cold air accelerates convective heat loss from exposed skin and evaluate frostbite safety thresholds in winter conditions.',
@@ -288,8 +311,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/dew-point-calculator',
     name: 'Dew Point Calculator',
     shortTitle: 'Dew Point',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'CloudDrizzle',
     summary: 'Determine condensation temperature, dew point depression, and human mugginess comfort rating from temperature and RH.',
     intro: 'Find the exact temperature at which airborne water vapor saturates and condenses into dew, fog, or frost using the Magnus-Tetens meteorological approximation.',
@@ -323,8 +346,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/uv-index-checker',
     name: 'UV Index Checker',
     shortTitle: 'UV Index',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'Sun',
     summary: 'Inspect live hourly & peak UV index for any city plus WHO sun-safety protection guidance.',
     intro: 'Check real-time ultraviolet radiation levels and hourly UV curves for any global location alongside World Health Organization exposure tiers.',
@@ -358,8 +381,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/rainfall-calculator',
     name: 'Rainfall Calculator',
     shortTitle: 'Rainfall Calc',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'CloudRain',
     summary: 'Calculate total rainwater volume, harvestable catchment liters, US gallons, cubic meters, and water mass over any area.',
     intro: 'Convert precipitation depth (mm or inches) across a roof, field, or watershed area into exact rainwater volume and harvestable yield using surface runoff coefficients.',
@@ -393,8 +416,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/weather-history',
     name: 'Weather History Explorer',
     shortTitle: 'Weather History',
-    category: 'weather',
-    categoryLabel: 'Weather Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'History',
     summary: 'Query historical daily temperatures, rainfall totals, and wind speeds for any global location and past date range.',
     intro: 'Inspect archived historical weather observations from the Open-Meteo ERA5 reanalysis archive for any city and custom historical period.',
@@ -430,8 +453,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/climate-comparison',
     name: 'Climate Comparison Tool',
     shortTitle: 'Climate Compare',
-    category: 'climate',
-    categoryLabel: 'Climate Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'ArrowLeftRight',
     summary: 'Compare 30-year monthly temperature, rainfall, sunshine hours, and Köppen climate zones across two global cities.',
     intro: 'Place two world cities side by side to compare seasonal temperature curves, monsoon or winter precipitation patterns, annual sunshine hours, and Köppen-Geiger classifications.',
@@ -465,8 +488,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/global-temperature-tracker',
     name: 'Global Temperature Tracker',
     shortTitle: 'Global Temp',
-    category: 'climate',
-    categoryLabel: 'Climate Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'TrendingUp',
     summary: 'Explore the 1880–2024 NASA GISTEMP global surface temperature anomaly record with baseline controls and trend analysis.',
     intro: 'Analyze more than 140 years of observed global land-ocean surface temperature anomalies from NASA GISS, compare decadal warming rates, and inspect shifts relative to pre-industrial baselines.',
@@ -500,8 +523,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/climate-change-explorer',
     name: 'Climate Change Explorer',
     shortTitle: 'Climate Explorer',
-    category: 'climate',
-    categoryLabel: 'Climate Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Globe2',
     summary: 'Examine atmospheric CO₂ (ppm), methane (ppb), radiative forcing, and warming correlation from 1960 to 2024.',
     intro: 'Explore how rising atmospheric carbon dioxide and methane concentrations correspond with global surface warming using NOAA Global Monitoring Laboratory and NASA records.',
@@ -535,8 +558,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/sea-level-rise-explorer',
     name: 'Sea Level Rise Explorer',
     shortTitle: 'Sea Level Rise',
-    category: 'climate',
-    categoryLabel: 'Climate Tools',
+    category: 'temperature',
+    categoryLabel: 'Temperature & Climate Tools',
     icon: 'Waves',
     summary: 'Inspect observed global mean sea level rise (1900–2024) and compare IPCC AR6 2100 SSP projections.',
     intro: 'Understand historical ocean thermal expansion and glacier melt using CSIRO/NASA altimetry records alongside IPCC AR6 coastal elevation scenario projections through 2100.',
@@ -570,8 +593,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/climate-data-visualizer',
     name: 'Climate Data Visualizer',
     shortTitle: 'Data Visualizer',
-    category: 'climate',
-    categoryLabel: 'Climate Tools',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'BarChart3',
     summary: 'Build custom interactive line, area, and bar charts from published global temperature, CO₂, sea level, and city climate datasets.',
     intro: 'Visualize curated scientific climate datasets or paste your own comma-separated series into an interactive chart workbench with instant chart type switching and statistical summaries.',
@@ -605,10 +628,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 16,
     slug: 'carbon-footprint-calculator',
     path: '/tools/carbon-footprint-calculator',
-    name: 'Carbon Footprint Calculator',
-    shortTitle: 'Carbon Footprint',
-    category: 'environment',
-    categoryLabel: 'Environmental Calculators',
+    name: 'Personal Carbon Footprint Calculator',
+    shortTitle: 'Personal Carbon',
+    category: 'carbon',
+    categoryLabel: 'Carbon Footprint Tools',
     icon: 'Leaf',
     summary: 'Estimate annual CO₂e emissions across home electricity, driving, flights, and diet with transparent emission factors.',
     intro: 'Quantify your approximate annual greenhouse gas footprint in metric tons of CO₂e using transparent IEA, EPA, and DEFRA average emission factors, with a visual breakdown by category.',
@@ -642,8 +665,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/water-footprint-calculator',
     name: 'Water Footprint Calculator',
     shortTitle: 'Water Footprint',
-    category: 'environment',
-    categoryLabel: 'Environmental Calculators',
+    category: 'water',
+    categoryLabel: 'Water & Environment Tools',
     icon: 'GlassWater',
     summary: 'Estimate direct household water use and virtual water embedded in food consumption in liters/day and m³/year.',
     intro: 'Understand both your direct tap water usage (showers, laundry, dishwashing) and your indirect virtual water footprint from daily food choices.',
@@ -675,10 +698,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 18,
     slug: 'energy-calculator',
     path: '/tools/energy-calculator',
-    name: 'Household Energy Calculator',
-    shortTitle: 'Energy Calc',
-    category: 'environment',
-    categoryLabel: 'Environmental Calculators',
+    name: 'Energy Consumption Calculator',
+    shortTitle: 'Energy Consumption',
+    category: 'energy',
+    categoryLabel: 'Energy & Sustainability Tools',
     icon: 'Zap',
     summary: 'Estimate monthly & annual kWh consumption, utility cost, and electricity CO₂ emissions across HVAC, appliances, and lighting.',
     intro: 'Break down household electricity usage across heating/cooling systems, everyday appliances, and lighting to estimate monthly bills and associated grid carbon output.',
@@ -710,10 +733,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 19,
     slug: 'solar-radiation-calculator',
     path: '/tools/solar-radiation-calculator',
-    name: 'Solar Radiation Calculator',
+    name: 'Solar Radiation Unit Converter',
     shortTitle: 'Solar Radiation',
-    category: 'environment',
-    categoryLabel: 'Environmental Calculators',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'SunMedium',
     summary: 'Estimate daily clear-sky & cloud-adjusted solar insolation (kWh/m²), peak irradiance (W/m²), and PV panel generation.',
     intro: 'Model extraterrestrial and ground-level solar insolation for any latitude, date, and cloud cover, plus estimate daily photovoltaic electricity output for a solar array.',
@@ -745,10 +768,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 20,
     slug: 'tree-carbon-offset-calculator',
     path: '/tools/tree-carbon-offset-calculator',
-    name: 'Tree Carbon Offset Calculator',
-    shortTitle: 'Tree Offset',
-    category: 'environment',
-    categoryLabel: 'Environmental Calculators',
+    name: 'Carbon Offset Calculator',
+    shortTitle: 'Carbon Offset',
+    category: 'carbon',
+    categoryLabel: 'Carbon Footprint Tools',
     icon: 'TreePine',
     summary: 'Estimate mature tree equivalents, planting buffer, and forest land area needed to counterbalance annual CO₂ emissions.',
     intro: 'Translate annual CO₂ emissions into approximate mature tree sequestration equivalents across tropical, temperate, and boreal climate biomes with transparent ecological caveats.',
@@ -784,8 +807,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/wind-speed-converter',
     name: 'Wind Speed Converter',
     shortTitle: 'Wind Converter',
-    category: 'utilities',
-    categoryLabel: 'Weather & Science Utilities',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'Gauge',
     summary: 'Convert wind velocity across km/h, m/s, mph, knots, and ft/s with automatic Beaufort Wind Force classification.',
     intro: 'Convert meteorological, aviation, and marine wind speed units instantaneously while identifying the corresponding Beaufort scale force number and descriptive sea/land effect.',
@@ -819,8 +842,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/pressure-converter',
     name: 'Atmospheric Pressure Converter',
     shortTitle: 'Pressure Conv.',
-    category: 'utilities',
-    categoryLabel: 'Weather & Science Utilities',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'Compass',
     summary: 'Convert hPa/mbar, kPa, atm, bar, mmHg, inHg, and psi plus estimate International Standard Atmosphere pressure altitude.',
     intro: 'Translate barometric pressure readings across meteorological, aviation altimeter, and laboratory scales while computing equivalent ISA standard pressure altitude.',
@@ -854,8 +877,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/sunrise-sunset-calculator',
     name: 'Sunrise and Sunset Calculator',
     shortTitle: 'Sunrise & Sunset',
-    category: 'utilities',
-    categoryLabel: 'Weather & Science Utilities',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'Sunrise',
     summary: 'Compute astronomical sunrise, sunset, solar noon, maximum solar elevation, and declination for any coordinate and date.',
     intro: 'Calculate accurate solar ephemeris times—including sunrise, solar noon, sunset, and midday sun elevation angle—for any latitude, longitude, timezone offset, and calendar date.',
@@ -889,8 +912,8 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     path: '/tools/daylight-hours-calculator',
     name: 'Daylight Hours Calculator',
     shortTitle: 'Daylight Hours',
-    category: 'utilities',
-    categoryLabel: 'Weather & Science Utilities',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'Clock',
     summary: 'Calculate daily daylight duration, seasonal solstice extremes, and a full 12-month daylight curve for any latitude.',
     intro: 'Inspect how day length evolves across the entire year at any latitude—comparing summer solstice, winter solstice, equinoxes, and your chosen date in an interactive seasonal curve.',
@@ -922,10 +945,10 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
     id: 25,
     slug: 'weather-unit-converter',
     path: '/tools/weather-unit-converter',
-    name: 'Weather Unit Converter',
-    shortTitle: 'Weather Units',
-    category: 'utilities',
-    categoryLabel: 'Weather & Science Utilities',
+    name: 'Climate Data Unit Converter',
+    shortTitle: 'Climate Units',
+    category: 'weather-calculators',
+    categoryLabel: 'Climate & Weather Calculators',
     icon: 'SlidersHorizontal',
     summary: 'All-in-one meteorological converter for temperature, wind speed, pressure, precipitation, visibility, and solar irradiance.',
     intro: 'Switch seamlessly between metric SI and imperial weather units across six core meteorological dimensions in a single precision workspace.',
@@ -955,10 +978,19 @@ export const TOOLS_CATALOG: ToolDefinition[] = [
   },
 ];
 
+export const TOOLS_CATALOG: ToolDefinition[] = [
+  ...EXISTING_TOOLS_CATALOG,
+  ...NEW_TOOLS_CATALOG,
+];
+
 export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return TOOLS_CATALOG.find((t) => t.slug === slug);
 }
 
 export function getToolsByCategory(category: ToolCategoryId): ToolDefinition[] {
   return TOOLS_CATALOG.filter((t) => t.category === category);
+}
+
+export function getCategoryCount(category: ToolCategoryId): number {
+  return TOOLS_CATALOG.filter((t) => t.category === category).length;
 }

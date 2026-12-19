@@ -23,9 +23,9 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#087F8C] via-[#102B37] to-[#091D27] text-[#EAF5F6] p-6 ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#15803D] via-[#12261E] to-[#0B1712] text-[#E8F4ED] p-6 ${className}`}
       >
-        <Globe className="w-8 h-8 text-[#65C7A5]" aria-hidden="true" />
+        <Globe className="w-8 h-8 text-[#84CC16]" aria-hidden="true" />
         <span className="text-xs font-medium text-center text-[#CFE6E8] max-w-[22ch]">
           {fallbackLabel || alt}
         </span>

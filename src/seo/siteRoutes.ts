@@ -1,5 +1,5 @@
 import { TOOLS_CATALOG, ToolCategoryId } from '../tools/toolsCatalog';
-import { getPublishedArticles } from '../data/climateArticles';
+import { COUNTRIES_CATALOG } from '../data/countries';
 
 export const SITE_ORIGIN = 'https://rajclimatebox.online';
 
@@ -18,76 +18,94 @@ export interface CategoryPageDefinition {
 
 export const CATEGORY_PAGES: CategoryPageDefinition[] = [
   {
-    id: 'weather',
-    slug: 'weather-tools',
-    path: '/category/weather-tools',
-    name: 'Weather Tools & Guides',
-    headline: 'Live Weather, Forecasts & Atmospheric Comfort Calculators',
-    seoTitle: 'Weather Tools – Live Weather, Forecasts & Thermal Calculators | RajClimateBox',
+    id: 'temperature',
+    slug: 'temperature-climate-tools',
+    path: '/category/temperature-climate-tools',
+    name: 'Temperature & Climate Tools',
+    headline: 'Temperature Converters, Thermal Comfort & Historical Climate Trackers',
+    seoTitle: 'Temperature & Climate Tools – Converters, Heat Index & Humidity | RajClimateBox',
     seoDescription:
-      'Access 10 free online weather tools including Live Weather Checker, 7-Day Forecast, Temperature Converter, Heat Index, Dew Point, Wind Chill, UV Index, and Weather History.',
+      'Use 13 free temperature and climate tools including Celsius/Fahrenheit converters, temperature difference, heat index, wind chill, dew point, absolute humidity, and NASA/NOAA trackers.',
     intro:
-      'Inspect real-time global observations via Open-Meteo and compute accurate thermal comfort, humidity, condensation, UV safety, and precipitation catchment metrics.',
+      'Convert Celsius, Fahrenheit, and Kelvin with exact SI factors, evaluate NOAA Heat Index, NWS Wind Chill, Magnus-Tetens Dew Point, and Absolute Humidity, and inspect published global temperature, CO₂, and sea level datasets.',
     highlights: [
-      'Real-time Open-Meteo meteorological observations and 7-day daily forecasts.',
-      'Verified NOAA Heat Index, NWS Wind Chill, and Magnus-Tetens Dew Point equations.',
-      'Historical ERA5 daily weather archives spanning back decades.',
+      'Exact SI temperature scale conversions and temperature change deltas.',
+      'Verified NOAA Heat Index, NWS Wind Chill, and Magnus-Tetens moisture physics.',
+      'Published NASA GISTEMP v4, NOAA Mauna Loa CO₂, CSIRO sea level, and WMO normals.',
     ],
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-19',
   },
   {
-    id: 'climate',
-    slug: 'climate-tools',
-    path: '/category/climate-tools',
-    name: 'Climate Change & Global Warming Tools',
-    headline: 'Global Temperature, CO₂, Sea Level & City Climate Explorers',
-    seoTitle: 'Climate Change Tools – Global Warming, CO₂ & Sea Level Data | RajClimateBox',
+    id: 'carbon',
+    slug: 'carbon-footprint-tools',
+    path: '/category/carbon-footprint-tools',
+    name: 'Carbon Footprint Tools',
+    headline: 'Personal, Household, Travel, Electricity & Business CO₂e Estimators',
+    seoTitle: 'Carbon Footprint Tools – Household, Car, Flight & Offset Calculators | RajClimateBox',
     seoDescription:
-      'Explore published NASA GISTEMP global temperature records, NOAA Mauna Loa CO₂ concentrations, sea level projections, and 30-year WMO city climate comparisons.',
+      'Estimate personal, household, car, flight, electricity, daily commute, business, and offset CO₂e emissions with editable custom emission factors and transparent assumptions.',
     intro:
-      'Analyze multi-decade planetary records from NASA GISS, NOAA Global Monitoring Laboratory, CSIRO, IPCC AR6, and World Meteorological Organization 30-year normals.',
+      'Model greenhouse gas footprints across everyday activities—from home electricity and commuting to flights and small businesses. Every calculator lets you enter custom regional emission factors instead of forcing unverified defaults.',
     highlights: [
-      '144 years of NASA GISTEMP v4 global surface temperature anomalies.',
-      'NOAA Mauna Loa CO₂ and methane records paired with IPCC radiative forcing.',
-      'Side-by-side 30-year WMO monthly climate comparisons for global cities.',
+      'Editable emission factor inputs so you can match official local utility disclosures.',
+      'Activity-level breakdowns across electricity, road travel, flights, diet, and operations.',
+      'Clear disclosure separating illustrative estimates from certified GHG audits.',
     ],
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-19',
   },
   {
-    id: 'environment',
-    slug: 'environmental-calculators',
-    path: '/category/environmental-calculators',
-    name: 'Environment & Renewable Energy Calculators',
-    headline: 'Carbon, Water, Household Energy & Solar Irradiance Estimators',
-    seoTitle: 'Environmental Calculators – Carbon, Water, Energy & Solar | RajClimateBox',
+    id: 'energy',
+    slug: 'energy-sustainability-tools',
+    path: '/category/energy-sustainability-tools',
+    name: 'Energy & Sustainability Tools',
+    headline: 'Electricity Usage, Home Utility Cost, Solar Savings & Efficiency Calculators',
+    seoTitle: 'Energy & Sustainability Tools – Solar, LED & Electricity Cost | RajClimateBox',
     seoDescription:
-      'Estimate annual carbon footprint, direct and virtual water usage, household electricity cost and CO₂, solar insolation, and tree carbon offsets with transparent assumptions.',
+      'Calculate electricity consumption, home energy cost, renewable energy percentage, solar savings, energy efficiency, LED savings, and appliance running costs free online.',
     intro:
-      'Model household sustainability and renewable solar potential using published IEA, EPA, DEFRA, and Water Footprint Network reference factors with clear estimation boundaries.',
+      'Quantify household kilowatt-hour consumption, utility costs in any currency, renewable electricity share, thermal/electrical efficiency, rooftop solar savings, and LED lighting upgrades with transparent engineering formulas.',
     highlights: [
-      'Transparent regional electricity grid carbon factors and activity breakdowns.',
-      'Clear-sky and cloud-attenuated solar insolation & PV output modeling.',
-      'Honest distinction between educational estimates and metered audits.',
+      'Flexible tariff and currency inputs suitable for users across 10+ countries.',
+      'Clear kWh, watt-hour, power-factor, and efficiency ratio equations.',
+      'Solar irradiance and photovoltaic output modeling with honest loss factors.',
     ],
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-19',
   },
   {
-    id: 'utilities',
-    slug: 'science-utilities',
-    path: '/category/science-utilities',
-    name: 'Weather Education & Science Utilities',
-    headline: 'Precision Wind, Pressure, Solar Ephemeris & Meteorological Converters',
-    seoTitle: 'Weather & Science Utilities – Wind, Pressure & Solar Calculators | RajClimateBox',
+    id: 'water',
+    slug: 'water-environment-tools',
+    path: '/category/water-environment-tools',
+    name: 'Water & Environment Tools',
+    headline: 'Water Usage, Rainwater Harvesting, Tank Capacity, Waste & Recycling Calculators',
+    seoTitle: 'Water & Environment Tools – Rainwater, Tank Volume & Recycling | RajClimateBox',
     seoDescription:
-      'Convert wind speed with Beaufort force, atmospheric pressure with ISA altitude, astronomical sunrise/sunset, daylight hours, and all meteorological units.',
+      'Estimate direct and virtual water footprints, household water use, rainwater harvesting yield, tank capacity, waste generation, recycling savings, and tree carbon absorption.',
     intro:
-      'Exact SI, NIST, WMO, and NOAA astronomical utility tools designed for students, educators, aviators, hikers, and weather enthusiasts.',
+      'Plan practical water conservation, rooftop catchment storage, waste reduction, recycling savings, and urban tree sequestration estimates using clear geometric and mass-balance formulas.',
     highlights: [
-      'Exact SI and imperial unit conversions across 6 meteorological dimensions.',
-      'NOAA astronomical sunrise, sunset, solar noon, and 12-month daylight curves.',
-      'Beaufort Wind Force scale and International Standard Atmosphere altitude estimates.',
+      'Exact tank geometry formulas for cylindrical and rectangular reservoirs.',
+      'Roof catchment rainwater yield estimates with adjustable runoff coefficients.',
+      'Transparent mass-balance waste, recycling, and tree carbon absorption estimators.',
     ],
-    updatedAt: '2026-12-15',
+    updatedAt: '2026-12-19',
+  },
+  {
+    id: 'weather-calculators',
+    slug: 'weather-climate-calculators',
+    path: '/category/weather-climate-calculators',
+    name: 'Climate & Weather Calculators',
+    headline: 'Live Weather, 7-Day Forecasts, Wind, Pressure, UV, Solar & Unit Converters',
+    seoTitle: 'Climate & Weather Calculators – Live Weather, Wind, Rainfall & UV | RajClimateBox',
+    seoDescription:
+      'Access live global weather, 7-day forecasts, historical weather archive, rainfall volume & unit converters, wind speed/Beaufort, atmospheric pressure, UV index, and solar ephemeris tools.',
+    intro:
+      'Combine real-time Open-Meteo atmospheric observations with exact meteorological converters across wind velocity, barometric pressure, rainfall depth/volume, solar irradiance, daylight duration, and historical ERA5 archives.',
+    highlights: [
+      'Live Open-Meteo observations, 7-day forecasts, and historical ERA5 weather data.',
+      'Exact SI/imperial converters for wind, pressure, rainfall, solar radiation, and climate units.',
+      'NOAA astronomical sunrise, sunset, solar noon, and annual daylight duration curves.',
+    ],
+    updatedAt: '2026-12-19',
   },
 ];
 
@@ -105,14 +123,15 @@ export interface SitemapUrlEntry {
   lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
   priority: string;
-  section: 'core' | 'category' | 'tool' | 'guide' | 'trust';
+  section: 'core' | 'category' | 'country' | 'tool' | 'trust';
   title: string;
 }
 
-const DEFAULT_LASTMOD = '2026-12-15';
+const DEFAULT_LASTMOD = '2026-12-19';
 
 // Single source of truth for EVERY public indexable URL on RajClimateBox.online.
-// Explicitly excludes 404 routes, drafts, private/admin/internal API paths, and duplicates.
+// Tools-only platform: explicitly excludes removed /guides routes, 404s, drafts,
+// search query URLs, private/admin/internal API paths, and duplicate URLs.
 export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
   const rawEntries: SitemapUrlEntry[] = [
     // Core public pages
@@ -123,7 +142,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       changefreq: 'daily',
       priority: '1.0',
       section: 'core',
-      title: 'Homepage – Live Weather & Climate Hub',
+      title: 'Homepage – Free Climate & Environmental Tools',
     },
     {
       path: '/all-tools',
@@ -132,7 +151,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       changefreq: 'weekly',
       priority: '0.9',
       section: 'core',
-      title: 'All 25 Weather, Climate & Environmental Tools',
+      title: `All ${TOOLS_CATALOG.length} Climate, Weather & Environmental Tools`,
     },
     {
       path: '/climate-insights',
@@ -141,16 +160,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       changefreq: 'weekly',
       priority: '0.9',
       section: 'core',
-      title: 'Climate Insights & Global Observatory',
-    },
-    {
-      path: '/guides',
-      loc: `${SITE_ORIGIN}/guides`,
-      lastmod: DEFAULT_LASTMOD,
-      changefreq: 'weekly',
-      priority: '0.8',
-      section: 'core',
-      title: 'Weather & Climate Guides',
+      title: 'Climate Insights & Global Data Observatory',
     },
     {
       path: '/sitemap',
@@ -162,7 +172,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: 'HTML Sitemap',
     },
 
-    // Public category pages
+    // Public category hub pages (5 canonical categories)
     ...CATEGORY_PAGES.map((cat) => ({
       path: cat.path,
       loc: `${SITE_ORIGIN}${cat.path}`,
@@ -173,18 +183,18 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: cat.name,
     })),
 
-    // Published climate guides & articles
-    ...getPublishedArticles().map((article) => ({
-      path: article.path,
-      loc: `${SITE_ORIGIN}${article.path}`,
-      lastmod: article.updatedAt,
-      changefreq: 'monthly' as const,
+    // Public international country pages (10 countries)
+    ...COUNTRIES_CATALOG.map((country) => ({
+      path: country.path,
+      loc: `${SITE_ORIGIN}${country.path}`,
+      lastmod: DEFAULT_LASTMOD,
+      changefreq: 'weekly' as const,
       priority: '0.8',
-      section: 'guide' as const,
-      title: article.title,
+      section: 'country' as const,
+      title: `${country.name} Climate & Environmental Tools`,
     })),
 
-    // All 25 published interactive tools
+    // All published interactive tools (49 tools)
     ...TOOLS_CATALOG.map((tool) => ({
       path: tool.path,
       loc: `${SITE_ORIGIN}${tool.path}`,
@@ -245,10 +255,11 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
 
   // Deduplicate by canonical loc and filter out any accidental internal/invalid paths
   const seen = new Set<string>();
-  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404'];
+  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404', '/guides'];
 
   return rawEntries.filter((entry) => {
     if (!entry.loc.startsWith(`${SITE_ORIGIN}/`)) return false;
+    if (entry.path.includes('?')) return false;
     if (blockedPrefixes.some((p) => entry.path.startsWith(p))) return false;
     if (seen.has(entry.loc)) return false;
     seen.add(entry.loc);

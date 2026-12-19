@@ -57,11 +57,11 @@ export function ContactPage() {
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact Us' }]} />
 
       <header className="max-w-2xl space-y-3">
-        <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">Contact & Feedback</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">
+        <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Contact & Feedback</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
           Contact RajClimateBox
         </h1>
-        <p className="text-base text-[#556B73] dark:text-[#9BB5BF] leading-relaxed">
+        <p className="text-base text-[#4F6B5D] dark:text-[#9DB8A9] leading-relaxed">
           Have a suggestion for a new climate calculator, spotted a unit conversion question, or want to share feedback about RajClimateBox? Reach out below.
         </p>
       </header>
@@ -69,19 +69,19 @@ export function ContactPage() {
       {/* Transparent Demo Notice */}
       <div className="p-4 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700/60 flex items-start gap-3">
         <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="text-xs sm:text-sm text-[#172C35] dark:text-[#EAF5F6] space-y-1">
+        <div className="text-xs sm:text-sm text-[#163326] dark:text-[#E8F4ED] space-y-1">
           <p className="font-semibold">Frontend Demonstration Form — No Backend Mail Server Connected</p>
-          <p className="text-[#556B73] dark:text-[#9BB5BF]">
+          <p className="text-[#4F6B5D] dark:text-[#9DB8A9]">
             This contact form validates your input locally in your browser to demonstrate form UX. Submitting does not transmit an email to a remote server until a mail API endpoint is configured on the host deployment.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+        <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034]">
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div>
-              <label htmlFor="c-name" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+              <label htmlFor="c-name" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
                 Full Name
               </label>
               <input
@@ -90,13 +90,13 @@ export function ContactPage() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] focus:outline-none"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
               />
               {errors.name && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.name}</p>}
             </div>
 
             <div>
-              <label htmlFor="c-email" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+              <label htmlFor="c-email" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
                 Email Address
               </label>
               <input
@@ -105,20 +105,20 @@ export function ContactPage() {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@example.com"
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] focus:outline-none"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
               />
               {errors.email && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.email}</p>}
             </div>
 
             <div>
-              <label htmlFor="c-topic" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+              <label htmlFor="c-topic" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
                 Inquiry Topic
               </label>
               <select
                 id="c-topic"
                 value={form.topic}
                 onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                className="w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] focus:outline-none"
+                className="w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
               >
                 <option>Tool Feedback or Formula Question</option>
                 <option>Request a New Climate Tool</option>
@@ -128,7 +128,7 @@ export function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="c-msg" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+              <label htmlFor="c-msg" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
                 Message
               </label>
               <textarea
@@ -137,7 +137,7 @@ export function ContactPage() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Describe your question, feedback, or tool suggestion..."
-                className="w-full p-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] focus:outline-none"
+                className="w-full p-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
               />
               {errors.message && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.message}</p>}
             </div>
@@ -145,7 +145,7 @@ export function ContactPage() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="h-11 px-6 rounded-xl bg-[#087F8C] hover:bg-[#066873] text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="h-11 px-6 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold transition-colors cursor-pointer"
               >
                 Validate Demo Message
               </button>
@@ -156,7 +156,7 @@ export function ContactPage() {
                   setErrors({});
                   setValidatedPreview(null);
                 }}
-                className="h-11 px-4 rounded-xl border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-medium text-[#556B73] dark:text-[#9BB5BF] cursor-pointer"
+                className="h-11 px-4 rounded-xl border border-[#D2E7DC] dark:border-[#214034] text-sm font-medium text-[#4F6B5D] dark:text-[#9DB8A9] cursor-pointer"
               >
                 Clear Form
               </button>
@@ -166,13 +166,13 @@ export function ContactPage() {
           {validatedPreview && (
             <div
               role="status"
-              className="mt-6 p-4 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#087F8C]/40 dark:border-[#65C7A5]/40 space-y-2"
+              className="mt-6 p-4 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#15803D]/40 dark:border-[#84CC16]/40 space-y-2"
             >
-              <div className="flex items-center gap-2 text-sm font-semibold text-[#087F8C] dark:text-[#65C7A5]">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[#15803D] dark:text-[#84CC16]">
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 <span>Form Validated Locally (Demo Mode — Not Sent)</span>
               </div>
-              <p className="text-xs text-[#556B73] dark:text-[#9BB5BF]">
+              <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
                 Because no backend email service is attached in this static client build, no message was transmitted. In production on rajclimatebox.online, connect this handler to a server-side mail endpoint.
               </p>
             </div>
@@ -180,21 +180,21 @@ export function ContactPage() {
         </div>
 
         <aside className="lg:col-span-5 space-y-5">
-          <div className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
-            <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">Platform Details</h2>
-            <div className="space-y-3 text-sm text-[#556B73] dark:text-[#9BB5BF]">
+          <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
+            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">Platform Details</h2>
+            <div className="space-y-3 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
               <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] mt-1 shrink-0" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#15803D] dark:text-[#84CC16] mt-1 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#172C35] dark:text-[#EAF5F6]">Website</p>
+                  <p className="font-semibold text-[#163326] dark:text-[#E8F4ED]">Website</p>
                   <p className="font-data text-xs">https://rajclimatebox.online</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] mt-1 shrink-0" aria-hidden="true" />
+                <MapPin className="w-4 h-4 text-[#15803D] dark:text-[#84CC16] mt-1 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[#172C35] dark:text-[#EAF5F6]">Origin</p>
-                  <p className="text-xs">Built in India by Raj Singh · Part of RajToolBox Network</p>
+                  <p className="font-semibold text-[#163326] dark:text-[#E8F4ED]">Origin</p>
+                  <p className="text-xs">Founded and owned by Raj Singh Sengar · Part of RajToolBox Network</p>
                 </div>
               </div>
             </div>

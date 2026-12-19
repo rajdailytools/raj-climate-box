@@ -37,13 +37,13 @@ import {
 
 // Shared styled input helpers
 const inputCls =
-  'w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-data text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-data text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const selectCls =
-  'h-11 px-3 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-medium text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'h-11 px-3 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const primaryBtnCls =
-  'h-11 px-5 rounded-xl bg-[#087F8C] hover:bg-[#066873] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+  'h-11 px-5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 const resetBtnCls =
-  'inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#DFEBEB] dark:border-[#1E3F4F] bg-white dark:bg-[#091D27] text-sm font-medium text-[#556B73] dark:text-[#9BB5BF] hover:text-[#172C35] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+  'inline-flex items-center gap-1.5 h-11 px-4 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0B1712] text-sm font-medium text-[#4F6B5D] dark:text-[#9DB8A9] hover:text-[#163326] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
 // Compact reusable City Search Picker for API-backed Weather Tools
 function CityPickerBar({
@@ -83,13 +83,13 @@ function CityPickerBar({
       <div className="flex flex-col sm:flex-row gap-2.5">
         <form onSubmit={handleSearch} className="flex flex-1 gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#71838A] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#6B8778] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={`Search city (current: ${location.name}, ${location.country})`}
-              className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] focus:outline-none"
+              className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
             />
           </div>
           <button type="submit" className={primaryBtnCls}>
@@ -98,14 +98,14 @@ function CityPickerBar({
         </form>
 
         {unit && onUnitChange && (
-          <div className="inline-flex items-center p-1 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] self-start">
+          <div className="inline-flex items-center p-1 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] self-start">
             {(['C', 'F'] as TempUnit[]).map((u) => (
               <button
                 key={u}
                 type="button"
                 onClick={() => onUnitChange(u)}
                 className={`px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${
-                  unit === u ? 'bg-[#087F8C] text-white' : 'text-[#556B73] dark:text-[#9BB5BF]'
+                  unit === u ? 'bg-[#15803D] text-white' : 'text-[#4F6B5D] dark:text-[#9DB8A9]'
                 }`}
               >
                 °{u}
@@ -116,7 +116,7 @@ function CityPickerBar({
       </div>
 
       {results.length > 0 && (
-        <div className="rounded-xl border border-[#DFEBEB] dark:border-[#1E3F4F] bg-white dark:bg-[#0D2430] divide-y divide-[#EDF5F5] dark:divide-[#183847]">
+        <div className="rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0D2430] divide-y divide-[#E3F0E8] dark:divide-[#1B352A]">
           {results.map((r) => (
             <button
               key={r.id}
@@ -126,12 +126,12 @@ function CityPickerBar({
                 setResults([]);
                 setQuery('');
               }}
-              className="w-full px-4 py-2.5 text-left text-sm flex justify-between hover:bg-[#F4FAFA] dark:hover:bg-[#133342] cursor-pointer"
+              className="w-full px-4 py-2.5 text-left text-sm flex justify-between hover:bg-[#F3FAF6] dark:hover:bg-[#133342] cursor-pointer"
             >
-              <span className="font-medium text-[#172C35] dark:text-[#EAF5F6]">
+              <span className="font-medium text-[#163326] dark:text-[#E8F4ED]">
                 {r.name}{r.admin1 ? `, ${r.admin1}` : ''}
               </span>
-              <span className="text-xs font-data text-[#556B73] dark:text-[#9BB5BF]">
+              <span className="text-xs font-data text-[#4F6B5D] dark:text-[#9DB8A9]">
                 {r.country} ({r.latitude.toFixed(2)}°, {r.longitude.toFixed(2)}°)
               </span>
             </button>
@@ -147,8 +147,8 @@ function CityPickerBar({
             onClick={() => onSelect(c)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               location.name === c.name
-                ? 'bg-[#087F8C]/12 dark:bg-[#65C7A5]/15 text-[#087F8C] dark:text-[#65C7A5] font-semibold'
-                : 'bg-[#F4FAFA] dark:bg-[#091D27] text-[#556B73] dark:text-[#9BB5BF] hover:text-[#172C35] dark:hover:text-white'
+                ? 'bg-[#15803D]/12 dark:bg-[#84CC16]/15 text-[#15803D] dark:text-[#84CC16] font-semibold'
+                : 'bg-[#F3FAF6] dark:bg-[#0B1712] text-[#4F6B5D] dark:text-[#9DB8A9] hover:text-[#163326] dark:hover:text-white'
             }`}
           >
             {c.name}
@@ -207,7 +207,7 @@ export function SevenDayForecastTool() {
     <div className="space-y-6">
       <CityPickerBar location={location} onSelect={setLocation} unit={unit} onUnitChange={setUnit} />
 
-      {loading && <div className="h-64 rounded-xl bg-[#EDF5F5] dark:bg-[#163644] animate-pulse" />}
+      {loading && <div className="h-64 rounded-xl bg-[#E3F0E8] dark:bg-[#163644] animate-pulse" />}
       {error && (
         <div role="alert" className="p-4 rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/70 dark:bg-amber-950/30 text-sm flex items-center gap-3">
           <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
@@ -219,10 +219,10 @@ export function SevenDayForecastTool() {
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 className="text-lg font-bold text-[#172C35] dark:text-[#EAF5F6]">
+              <h3 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">
                 7-Day Outlook — {data.location.name}, {data.location.country}
               </h3>
-              <p className="text-xs text-[#556B73] dark:text-[#9BB5BF]">
+              <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
                 Live Forecast API · Timezone: {data.timezone} · Updated {new Date(data.fetchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </p>
             </div>
@@ -233,13 +233,13 @@ export function SevenDayForecastTool() {
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={chartData} margin={{ top: 10, right: 12, left: -10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                <XAxis dataKey="day" tick={{ fontSize: 11 }} stroke="#71838A" />
-                <YAxis yAxisId="temp" tick={{ fontSize: 11 }} stroke="#71838A" unit={`°${unit}`} />
-                <YAxis yAxisId="rain" orientation="right" tick={{ fontSize: 11 }} stroke="#71838A" unit="mm" />
-                <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
-                <Bar yAxisId="rain" dataKey="rain" name="Precipitation (mm)" fill="#65C7A5" fillOpacity={0.45} radius={[4, 4, 0, 0]} />
+                <XAxis dataKey="day" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                <YAxis yAxisId="temp" tick={{ fontSize: 11 }} stroke="#6B8778" unit={`°${unit}`} />
+                <YAxis yAxisId="rain" orientation="right" tick={{ fontSize: 11 }} stroke="#6B8778" unit="mm" />
+                <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
+                <Bar yAxisId="rain" dataKey="rain" name="Precipitation (mm)" fill="#84CC16" fillOpacity={0.45} radius={[4, 4, 0, 0]} />
                 <Line yAxisId="temp" type="monotone" dataKey="max" name={`High (°${unit})`} stroke="#F5C76B" strokeWidth={2.5} dot={{ r: 3 }} />
-                <Line yAxisId="temp" type="monotone" dataKey="min" name={`Low (°${unit})`} stroke="#12A6A6" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line yAxisId="temp" type="monotone" dataKey="min" name={`Low (°${unit})`} stroke="#0284C7" strokeWidth={2.5} dot={{ r: 3 }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -247,7 +247,7 @@ export function SevenDayForecastTool() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-[#DFEBEB] dark:border-[#1E3F4F] text-xs text-[#556B73] dark:text-[#8DA9B3]">
+                <tr className="border-b border-[#D2E7DC] dark:border-[#214034] text-xs text-[#4F6B5D] dark:text-[#8AA697]">
                   <th className="py-2.5 pr-4 font-semibold">Date</th>
                   <th className="py-2.5 pr-4 font-semibold">Condition</th>
                   <th className="py-2.5 pr-4 font-semibold text-right">High / Low</th>
@@ -256,16 +256,16 @@ export function SevenDayForecastTool() {
                   <th className="py-2.5 font-semibold text-right">Peak UV</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EDF5F5] dark:divide-[#183847]">
+              <tbody className="divide-y divide-[#E3F0E8] dark:divide-[#1B352A]">
                 {data.daily.map((d) => (
-                  <tr key={d.date} className="hover:bg-[#F4FAFA] dark:hover:bg-[#0D2531]">
+                  <tr key={d.date} className="hover:bg-[#F3FAF6] dark:hover:bg-[#0D2531]">
                     <td className="py-3 pr-4 font-medium font-data whitespace-nowrap">
                       {new Date(`${d.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
                     </td>
-                    <td className="py-3 pr-4 text-[#556B73] dark:text-[#9BB5BF]">{d.conditionLabel}</td>
+                    <td className="py-3 pr-4 text-[#4F6B5D] dark:text-[#9DB8A9]">{d.conditionLabel}</td>
                     <td className="py-3 pr-4 text-right font-data whitespace-nowrap">
-                      <span className="font-semibold text-[#172C35] dark:text-[#EAF5F6]">{formatTemp(d.tempMaxC, unit)}</span>
-                      <span className="text-[#71838A]"> / {formatTemp(d.tempMinC, unit)}</span>
+                      <span className="font-semibold text-[#163326] dark:text-[#E8F4ED]">{formatTemp(d.tempMaxC, unit)}</span>
+                      <span className="text-[#6B8778]"> / {formatTemp(d.tempMinC, unit)}</span>
                     </td>
                     <td className="py-3 pr-4 text-right font-data whitespace-nowrap">
                       {d.precipitationSumMm} mm ({d.precipitationProbMax}%)
@@ -308,7 +308,7 @@ export function TemperatureConverterTool() {
     <div className="space-y-6">
       <form onSubmit={handleCalculate} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-5">
-          <label htmlFor="temp-input" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="temp-input" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Temperature Value
           </label>
           <input
@@ -325,7 +325,7 @@ export function TemperatureConverterTool() {
           />
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="temp-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="temp-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Input Scale
           </label>
           <select
@@ -359,9 +359,9 @@ export function TemperatureConverterTool() {
         </div>
       )}
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">Converted Results (Exact SI Formula)</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">Converted Results (Exact SI Formula)</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -371,9 +371,9 @@ export function TemperatureConverterTool() {
             { label: 'Kelvin', value: `${computed.K.toFixed(2)} K` },
             { label: 'Rankine', value: `${computed.R.toFixed(2)} °R` },
           ].map((item) => (
-            <div key={item.label} className="p-4 rounded-xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F]">
-              <p className="text-xs text-[#556B73] dark:text-[#8DA9B3]">{item.label}</p>
-              <p className="text-2xl font-bold font-data text-[#087F8C] dark:text-[#65C7A5] mt-1">{item.value}</p>
+            <div key={item.label} className="p-4 rounded-xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034]">
+              <p className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">{item.label}</p>
+              <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16] mt-1">{item.value}</p>
             </div>
           ))}
         </div>
@@ -417,18 +417,18 @@ export function HumidityCalculatorTool() {
         className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end"
       >
         <div className="sm:col-span-3">
-          <label htmlFor="hum-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Unit</label>
+          <label htmlFor="hum-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Unit</label>
           <select id="hum-unit" value={unit} onChange={(e) => { const u = e.target.value as 'C' | 'F'; setUnit(u); compute(temp, dew, u); }} className={`w-full ${selectCls}`}>
             <option value="C">Celsius (°C)</option>
             <option value="F">Fahrenheit (°F)</option>
           </select>
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="hum-temp" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Air Temp (°{unit})</label>
+          <label htmlFor="hum-temp" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Air Temp (°{unit})</label>
           <input id="hum-temp" type="number" step="0.1" value={temp} onChange={(e) => { setTemp(e.target.value); compute(e.target.value, dew, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="hum-dew" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Dew Point (°{unit})</label>
+          <label htmlFor="hum-dew" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Dew Point (°{unit})</label>
           <input id="hum-dew" type="number" step="0.1" value={dew} onChange={(e) => { setDew(e.target.value); compute(temp, e.target.value, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3 flex gap-2">
@@ -437,9 +437,9 @@ export function HumidityCalculatorTool() {
         </div>
       </form>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">Atmospheric Moisture Output</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">Atmospheric Moisture Output</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -481,18 +481,18 @@ export function HeatIndexCalculatorTool() {
     <div className="space-y-6">
       <form onSubmit={(e) => { e.preventDefault(); run(temp, rh, unit); }} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-3">
-          <label htmlFor="hi-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Unit</label>
+          <label htmlFor="hi-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Unit</label>
           <select id="hi-unit" value={unit} onChange={(e) => { const u = e.target.value as 'C' | 'F'; setUnit(u); run(temp, rh, u); }} className={`w-full ${selectCls}`}>
             <option value="C">Celsius (°C)</option>
             <option value="F">Fahrenheit (°F)</option>
           </select>
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="hi-temp" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Air Temp (°{unit})</label>
+          <label htmlFor="hi-temp" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Air Temp (°{unit})</label>
           <input id="hi-temp" type="number" step="0.1" value={temp} onChange={(e) => { setTemp(e.target.value); run(e.target.value, rh, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="hi-rh" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Relative Humidity (%)</label>
+          <label htmlFor="hi-rh" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Relative Humidity (%)</label>
           <input id="hi-rh" type="number" min="0" max="100" value={rh} onChange={(e) => { setRh(e.target.value); run(temp, e.target.value, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3 flex gap-2">
@@ -501,9 +501,9 @@ export function HeatIndexCalculatorTool() {
         </div>
       </form>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">NOAA Shaded Heat Index Result</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">NOAA Shaded Heat Index Result</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -511,9 +511,9 @@ export function HeatIndexCalculatorTool() {
           <ResultTile label="Heat Index (°F)" value={`${res.heatIndexF.toFixed(1)} °F`} />
           <ResultTile label="NOAA Caution Level" value={res.riskLevel} />
         </div>
-        <p className="text-sm text-[#172C35] dark:text-[#D4E6EA]">{res.guidance}</p>
+        <p className="text-sm text-[#163326] dark:text-[#D4E6EA]">{res.guidance}</p>
         {!res.validRange && (
-          <p className="text-xs text-[#556B73] dark:text-[#9BB5BF]">
+          <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
             Note: Full Rothfusz regression applies above 26.7 °C (80 °F) and 40% RH; Steadman baseline formula applied below that threshold.
           </p>
         )}
@@ -551,20 +551,20 @@ export function WindChillCalculatorTool() {
     <div className="space-y-6">
       <form onSubmit={(e) => { e.preventDefault(); run(temp, wind, system); }} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-3">
-          <label htmlFor="wc-sys" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Units</label>
+          <label htmlFor="wc-sys" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Units</label>
           <select id="wc-sys" value={system} onChange={(e) => { const s = e.target.value as 'metric' | 'imperial'; setSystem(s); run(temp, wind, s); }} className={`w-full ${selectCls}`}>
             <option value="metric">°C & km/h</option>
             <option value="imperial">°F & mph</option>
           </select>
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="wc-temp" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="wc-temp" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Air Temp ({system === 'metric' ? '°C' : '°F'})
           </label>
           <input id="wc-temp" type="number" step="0.1" value={temp} onChange={(e) => { setTemp(e.target.value); run(e.target.value, wind, system); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="wc-wind" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="wc-wind" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Wind Speed ({system === 'metric' ? 'km/h' : 'mph'})
           </label>
           <input id="wc-wind" type="number" min="0" step="0.5" value={wind} onChange={(e) => { setWind(e.target.value); run(temp, e.target.value, system); }} className={inputCls} />
@@ -575,18 +575,18 @@ export function WindChillCalculatorTool() {
         </div>
       </form>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">NWS / Environment Canada Wind Chill</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">NWS / Environment Canada Wind Chill</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <ResultTile label="Wind Chill (°C)" value={`${res.windChillC.toFixed(1)} °C`} />
           <ResultTile label="Wind Chill (°F)" value={`${res.windChillF.toFixed(1)} °F`} />
         </div>
-        <p className="text-sm font-medium text-[#172C35] dark:text-[#D4E6EA]">{res.frostbiteRisk}</p>
+        <p className="text-sm font-medium text-[#163326] dark:text-[#D4E6EA]">{res.frostbiteRisk}</p>
         {!res.validRange && (
-          <p className="text-xs text-[#556B73] dark:text-[#9BB5BF]">
+          <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
             Wind chill is only defined when air temperature is ≤ 10 °C (50 °F) and wind speed is ≥ 4.8 km/h (3 mph). Ambient temperature is returned outside this domain.
           </p>
         )}
@@ -623,18 +623,18 @@ export function DewPointCalculatorTool() {
     <div className="space-y-6">
       <form onSubmit={(e) => { e.preventDefault(); run(temp, rh, unit); }} className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
         <div className="sm:col-span-3">
-          <label htmlFor="dp-unit" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Unit</label>
+          <label htmlFor="dp-unit" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Unit</label>
           <select id="dp-unit" value={unit} onChange={(e) => { const u = e.target.value as 'C' | 'F'; setUnit(u); run(temp, rh, u); }} className={`w-full ${selectCls}`}>
             <option value="C">Celsius (°C)</option>
             <option value="F">Fahrenheit (°F)</option>
           </select>
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="dp-temp" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Air Temp (°{unit})</label>
+          <label htmlFor="dp-temp" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Air Temp (°{unit})</label>
           <input id="dp-temp" type="number" step="0.1" value={temp} onChange={(e) => { setTemp(e.target.value); run(e.target.value, rh, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3">
-          <label htmlFor="dp-rh" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Relative Humidity (%)</label>
+          <label htmlFor="dp-rh" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Relative Humidity (%)</label>
           <input id="dp-rh" type="number" min="1" max="100" value={rh} onChange={(e) => { setRh(e.target.value); run(temp, e.target.value, unit); }} className={inputCls} />
         </div>
         <div className="sm:col-span-3 flex gap-2">
@@ -643,9 +643,9 @@ export function DewPointCalculatorTool() {
         </div>
       </form>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">Magnus-Tetens Condensation Output</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">Magnus-Tetens Condensation Output</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -691,12 +691,12 @@ export function UvIndexCheckerTool() {
 
   return (
     <div className="space-y-6">
-      <div className="inline-flex p-1 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+      <div className="inline-flex p-1 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034]">
         <button
           type="button"
           onClick={() => setMode('live')}
           className={`px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer ${
-            mode === 'live' ? 'bg-[#087F8C] text-white' : 'text-[#556B73] dark:text-[#9BB5BF]'
+            mode === 'live' ? 'bg-[#15803D] text-white' : 'text-[#4F6B5D] dark:text-[#9DB8A9]'
           }`}
         >
           Live City UV
@@ -705,7 +705,7 @@ export function UvIndexCheckerTool() {
           type="button"
           onClick={() => setMode('manual')}
           className={`px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer ${
-            mode === 'manual' ? 'bg-[#087F8C] text-white' : 'text-[#556B73] dark:text-[#9BB5BF]'
+            mode === 'manual' ? 'bg-[#15803D] text-white' : 'text-[#4F6B5D] dark:text-[#9DB8A9]'
           }`}
         >
           Manual UV Evaluator
@@ -716,8 +716,8 @@ export function UvIndexCheckerTool() {
         <CityPickerBar location={location} onSelect={setLocation} />
       ) : (
         <div className="max-w-md space-y-2">
-          <label htmlFor="manual-uv" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF]">
-            Evaluate UV Index Reading: <span className="font-data text-[#087F8C] dark:text-[#65C7A5]">{manualUv.toFixed(1)}</span>
+          <label htmlFor="manual-uv" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9]">
+            Evaluate UV Index Reading: <span className="font-data text-[#15803D] dark:text-[#84CC16]">{manualUv.toFixed(1)}</span>
           </label>
           <input
             id="manual-uv"
@@ -727,19 +727,19 @@ export function UvIndexCheckerTool() {
             step="0.5"
             value={manualUv}
             onChange={(e) => setManualUv(parseFloat(e.target.value))}
-            className="w-full accent-[#087F8C]"
+            className="w-full accent-[#15803D]"
           />
         </div>
       )}
 
-      {mode === 'live' && loading && <div className="h-48 rounded-xl bg-[#EDF5F5] dark:bg-[#163644] animate-pulse" />}
+      {mode === 'live' && loading && <div className="h-48 rounded-xl bg-[#E3F0E8] dark:bg-[#163644] animate-pulse" />}
       {mode === 'live' && error && <div role="alert" className="p-4 rounded-xl border border-amber-300 bg-amber-50/70 dark:bg-amber-950/30 text-sm">{error}</div>}
 
       {(mode === 'manual' || (weather && !loading)) && (
         <div className="space-y-5">
-          <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+          <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">
+              <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">
                 {mode === 'live' && weather ? `Live UV Forecast — ${weather.location.name}` : 'WHO Solar UV Classification'}
               </span>
               <CopyResultButton text={copyText} />
@@ -749,9 +749,9 @@ export function UvIndexCheckerTool() {
               <ResultTile label="WHO Risk Category" value={info.category} />
               <ResultTile label="Peak Today / Burn Window" value={mode === 'live' && weather ? `Peak ${weather.uvMaxToday}` : info.burnWindowMinutes} />
             </div>
-            <div className="text-sm text-[#172C35] dark:text-[#D4E6EA] space-y-1">
+            <div className="text-sm text-[#163326] dark:text-[#D4E6EA] space-y-1">
               <p><strong>Protection:</strong> {info.spf}</p>
-              <p className="text-[#556B73] dark:text-[#9BB5BF]">{info.guidance}</p>
+              <p className="text-[#4F6B5D] dark:text-[#9DB8A9]">{info.guidance}</p>
             </div>
           </div>
 
@@ -760,9 +760,9 @@ export function UvIndexCheckerTool() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={weather.hourlyPreview} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                  <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="#71838A" />
-                  <YAxis tick={{ fontSize: 11 }} stroke="#71838A" />
-                  <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11 }} stroke="#6B8778" />
+                  <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" />
+                  <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
                   <Bar dataKey="uvIndex" name="UV Index" fill="#F5C76B" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -800,7 +800,7 @@ export function RainfallCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
         <div>
-          <label htmlFor="rain-depth" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Rainfall Depth</label>
+          <label htmlFor="rain-depth" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Rainfall Depth</label>
           <div className="flex gap-2">
             <input id="rain-depth" type="number" min="0" step="0.5" value={depth} onChange={(e) => setDepth(e.target.value)} className={inputCls} />
             <select aria-label="Depth unit" value={depthUnit} onChange={(e) => setDepthUnit(e.target.value as 'mm' | 'in')} className={selectCls}>
@@ -810,7 +810,7 @@ export function RainfallCalculatorTool() {
           </div>
         </div>
         <div>
-          <label htmlFor="rain-area" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Catchment Area</label>
+          <label htmlFor="rain-area" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Catchment Area</label>
           <div className="flex gap-2">
             <input id="rain-area" type="number" min="0" step="1" value={area} onChange={(e) => setArea(e.target.value)} className={inputCls} />
             <select aria-label="Area unit" value={areaUnit} onChange={(e) => setAreaUnit(e.target.value as 'm2' | 'ft2')} className={selectCls}>
@@ -820,7 +820,7 @@ export function RainfallCalculatorTool() {
           </div>
         </div>
         <div>
-          <label htmlFor="rain-coeff" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Surface Runoff Efficiency</label>
+          <label htmlFor="rain-coeff" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Surface Runoff Efficiency</label>
           <select id="rain-coeff" value={coeff} onChange={(e) => setCoeff(e.target.value)} className={`w-full ${selectCls}`}>
             <option value="0.90">Metal / Sloped Roof (0.90)</option>
             <option value="0.80">Concrete / Tile Roof (0.80)</option>
@@ -837,9 +837,9 @@ export function RainfallCalculatorTool() {
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#556B73] dark:text-[#8DA9B3]">Harvestable Rainwater Volume</span>
+          <span className="text-xs font-semibold text-[#4F6B5D] dark:text-[#8AA697]">Harvestable Rainwater Volume</span>
           <CopyResultButton text={copyText} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -902,11 +902,11 @@ export function WeatherHistoryTool() {
         className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end"
       >
         <div className="sm:col-span-4">
-          <label htmlFor="hist-start" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Start Date (Past)</label>
+          <label htmlFor="hist-start" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Start Date (Past)</label>
           <input id="hist-start" type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={inputCls} />
         </div>
         <div className="sm:col-span-4">
-          <label htmlFor="hist-end" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">End Date (Past)</label>
+          <label htmlFor="hist-end" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">End Date (Past)</label>
           <input id="hist-end" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className={inputCls} />
         </div>
         <div className="sm:col-span-4 flex gap-2">
@@ -925,7 +925,7 @@ export function WeatherHistoryTool() {
       {days.length > 0 && !loading && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium text-[#556B73] dark:text-[#8DA9B3]">
+            <span className="text-xs font-medium text-[#4F6B5D] dark:text-[#8AA697]">
               Historical ERA5 Reanalysis · {days.length} archived days for {location.name}
             </span>
             <CopyResultButton text={copyText} label="Copy Period Summary" />
@@ -942,12 +942,12 @@ export function WeatherHistoryTool() {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={days} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#71838A" minTickGap={24} />
-                <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit="°C" />
-                <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
+                <XAxis dataKey="date" tick={{ fontSize: 11 }} stroke="#6B8778" minTickGap={24} />
+                <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit="°C" />
+                <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
                 <Line type="monotone" dataKey="tempMaxC" name="Daily High (°C)" stroke="#F5C76B" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="tempMeanC" name="Daily Mean (°C)" stroke="#087F8C" strokeWidth={2.2} dot={false} />
-                <Line type="monotone" dataKey="tempMinC" name="Daily Low (°C)" stroke="#65C7A5" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="tempMeanC" name="Daily Mean (°C)" stroke="#15803D" strokeWidth={2.2} dot={false} />
+                <Line type="monotone" dataKey="tempMinC" name="Daily Low (°C)" stroke="#84CC16" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -957,11 +957,28 @@ export function WeatherHistoryTool() {
   );
 }
 
-export function ResultTile({ label, value }: { label: string; value: string }) {
+export function ResultTile({
+  label,
+  value,
+  note,
+  accent,
+}: {
+  label: string;
+  value: string;
+  note?: string;
+  accent?: boolean;
+}) {
   return (
-    <div className="p-4 rounded-xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F]">
-      <p className="text-xs text-[#556B73] dark:text-[#8DA9B3]">{label}</p>
-      <p className="text-xl sm:text-2xl font-bold font-data text-[#087F8C] dark:text-[#65C7A5] mt-1">{value}</p>
+    <div
+      className={`p-4 rounded-xl border ${
+        accent
+          ? 'bg-[#EAF5EE] dark:bg-[#163125] border-[#15803D]/40 dark:border-[#84CC16]/40'
+          : 'bg-white dark:bg-[#12261E] border-[#D2E7DC] dark:border-[#214034]'
+      }`}
+    >
+      <p className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">{label}</p>
+      <p className="text-xl sm:text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16] mt-1">{value}</p>
+      {note && <p className="text-[11px] text-[#5A7567] dark:text-[#9DB8A9] mt-1 leading-snug">{note}</p>}
     </div>
   );
 }

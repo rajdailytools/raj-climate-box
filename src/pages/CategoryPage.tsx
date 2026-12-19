@@ -1,12 +1,12 @@
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Globe2 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ToolCard } from '../components/ToolCard';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { CATEGORY_PAGES, getCategoryPageBySlug, SITE_ORIGIN } from '../seo/siteRoutes';
 import { getToolsByCategory } from '../tools/toolsCatalog';
-import { getPublishedArticles } from '../data/climateArticles';
+import { COUNTRIES_CATALOG } from '../data/countries';
 import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -18,8 +18,6 @@ export function CategoryPage() {
     () => (category ? getToolsByCategory(category.id) : []),
     [category]
   );
-
-  const relatedGuides = useMemo(() => getPublishedArticles().slice(0, 3), []);
 
   const jsonLd = useMemo(() => {
     if (!category) return undefined;
@@ -66,26 +64,26 @@ export function CategoryPage() {
       />
 
       <header className="max-w-3xl space-y-3">
-        <p className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5]">
+        <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
           Category Hub · <span className="font-data">{tools.length}</span> Scientific Tools
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172C35] dark:text-[#EAF5F6]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
           {category.headline}
         </h1>
-        <p className="text-base leading-relaxed text-[#556B73] dark:text-[#9BB5BF]">
+        <p className="text-base leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
           {category.intro}
         </p>
       </header>
 
       {/* Scientific Highlights */}
-      <section className="p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
-        <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">
-          What You Can Analyze in {category.name}
+      <section className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
+        <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
+          What You Can Calculate in {category.name}
         </h2>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#556B73] dark:text-[#9BB5BF]">
+        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
           {category.highlights.map((item) => (
             <li key={item} className="flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] mt-0.5 shrink-0" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-[#84CC16] mt-0.5 shrink-0" aria-hidden="true" />
               <span className="leading-relaxed">{item}</span>
             </li>
           ))}
@@ -96,7 +94,7 @@ export function CategoryPage() {
 
       {/* Tools Grid with Desktop Sidebar */}
       <section className="space-y-5">
-        <h2 className="text-2xl font-bold text-[#172C35] dark:text-[#EAF5F6]">
+        <h2 className="text-2xl font-bold text-[#163326] dark:text-[#E8F4ED]">
           All {category.name}
         </h2>
         <div className="flex flex-col xl:flex-row xl:items-start gap-8">
@@ -111,44 +109,41 @@ export function CategoryPage() {
         </div>
       </section>
 
-      {/* Internal Cross-Linking: Related Guides & Other Categories */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-[#DFEBEB] dark:border-[#1E3F4F]">
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">Related Climate Guides</h2>
-            <Link to="/guides" className="text-xs font-semibold text-[#087F8C] dark:text-[#65C7A5] hover:underline">
-              All Guides
-            </Link>
+      {/* Internal Cross-Linking: Country Editions & Other Categories (Tools-Only) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 border-t border-[#D2E7DC] dark:border-[#214034]">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
+          <div className="flex items-center gap-2">
+            <Globe2 className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">Browse by Country Edition</h2>
           </div>
-          <ul className="space-y-3 text-sm">
-            {relatedGuides.map((g) => (
-              <li key={g.slug}>
-                <Link
-                  to={g.path}
-                  className="font-medium text-[#172C35] dark:text-[#EAF5F6] hover:text-[#087F8C] dark:hover:text-[#65C7A5] transition-colors"
-                >
-                  {g.title}
-                </Link>
-                <p className="text-xs text-[#556B73] dark:text-[#8DA9B3] mt-0.5">{g.category} · {g.readTime}</p>
-              </li>
+          <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-2 gap-2.5">
+            {COUNTRIES_CATALOG.map((c) => (
+              <Link
+                key={c.slug}
+                to={c.path}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#E3F0E8] dark:border-[#1B352A] hover:border-[#15803D] dark:hover:border-[#84CC16] text-xs font-semibold text-[#163326] dark:text-[#E8F4ED] transition-colors"
+              >
+                <span aria-hidden="true">{c.flag}</span>
+                <span className="truncate">{c.shortName}</span>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#102B37] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-4">
-          <h2 className="text-base font-bold text-[#172C35] dark:text-[#EAF5F6]">Explore Other Categories</h2>
-          <div className="space-y-3">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
+          <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">Explore Other Categories</h2>
+          <div className="space-y-2.5">
             {otherCategories.map((other) => (
               <Link
                 key={other.slug}
                 to={other.path}
-                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#E5F0F0] dark:border-[#183847] hover:border-[#087F8C] dark:hover:border-[#65C7A5] transition-colors"
+                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#E3F0E8] dark:border-[#1B352A] hover:border-[#15803D] dark:hover:border-[#84CC16] transition-colors"
               >
-                <div>
-                  <h3 className="text-sm font-semibold text-[#172C35] dark:text-[#EAF5F6]">{other.name}</h3>
-                  <p className="text-xs text-[#556B73] dark:text-[#8DA9B3] mt-0.5 line-clamp-1">{other.headline}</p>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">{other.name}</h3>
+                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] mt-0.5 truncate">{other.headline}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#087F8C] dark:text-[#65C7A5] shrink-0" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#15803D] dark:text-[#84CC16] shrink-0" aria-hidden="true" />
               </Link>
             ))}
           </div>

@@ -23,11 +23,11 @@ import {
 import { ResultTile } from './WeatherTools';
 
 const inputCls =
-  'w-full h-11 px-3.5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-data text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'w-full h-11 px-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-data text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const selectCls =
-  'w-full h-11 px-3 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] text-sm font-medium text-[#172C35] dark:text-[#EAF5F6] focus:border-[#087F8C] dark:focus:border-[#65C7A5] focus:outline-none';
+  'w-full h-11 px-3 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none';
 const resetBtnCls =
-  'inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#DFEBEB] dark:border-[#1E3F4F] bg-white dark:bg-[#091D27] text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] hover:text-[#172C35] dark:hover:text-white cursor-pointer';
+  'inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0B1712] text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] hover:text-[#163326] dark:hover:text-white cursor-pointer';
 
 // 16. Carbon Footprint Calculator
 export function CarbonFootprintCalculatorTool() {
@@ -45,10 +45,10 @@ export function CarbonFootprintCalculatorTool() {
   const res = calculateCarbonFootprint(inputs);
 
   const chartData = [
-    { name: 'Electricity', tons: Number(res.electricityTons.toFixed(2)), fill: '#087F8C' },
-    { name: 'Road Travel', tons: Number(res.transportTons.toFixed(2)), fill: '#12A6A6' },
+    { name: 'Electricity', tons: Number(res.electricityTons.toFixed(2)), fill: '#15803D' },
+    { name: 'Road Travel', tons: Number(res.transportTons.toFixed(2)), fill: '#0284C7' },
     { name: 'Flights', tons: Number(res.flightsTons.toFixed(2)), fill: '#F5C76B' },
-    { name: 'Diet', tons: Number(res.dietTons.toFixed(2)), fill: '#65C7A5' },
+    { name: 'Diet', tons: Number(res.dietTons.toFixed(2)), fill: '#84CC16' },
   ];
 
   const copyText = `Estimated Annual Carbon Footprint: ${res.totalTons.toFixed(2)} tCO₂e/yr (Electricity ${res.electricityTons.toFixed(2)}t, Car ${res.transportTons.toFixed(2)}t, Flights ${res.flightsTons.toFixed(2)}t, Diet ${res.dietTons.toFixed(2)}t). Note: Activity-factor estimate, not a metered audit.`;
@@ -57,7 +57,7 @@ export function CarbonFootprintCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="cf-kwh" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-kwh" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Monthly Electricity (kWh)
           </label>
           <input
@@ -70,7 +70,7 @@ export function CarbonFootprintCalculatorTool() {
           />
         </div>
         <div>
-          <label htmlFor="cf-grid" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-grid" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Regional Electricity Grid
           </label>
           <select
@@ -87,7 +87,7 @@ export function CarbonFootprintCalculatorTool() {
           </select>
         </div>
         <div>
-          <label htmlFor="cf-car" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-car" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Car Driving (km / week)
           </label>
           <input
@@ -100,7 +100,7 @@ export function CarbonFootprintCalculatorTool() {
           />
         </div>
         <div>
-          <label htmlFor="cf-fuel" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-fuel" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Fuel Economy (L / 100 km)
           </label>
           <input
@@ -114,7 +114,7 @@ export function CarbonFootprintCalculatorTool() {
           />
         </div>
         <div>
-          <label htmlFor="cf-flights" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-flights" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Short / Long Flights per Year
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -140,7 +140,7 @@ export function CarbonFootprintCalculatorTool() {
           </div>
         </div>
         <div>
-          <label htmlFor="cf-diet" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">
+          <label htmlFor="cf-diet" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">
             Dietary Profile
           </label>
           <select
@@ -158,7 +158,7 @@ export function CarbonFootprintCalculatorTool() {
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs text-[#556B73] dark:text-[#8DA9B3]">
+        <span className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">
           Estimate Model — based on average IEA/EPA/DEFRA lifecycle emission factors
         </span>
         <div className="flex gap-2">
@@ -169,7 +169,7 @@ export function CarbonFootprintCalculatorTool() {
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-5">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           <ResultTile label="Estimated Annual CO₂e" value={`${res.totalTons.toFixed(2)} tCO₂e`} />
           <ResultTile
@@ -183,9 +183,9 @@ export function CarbonFootprintCalculatorTool() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-              <XAxis dataKey="name" tick={{ fontSize: 12 }} stroke="#71838A" />
-              <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit=" t" />
-              <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
+              <XAxis dataKey="name" tick={{ fontSize: 12 }} stroke="#6B8778" />
+              <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit=" t" />
+              <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
               <Bar dataKey="tons" name="Metric Tons CO₂e/yr" radius={[6, 6, 0, 0]}>
                 {chartData.map((entry) => (
                   <Cell key={entry.name} fill={entry.fill} />
@@ -218,23 +218,23 @@ export function WaterFootprintCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
-          <label htmlFor="wf-shower" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Shower (min/day)</label>
+          <label htmlFor="wf-shower" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Shower (min/day)</label>
           <input id="wf-shower" type="number" min="0" value={inputs.showerMinutesDay} onChange={(e) => setInputs({ ...inputs, showerMinutesDay: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="wf-laundry" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Laundry (loads/wk)</label>
+          <label htmlFor="wf-laundry" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Laundry (loads/wk)</label>
           <input id="wf-laundry" type="number" min="0" value={inputs.laundryLoadsWeek} onChange={(e) => setInputs({ ...inputs, laundryLoadsWeek: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="wf-dish" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Dishwasher (loads/wk)</label>
+          <label htmlFor="wf-dish" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Dishwasher (loads/wk)</label>
           <input id="wf-dish" type="number" min="0" value={inputs.dishwasherLoadsWeek} onChange={(e) => setInputs({ ...inputs, dishwasherLoadsWeek: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="wf-size" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Household Members</label>
+          <label htmlFor="wf-size" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Household Members</label>
           <input id="wf-size" type="number" min="1" value={inputs.householdSize} onChange={(e) => setInputs({ ...inputs, householdSize: Math.max(1, Number(e.target.value) || 1) })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="wf-diet" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Diet Pattern</label>
+          <label htmlFor="wf-diet" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Diet Pattern</label>
           <select id="wf-diet" value={inputs.dietType} onChange={(e) => setInputs({ ...inputs, dietType: e.target.value as WaterInputs['dietType'] })} className={selectCls}>
             <option value="plant-based">Plant-Based</option>
             <option value="vegetarian">Vegetarian</option>
@@ -245,14 +245,14 @@ export function WaterFootprintCalculatorTool() {
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs text-[#556B73] dark:text-[#8DA9B3]">Water Footprint Network & EPA WaterSense estimation model</span>
+        <span className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">Water Footprint Network & EPA WaterSense estimation model</span>
         <div className="flex gap-2">
           <button type="button" onClick={() => setInputs(defaultState)} className={resetBtnCls}><RotateCcw className="w-3.5 h-3.5" /> Reset</button>
           <CopyResultButton text={copyText} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <ResultTile label="Direct Tap Water / Day" value={`${Math.round(res.directPerPersonDay)} L`} />
           <ResultTile label="Virtual Diet Water / Day" value={`${Math.round(res.virtualPerPersonDay).toLocaleString()} L`} />
@@ -291,40 +291,40 @@ export function HouseholdEnergyCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="en-hvac-kw" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">HVAC / AC Power (kW)</label>
+          <label htmlFor="en-hvac-kw" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">HVAC / AC Power (kW)</label>
           <input id="en-hvac-kw" type="number" step="0.1" min="0" value={inputs.hvacKw} onChange={(e) => setInputs({ ...inputs, hvacKw: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="en-hvac-h" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">HVAC Runtime (hrs/day)</label>
+          <label htmlFor="en-hvac-h" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">HVAC Runtime (hrs/day)</label>
           <input id="en-hvac-h" type="number" step="0.5" min="0" max="24" value={inputs.hvacHoursDay} onChange={(e) => setInputs({ ...inputs, hvacHoursDay: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="en-app" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Appliances Load (kWh/day)</label>
+          <label htmlFor="en-app" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Appliances Load (kWh/day)</label>
           <input id="en-app" type="number" step="0.5" min="0" value={inputs.appliancesKwhDay} onChange={(e) => setInputs({ ...inputs, appliancesKwhDay: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="en-light-w" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Total Lighting (Watts)</label>
+          <label htmlFor="en-light-w" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Total Lighting (Watts)</label>
           <input id="en-light-w" type="number" min="0" value={inputs.lightingWatts} onChange={(e) => setInputs({ ...inputs, lightingWatts: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="en-rate" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Tariff ($ per kWh)</label>
+          <label htmlFor="en-rate" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Tariff ($ per kWh)</label>
           <input id="en-rate" type="number" step="0.01" min="0" value={inputs.electricityRatePerKwh} onChange={(e) => setInputs({ ...inputs, electricityRatePerKwh: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="en-grid" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Grid Carbon Factor (kg/kWh)</label>
+          <label htmlFor="en-grid" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Grid Carbon Factor (kg/kWh)</label>
           <input id="en-grid" type="number" step="0.01" min="0" value={inputs.gridEmissionKgPerKwh} onChange={(e) => setInputs({ ...inputs, gridEmissionKgPerKwh: Number(e.target.value) || 0 })} className={inputCls} />
         </div>
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs text-[#556B73] dark:text-[#8DA9B3]">Estimate based on constant 30-day duty cycle</span>
+        <span className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">Estimate based on constant 30-day duty cycle</span>
         <div className="flex gap-2">
           <button type="button" onClick={() => setInputs(defaultState)} className={resetBtnCls}><RotateCcw className="w-3.5 h-3.5" /> Reset</button>
           <CopyResultButton text={copyText} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F] space-y-5">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] space-y-5">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <ResultTile label="Monthly Usage" value={`${res.totalKwhMonth.toFixed(1)} kWh`} />
           <ResultTile label="Annual Usage" value={`${Math.round(res.annualKwh).toLocaleString()} kWh`} />
@@ -335,10 +335,10 @@ export function HouseholdEnergyCalculatorTool() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#94A3B8" strokeOpacity={0.2} />
-              <XAxis dataKey="category" tick={{ fontSize: 12 }} stroke="#71838A" />
-              <YAxis tick={{ fontSize: 11 }} stroke="#71838A" unit=" kWh" />
-              <Tooltip contentStyle={{ backgroundColor: '#091D27', borderColor: '#1E3F4F', borderRadius: 10, color: '#EAF5F6', fontSize: 12 }} />
-              <Bar dataKey="kwh" name="Monthly kWh" fill="#12A6A6" radius={[6, 6, 0, 0]} />
+              <XAxis dataKey="category" tick={{ fontSize: 12 }} stroke="#6B8778" />
+              <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit=" kWh" />
+              <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
+              <Bar dataKey="kwh" name="Monthly kWh" fill="#0284C7" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -371,36 +371,36 @@ export function SolarRadiationCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
-          <label htmlFor="sol-lat" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Latitude (°)</label>
+          <label htmlFor="sol-lat" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Latitude (°)</label>
           <input id="sol-lat" type="number" min="-89" max="89" step="0.1" value={lat} onChange={(e) => setLat(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="sol-doy" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Day of Year (1–365)</label>
+          <label htmlFor="sol-doy" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Day of Year (1–365)</label>
           <input id="sol-doy" type="number" min="1" max="365" value={dayOfYear} onChange={(e) => setDayOfYear(Math.min(365, Math.max(1, Number(e.target.value) || 1)))} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="sol-cloud" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Cloud Cover (%)</label>
+          <label htmlFor="sol-cloud" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Cloud Cover (%)</label>
           <input id="sol-cloud" type="number" min="0" max="100" value={cloudPct} onChange={(e) => setCloudPct(Math.min(100, Math.max(0, Number(e.target.value) || 0)))} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="sol-area" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">PV Array Area (m²)</label>
+          <label htmlFor="sol-area" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">PV Array Area (m²)</label>
           <input id="sol-area" type="number" min="0" value={panelArea} onChange={(e) => setPanelArea(Number(e.target.value) || 0)} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="sol-eff" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Panel Efficiency (%)</label>
+          <label htmlFor="sol-eff" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Panel Efficiency (%)</label>
           <input id="sol-eff" type="number" min="5" max="45" value={efficiency} onChange={(e) => setEfficiency(Number(e.target.value) || 20)} className={inputCls} />
         </div>
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs text-[#556B73] dark:text-[#8DA9B3]">Horizontal clear-sky & Kasten-Czeplak cloud attenuation estimate (0.82 PV performance ratio)</span>
+        <span className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">Horizontal clear-sky & Kasten-Czeplak cloud attenuation estimate (0.82 PV performance ratio)</span>
         <div className="flex gap-2">
           <button type="button" onClick={reset} className={resetBtnCls}><RotateCcw className="w-3.5 h-3.5" /> Reset</button>
           <CopyResultButton text={copyText} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <ResultTile label="Surface Insolation" value={`${res.surfaceInsolationKwhM2.toFixed(2)} kWh/m²`} />
           <ResultTile label="Peak Noon Irradiance" value={`${Math.round(res.peakIrradianceWm2)} W/m²`} />
@@ -432,11 +432,11 @@ export function TreeCarbonOffsetCalculatorTool() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
-          <label htmlFor="tr-tons" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Annual Emissions (tCO₂ / yr)</label>
+          <label htmlFor="tr-tons" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Annual Emissions (tCO₂ / yr)</label>
           <input id="tr-tons" type="number" min="0.1" step="0.5" value={tons} onChange={(e) => setTons(Math.max(0, Number(e.target.value) || 0))} className={inputCls} />
         </div>
         <div>
-          <label htmlFor="tr-biome" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Forest Climate Biome</label>
+          <label htmlFor="tr-biome" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Forest Climate Biome</label>
           <select id="tr-biome" value={biome} onChange={(e) => setBiome(e.target.value as 'tropical' | 'temperate' | 'boreal')} className={selectCls}>
             <option value="tropical">Tropical (~25.0 kg CO₂/tree/yr)</option>
             <option value="temperate">Temperate (~21.8 kg CO₂/tree/yr)</option>
@@ -444,20 +444,20 @@ export function TreeCarbonOffsetCalculatorTool() {
           </select>
         </div>
         <div>
-          <label htmlFor="tr-years" className="block text-xs font-semibold text-[#556B73] dark:text-[#9BB5BF] mb-1.5">Planning Horizon (Years)</label>
+          <label htmlFor="tr-years" className="block text-xs font-semibold text-[#4F6B5D] dark:text-[#9DB8A9] mb-1.5">Planning Horizon (Years)</label>
           <input id="tr-years" type="number" min="1" max="50" value={years} onChange={(e) => setYears(Math.max(1, Number(e.target.value) || 1))} className={inputCls} />
         </div>
       </div>
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs text-[#556B73] dark:text-[#8DA9B3]">Long-term ecological estimate — saplings require 10–20+ years to reach mature sequestration rates</span>
+        <span className="text-xs text-[#4F6B5D] dark:text-[#8AA697]">Long-term ecological estimate — saplings require 10–20+ years to reach mature sequestration rates</span>
         <div className="flex gap-2">
           <button type="button" onClick={reset} className={resetBtnCls}><RotateCcw className="w-3.5 h-3.5" /> Reset</button>
           <CopyResultButton text={copyText} />
         </div>
       </div>
 
-      <div className="p-5 rounded-xl bg-[#F4FAFA] dark:bg-[#091D27] border border-[#DFEBEB] dark:border-[#1E3F4F]">
+      <div className="p-5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034]">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <ResultTile label="Mature Tree Equivalents" value={`${res.treesForAnnualOffset.toLocaleString()}`} />
           <ResultTile label="Recommended Saplings (+15%)" value={`${res.recommendedPlantingWithBuffer.toLocaleString()}`} />
