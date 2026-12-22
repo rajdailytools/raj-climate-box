@@ -1,4 +1,5 @@
 import { NEW_TOOLS_CATALOG } from './newToolsCatalog';
+import { ADVANCED_TOOLS_CATALOG } from './advancedToolsCatalog';
 
 export type ToolCategoryId =
   | 'temperature'
@@ -56,8 +57,8 @@ export const TOOL_CATEGORIES: Array<{
     slug: 'temperature-climate-tools',
     name: 'Temperature & Climate Tools',
     shortName: 'Temperature',
-    description: 'Celsius/Fahrenheit converters, temperature difference, heat index, wind chill, dew point, and humidity calculators.',
-    count: 13,
+    description: 'Celsius/Fahrenheit converters, temperature difference, heat index, wind chill, dew point, humidity, and climate data analysis tools.',
+    count: 14,
   },
   {
     id: 'carbon',
@@ -88,8 +89,8 @@ export const TOOL_CATEGORIES: Array<{
     slug: 'weather-climate-calculators',
     name: 'Climate & Weather Calculators',
     shortName: 'Weather Calc',
-    description: 'Live weather, 7-day forecasts, wind speed, rainfall, pressure, UV index, solar radiation, daylight, and climate unit converters.',
-    count: 12,
+    description: 'Live weather, 7–15 day forecasts, AQI checker, weather alerts, wind speed, rainfall, pressure, UV index, solar radiation, daylight, and climate unit converters.',
+    count: 15,
   },
 ];
 
@@ -981,6 +982,7 @@ const EXISTING_TOOLS_CATALOG: ToolDefinition[] = [
 export const TOOLS_CATALOG: ToolDefinition[] = [
   ...EXISTING_TOOLS_CATALOG,
   ...NEW_TOOLS_CATALOG,
+  ...ADVANCED_TOOLS_CATALOG,
 ];
 
 export function getToolBySlug(slug: string): ToolDefinition | undefined {

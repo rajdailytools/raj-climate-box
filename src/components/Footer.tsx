@@ -1,83 +1,109 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BrandLogo } from './BrandLogo';
-import { TOOLS_CATALOG } from '../tools/toolsCatalog';
 import { COUNTRIES_CATALOG } from '../data/countries';
+import { DISPLAY_CATEGORIES } from '../data/displayCategories';
+import { TOOLS_CATALOG } from '../tools/toolsCatalog';
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#0E1E17]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-[#E3F0E8] dark:border-[#1B352A]">
+    <footer className="mt-16 border-t border-[#CBD5E1] dark:border-[#38BDF8]/22 bg-[#E2E8F0]/55 dark:bg-[#050A2B]/90 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 sm:pb-32">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
           {/* Brand Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link to="/" aria-label="RajClimateBox Home">
-              <BrandLogo />
+          <div className="space-y-3">
+            <Link to="/" className="inline-block">
+              <BrandLogo size="sm" />
             </Link>
-            <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9] max-w-sm">
-              Understand Climate. Measure Impact. Act Smarter. An international tools-only platform with {TOOLS_CATALOG.length} free climate, carbon footprint, energy, water, recycling, and weather calculators.
+            <p className="text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFF]">
+              Weather, Climate, Air Quality &amp; Environment Tools.
             </p>
-            <p className="text-xs text-[#5A7567] dark:text-[#8AA697]">
-              Domain: <span className="font-data text-[#15803D] dark:text-[#84CC16]">https://rajclimatebox.online</span>
+            <p className="text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]/85">
+              Part of <strong className="text-[#0F172A] dark:text-white">RajToolBox Network</strong>.
+              <br />
+              Owner / Founder:{' '}
+              <strong className="text-[#0F172A] dark:text-white">Raj Singh Sengar</strong>.
+            </p>
+            <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+              {TOOLS_CATALOG.length} free browser-based tools • Live data via Open-Meteo &amp; CAMS • Historical records from NASA, NOAA &amp; CSIRO.
             </p>
           </div>
 
-          {/* Tool Categories */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">Tool Categories</h3>
-            <ul className="space-y-2 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
-              <li><Link to="/category/temperature-climate-tools" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Temperature & Climate Tools</Link></li>
-              <li><Link to="/category/carbon-footprint-tools" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Carbon Footprint Tools</Link></li>
-              <li><Link to="/category/energy-sustainability-tools" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Energy & Sustainability Tools</Link></li>
-              <li><Link to="/category/water-environment-tools" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Water & Environment Tools</Link></li>
-              <li><Link to="/category/weather-climate-calculators" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Climate & Weather Calculators</Link></li>
-              <li><Link to="/all-tools" className="font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline">View All {TOOLS_CATALOG.length} Tools</Link></li>
+          {/* Platform Links */}
+          <div>
+            <h3 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFF] mb-3">
+              Platform
+            </h3>
+            <ul className="space-y-2 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
+              <li><Link to="/" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Home</Link></li>
+              <li><Link to="/all-tools" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Tools ({TOOLS_CATALOG.length})</Link></li>
+              <li><Link to="/categories" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Categories ({DISPLAY_CATEGORIES.length})</Link></li>
+              <li><Link to="/countries" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Countries (10)</Link></li>
+              <li><Link to="/saved" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Saved Tools</Link></li>
+              <li><Link to="/climate-insights" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">Climate Insights</Link></li>
+              <li><Link to="/sitemap" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">HTML Sitemap</Link></li>
             </ul>
           </div>
 
-          {/* Countries */}
-          <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">10 Country Editions</h3>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
-              {COUNTRIES_CATALOG.map((country) => (
-                <li key={country.slug}>
+          {/* Popular Categories */}
+          <div>
+            <h3 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFF] mb-3">
+              Categories
+            </h3>
+            <ul className="space-y-2 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
+              {DISPLAY_CATEGORIES.slice(0, 7).map((cat) => (
+                <li key={cat.slug}>
+                  <Link to={cat.path} className="hover:text-[#2563EB] dark:hover:text-[#00E5FF] transition-colors">
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link to="/categories" className="font-bold text-[#2563EB] dark:text-[#FACC15] hover:underline">
+                  View all 15 categories →
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Countries & Legal */}
+          <div className="space-y-5">
+            <div>
+              <h3 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFF] mb-3">
+                Countries
+              </h3>
+              <div className="flex flex-wrap gap-1.5">
+                {COUNTRIES_CATALOG.map((country) => (
                   <Link
+                    key={country.slug}
                     to={country.path}
-                    className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors inline-flex items-center gap-1.5"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-white/80 dark:bg-[#101B5C]/75 border border-[#CBD5E1] dark:border-[#38BDF8]/20 text-[#334155] dark:text-[#E2E8F0] hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
                   >
                     <span aria-hidden="true">{country.flag}</span>
                     <span>{country.shortName}</span>
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+                ))}
+              </div>
+            </div>
 
-          {/* Platform & Legal */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">Platform & Legal</h3>
-            <ul className="space-y-2 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
-              <li><Link to="/climate-insights" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Climate Insights</Link></li>
-              <li><Link to="/about" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Contact Us</Link></li>
-              <li><Link to="/privacy-policy" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/terms-and-conditions" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Terms & Conditions</Link></li>
-              <li><Link to="/disclaimer" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">Disclaimer</Link></li>
-              <li><Link to="/sitemap" className="font-medium text-[#15803D] dark:text-[#84CC16] hover:underline">HTML Sitemap</Link></li>
-              <li><a href="/sitemap.xml" className="hover:text-[#15803D] dark:hover:text-[#84CC16] transition-colors">XML Sitemap</a></li>
-            </ul>
+            <div>
+              <h3 className="font-display text-sm font-bold text-[#0F172A] dark:text-[#F8FAFF] mb-2">
+                Company &amp; Legal
+              </h3>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
+                <li><Link to="/about" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">About</Link></li>
+                <li><Link to="/contact" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Contact</Link></li>
+                <li><Link to="/privacy-policy" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Privacy Policy</Link></li>
+                <li><Link to="/terms-and-conditions" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Terms and Conditions</Link></li>
+                <li><Link to="/disclaimer" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Disclaimer</Link></li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Exact Required Footer Branding */}
-        <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
-          <p className="font-medium text-[#163326] dark:text-[#E8F4ED]">
-            © RajClimateBox. All Rights Reserved.
-          </p>
-          <p>Founded and owned by Raj Singh Sengar.</p>
-          <p className="font-medium text-[#15803D] dark:text-[#84CC16]">
-            Part of RajToolBox Network.
-          </p>
+        <div className="mt-10 pt-6 border-t border-[#CBD5E1]/75 dark:border-[#38BDF8]/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
+          <p>© {new Date().getFullYear()} RajClimateBox.online • Part of RajToolBox Network.</p>
+          <p>Founded by Raj Singh Sengar • Tools-only platform (no articles/blogs).</p>
         </div>
       </div>
     </footer>

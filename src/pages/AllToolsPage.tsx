@@ -1,486 +1,218 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { TOOLS_CATALOG, type ToolDefinition } from '../tools/toolsCatalog';
+import { DISPLAY_CATEGORIES, getToolsForDisplayCategory } from '../data/displayCategories';
+import { COUNTRIES_CATALOG } from '../data/countries';
+import { ToolOrbCard } from '../components/ToolOrbCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ToolCard } from '../components/ToolCard';
-import {
-  TOOL_CATEGORIES,
-  ToolCategoryId,
-  ToolDefinition,
-  TOOLS_CATALOG,
-} from '../tools/toolsCatalog';
-import {
-  COUNTRIES_CATALOG,
-  CountrySlug,
-  getCountryBySlug,
-  getSavedCountrySlug,
-} from '../data/countries';
-import { CATEGORY_PAGES } from '../seo/siteRoutes';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
-import { AdsterraBanner } from '../components/ads/AdsterraBanner';
-
-type SortOption = 'relevance' | 'alphabetical' | 'recent';
-type DataNatureFilter = 'all' | ToolDefinition['dataNature'];
-
-const TOOL_TYPE_OPTIONS: Array<{ value: DataNatureFilter; label: string }> = [
-  { value: 'all', label: 'All Tool Types' },
-  { value: 'Exact Scientific Formula', label: 'Calculators & Formulas' },
-  { value: 'Environmental Estimate Model', label: 'Impact Estimators' },
-  { value: 'Live Meteorological API', label: 'Live Weather API' },
-  { value: 'Historical Observed Dataset', label: 'Climate Datasets' },
-];
 
 export function AllToolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const savedCountry = useMemo(() => getSavedCountrySlug(), []);
-
+  const initialQuery = searchParams.get('q') ?? '';
   const initialCat = searchParams.get('category') ?? 'all';
-  const validCategories = ['all', ...TOOL_CATEGORIES.map((c) => c.id)];
 
-  const [query, setQuery] = useState(searchParams.get('q') ?? '');
-  const [selectedCategory, setSelectedCategory] = useState<'all' | ToolCategoryId>(
-    validCategories.includes(initialCat) ? (initialCat as 'all' | ToolCategoryId) : 'all'
-  );
-  const [selectedCountry, setSelectedCountry] = useState<'all' | CountrySlug>(() => {
-    const param = searchParams.get('country');
-    if (param && getCountryBySlug(param)) return param as CountrySlug;
-    return 'all';
-  });
-  const [selectedType, setSelectedType] = useState<DataNatureFilter>('all');
-  const [onlyPopular, setOnlyPopular] = useState(searchParams.get('popular') === '1');
-  const [onlyRecent, setOnlyRecent] = useState(searchParams.get('recent') === '1');
-  const [sortBy, setSortBy] = useState<SortOption>('relevance');
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-
-  const jsonLd = useMemo(
-    () =>
-      buildBreadcrumbJsonLd([
-        { name: 'Home', path: '/' },
-        { name: 'All Tools', path: '/all-tools' },
-      ]),
-    []
-  );
+  const [query, setQuery] = useState(initialQuery);
+  const [categorySlug, setCategorySlug] = useState(initialCat);
+  const [toolType, setToolType] = useState('all');
+  const [countrySlug, setCountrySlug] = useState('all');
+  const [sortBy, setSortBy] = useState<'relevance' | 'az'>('relevance');
 
   useSeo({
-    title: `All ${TOOLS_CATALOG.length} Climate, Weather & Environmental Tools | RajClimateBox`,
-    description: `Search and filter all ${TOOLS_CATALOG.length} free climate, weather, carbon footprint, energy, water, recycling, and temperature tools across 10 countries on RajClimateBox.`,
+    title: `All ${TOOLS_CATALOG.length} Weather, Climate, AQI & Eco Tools | RajClimateBox`,
+    description: `Browse and filter all ${TOOLS_CATALOG.length} free weather, forecast, air quality (AQI), temperature, carbon, solar, water, and climate tools on RajClimateBox.`,
     canonicalPath: '/all-tools',
-    jsonLd,
+    jsonLd: buildBreadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: `All ${TOOLS_CATALOG.length} Tools`, path: '/all-tools' },
+    ]),
   });
 
-  const syncParam = (key: string, value: string | null) => {
-    const next = new URLSearchParams(searchParams);
-    if (!value || value === 'all' || value === '0') next.delete(key);
-    else next.set(key, value);
-    setSearchParams(next, { replace: true });
-  };
-
-  const resetAllFilters = () => {
-    setQuery('');
-    setSelectedCategory('all');
-    setSelectedCountry('all');
-    setSelectedType('all');
-    setOnlyPopular(false);
-    setOnlyRecent(false);
-    setSortBy('relevance');
-    setSearchParams({}, { replace: true });
-  };
-
-  const activeCountryProfile = selectedCountry !== 'all' ? getCountryBySlug(selectedCountry) : undefined;
-
   const filteredTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    let list: ToolDefinition[] =
+      categorySlug === 'all' ? [...TOOLS_CATALOG] : getToolsForDisplayCategory(categorySlug);
 
-    const list = TOOLS_CATALOG.filter((tool) => {
-      if (selectedCategory !== 'all' && tool.category !== selectedCategory) return false;
-      if (selectedType !== 'all' && tool.dataNature !== selectedType) return false;
-      if (onlyPopular && !tool.popular) return false;
-      if (onlyRecent && !tool.recentlyAdded) return false;
-
-      if (activeCountryProfile) {
-        const matchesRec = activeCountryProfile.recommendedToolSlugs.includes(tool.slug);
-        const matchesTag = (tool.countryTags ?? []).some(
-          (t) => t.toLowerCase() === activeCountryProfile.slug
-        );
-        if (!matchesRec && !matchesTag) return false;
-      }
-
-      if (!q) return true;
-      return (
-        tool.name.toLowerCase().includes(q) ||
-        tool.shortTitle.toLowerCase().includes(q) ||
-        tool.summary.toLowerCase().includes(q) ||
-        tool.categoryLabel.toLowerCase().includes(q) ||
-        tool.keywords.some((kw) => kw.toLowerCase().includes(q)) ||
-        (tool.countryTags ?? []).some((ct) => ct.toLowerCase().includes(q))
-      );
-    });
-
-    if (sortBy === 'alphabetical') {
-      return [...list].sort((a, b) => a.name.localeCompare(b.name));
-    }
-    if (sortBy === 'recent') {
-      return [...list].sort((a, b) => {
-        const recDiff = Number(Boolean(b.recentlyAdded)) - Number(Boolean(a.recentlyAdded));
-        return recDiff !== 0 ? recDiff : b.id - a.id;
+    if (toolType !== 'all') {
+      list = list.filter((t) => {
+        if (toolType === 'live') return t.dataNature === 'Live Meteorological API';
+        if (toolType === 'archive') return t.dataNature === 'Historical Observed Dataset';
+        if (toolType === 'formula') return t.dataNature === 'Exact Scientific Formula';
+        return t.dataNature === 'Environmental Estimate Model';
       });
     }
 
-    // Relevance sort when query is present, otherwise popular first then catalog order
-    if (q) {
-      const score = (t: ToolDefinition) => {
-        const n = t.name.toLowerCase();
-        if (n.startsWith(q)) return 4;
-        if (n.includes(q)) return 3;
-        if (t.keywords.some((k) => k.toLowerCase().includes(q))) return 2;
-        return 1;
-      };
-      return [...list].sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+    if (countrySlug !== 'all') {
+      const c = COUNTRIES_CATALOG.find((item) => item.slug === countrySlug);
+      if (c) {
+        list = list.filter(
+          (t) =>
+            c.recommendedToolSlugs.includes(t.slug) ||
+            (t.countryTags && t.countryTags.includes(countrySlug))
+        );
+      }
     }
 
-    return [...list].sort(
-      (a, b) => Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || a.id - b.id
-    );
-  }, [query, selectedCategory, selectedType, onlyPopular, onlyRecent, activeCountryProfile, sortBy]);
+    const q = query.trim().toLowerCase();
+    if (q) {
+      list = list.filter(
+        (t) =>
+          t.name.toLowerCase().includes(q) ||
+          t.shortTitle.toLowerCase().includes(q) ||
+          t.summary.toLowerCase().includes(q) ||
+          t.categoryLabel.toLowerCase().includes(q) ||
+          t.keywords.some((k) => k.toLowerCase().includes(q))
+      );
+    }
 
-  const activeChips: Array<{ id: string; label: string; onRemove: () => void }> = [];
-  if (query.trim()) {
-    activeChips.push({
-      id: 'q',
-      label: `Search: “${query.trim()}”`,
-      onRemove: () => {
-        setQuery('');
-        syncParam('q', null);
-      },
-    });
-  }
-  if (selectedCategory !== 'all') {
-    const cName = TOOL_CATEGORIES.find((c) => c.id === selectedCategory)?.name ?? selectedCategory;
-    activeChips.push({
-      id: 'category',
-      label: `Category: ${cName}`,
-      onRemove: () => {
-        setSelectedCategory('all');
-        syncParam('category', null);
-      },
-    });
-  }
-  if (activeCountryProfile) {
-    activeChips.push({
-      id: 'country',
-      label: `Country: ${activeCountryProfile.flag} ${activeCountryProfile.name}`,
-      onRemove: () => {
-        setSelectedCountry('all');
-        syncParam('country', null);
-      },
-    });
-  }
-  if (selectedType !== 'all') {
-    const tLabel = TOOL_TYPE_OPTIONS.find((o) => o.value === selectedType)?.label ?? selectedType;
-    activeChips.push({
-      id: 'type',
-      label: `Type: ${tLabel}`,
-      onRemove: () => setSelectedType('all'),
-    });
-  }
-  if (onlyPopular) {
-    activeChips.push({
-      id: 'popular',
-      label: 'Popular Only',
-      onRemove: () => {
-        setOnlyPopular(false);
-        syncParam('popular', null);
-      },
-    });
-  }
-  if (onlyRecent) {
-    activeChips.push({
-      id: 'recent',
-      label: 'Recently Added',
-      onRemove: () => {
-        setOnlyRecent(false);
-        syncParam('recent', null);
-      },
-    });
-  }
+    if (sortBy === 'az') {
+      list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return list;
+  }, [query, categorySlug, toolType, countrySlug, sortBy]);
+
+  const clearAll = () => {
+    setQuery('');
+    setCategorySlug('all');
+    setToolType('all');
+    setCountrySlug('all');
+    setSortBy('relevance');
+    setSearchParams({});
+  };
+
+  const hasFilters =
+    query.trim().length > 0 ||
+    categorySlug !== 'all' ||
+    toolType !== 'all' ||
+    countrySlug !== 'all' ||
+    sortBy !== 'relevance';
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
-      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'All Tools' }]} />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: `All ${TOOLS_CATALOG.length} Tools` }]} />
 
-      <header className="max-w-3xl space-y-3">
-        <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
-          Complete Tools Directory · <span className="font-data">{TOOLS_CATALOG.length}</span> Free Instruments
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
-          All Climate, Weather & Sustainability Tools
+      <div className="text-center max-w-2xl mx-auto space-y-3">
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#080E3B] shadow">
+          {TOOLS_CATALOG.length} Working Tools
+        </span>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFF]">
+          Complete Climate &amp; Weather <span className="text-[#2563EB] dark:text-[#00E5FF]">Toolkit</span>
         </h1>
-        <p className="text-base text-[#4F6B5D] dark:text-[#9DB8A9] leading-relaxed">
-          Combine search, category, country, tool type, and sorting filters to find the exact calculator or live tool you need. Category hubs:{' '}
-          {CATEGORY_PAGES.map((cat, idx) => (
-            <React.Fragment key={cat.slug}>
-              {idx > 0 && ' · '}
-              <Link to={cat.path} className="font-medium text-[#15803D] dark:text-[#84CC16] hover:underline">
-                {cat.name}
-              </Link>
-            </React.Fragment>
-          ))}.
+        <p className="text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]">
+          Filter across 15 specialized categories, live APIs, historical archives, exact formulas, and 10 international hubs.
         </p>
-      </header>
-
-      {/* Optional Saved Country Helper (Never Forced) */}
-      {savedCountry && selectedCountry === 'all' && (() => {
-        const saved = getCountryBySlug(savedCountry);
-        if (!saved) return null;
-        return (
-          <div className="px-4 py-3 rounded-xl bg-[#EAF5EE] dark:bg-[#10221A] border border-[#C6E2D2] dark:border-[#214034] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-            <span className="text-[#163326] dark:text-[#D5EAE0]">
-              Your saved preferred country is <strong>{saved.flag} {saved.name}</strong>. Would you like to filter recommended tools?
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedCountry(saved.slug);
-                syncParam('country', saved.slug);
-              }}
-              className="font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline cursor-pointer"
-            >
-              Apply {saved.shortName} filter
-            </button>
-          </div>
-        );
-      })()}
-
-      {/* Search + Combined Filter Control Surface */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#6B8778] absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                syncParam('q', e.target.value.trim() || null);
-              }}
-              placeholder="Search tools, formulas, or keywords (e.g., rainwater, solar, LED, car emissions, dew point)..."
-              aria-label="Search tools"
-              className="w-full h-12 pl-11 pr-10 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] placeholder:text-[#6B8778] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => {
-                  setQuery('');
-                  syncParam('q', null);
-                }}
-                aria-label="Clear search query"
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-[#6B8778] hover:text-[#163326] dark:hover:text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center gap-2 h-12 px-4 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm font-semibold text-[#163326] dark:text-[#E8F4ED] cursor-pointer shrink-0"
-          >
-            <SlidersHorizontal className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-            <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ''}</span>
-          </button>
-        </div>
-
-        {/* Combined Filter Controls (collapsible on mobile, always open on lg+) */}
-        <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} lg:block space-y-4 pt-1`}>
-          {/* Category Tabs */}
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                { id: 'all', label: `All Categories (${TOOLS_CATALOG.length})` },
-                ...TOOL_CATEGORIES.map((c) => ({ id: c.id, label: `${c.shortName} (${c.count})` })),
-              ] as Array<{ id: 'all' | ToolCategoryId; label: string }>
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => {
-                  setSelectedCategory(tab.id);
-                  syncParam('category', tab.id);
-                }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                  selectedCategory === tab.id
-                    ? 'bg-[#15803D] text-white'
-                    : 'bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9] hover:border-[#15803D]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Dropdowns + Toggles Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
-            <div className="lg:col-span-3">
-              <label htmlFor="filter-country" className="sr-only">Filter by country</label>
-              <select
-                id="filter-country"
-                value={selectedCountry}
-                onChange={(e) => {
-                  const val = e.target.value as 'all' | CountrySlug;
-                  setSelectedCountry(val);
-                  syncParam('country', val);
-                }}
-                className="w-full h-10 px-3 rounded-lg bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-xs font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
-              >
-                <option value="all">All Countries (Global)</option>
-                {COUNTRIES_CATALOG.map((c) => (
-                  <option key={c.slug} value={c.slug}>
-                    {c.flag} {c.name} ({c.currencyCode})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-3">
-              <label htmlFor="filter-type" className="sr-only">Filter by tool type</label>
-              <select
-                id="filter-type"
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value as DataNatureFilter)}
-                className="w-full h-10 px-3 rounded-lg bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-xs font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
-              >
-                {TOOL_TYPE_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="lg:col-span-3">
-              <label htmlFor="filter-sort" className="sr-only">Sort tools</label>
-              <select
-                id="filter-sort"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full h-10 px-3 rounded-lg bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-xs font-medium text-[#163326] dark:text-[#E8F4ED] focus:border-[#15803D] focus:outline-none"
-              >
-                <option value="relevance">Sort: Relevance</option>
-                <option value="alphabetical">Sort: Alphabetical (A–Z)</option>
-                <option value="recent">Sort: Recently Added</option>
-              </select>
-            </div>
-
-            <div className="lg:col-span-3 flex items-center gap-2">
-              <button
-                type="button"
-                aria-pressed={onlyPopular}
-                onClick={() => {
-                  const next = !onlyPopular;
-                  setOnlyPopular(next);
-                  syncParam('popular', next ? '1' : null);
-                }}
-                className={`flex-1 h-10 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  onlyPopular
-                    ? 'bg-[#0284C7] text-white'
-                    : 'bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9] hover:border-[#0284C7]'
-                }`}
-              >
-                Popular
-              </button>
-              <button
-                type="button"
-                aria-pressed={onlyRecent}
-                onClick={() => {
-                  const next = !onlyRecent;
-                  setOnlyRecent(next);
-                  syncParam('recent', next ? '1' : null);
-                }}
-                className={`flex-1 h-10 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                  onlyRecent
-                    ? 'bg-[#166534] text-white'
-                    : 'bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-[#4F6B5D] dark:text-[#9DB8A9] hover:border-[#166534]'
-                }`}
-              >
-                New
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Active Chips & Result Count */}
-        <div className="pt-3 border-t border-[#E3F0E8] dark:border-[#1B352A] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2">
-            {activeChips.map((chip) => (
-              <span
-                key={chip.id}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#EAF5EE] dark:bg-[#1B372B] text-xs font-medium text-[#163326] dark:text-[#D5EAE0]"
-              >
-                <span>{chip.label}</span>
-                <button
-                  type="button"
-                  onClick={chip.onRemove}
-                  aria-label={`Remove ${chip.label}`}
-                  className="hover:text-[#15803D] dark:hover:text-[#84CC16] cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </span>
-            ))}
-            {activeChips.length > 0 && (
-              <button
-                type="button"
-                onClick={resetAllFilters}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline cursor-pointer"
-              >
-                <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>Clear All Filters</span>
-              </button>
-            )}
-          </div>
-
-          <p className="text-xs font-data text-[#5A7567] dark:text-[#8AA697]" aria-live="polite">
-            Showing {filteredTools.length} of {TOOLS_CATALOG.length} tools
-          </p>
-        </div>
       </div>
 
-      <AdsterraBanner variant="320x50" slotName="all-tools-mobile" mobileOnly />
-
-      {/* Results Grid or Empty State with Desktop Sidebar */}
-      <div className="flex flex-col xl:flex-row xl:items-start gap-8">
-        <div className="flex-1 min-w-0">
-          {filteredTools.length === 0 ? (
-            <div className="p-12 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] text-center space-y-3">
-              <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">
-                No matching tools found
-              </h2>
-              <p className="text-sm text-[#4F6B5D] dark:text-[#9DB8A9] max-w-md mx-auto">
-                No tools matched your current search and filter combination. Clear your filters to browse all {TOOLS_CATALOG.length} tools.
-              </p>
-              <button
-                type="button"
-                onClick={resetAllFilters}
-                className="mt-2 px-5 py-2.5 rounded-xl bg-[#15803D] text-white text-sm font-semibold hover:bg-[#166534] cursor-pointer"
-              >
-                Clear All Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredTools.map((tool) => (
-                <ToolCard key={tool.slug} tool={tool} />
-              ))}
-            </div>
+      {/* Search & Multi-Filter Control Panel */}
+      <div className="rounded-3xl p-4 sm:p-5 bg-white/92 dark:bg-[#101B5C]/80 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl space-y-4">
+        <div className="flex items-center gap-3 px-4 py-3 rounded-full bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30">
+          <Search className="w-5 h-5 text-[#2563EB] dark:text-[#00E5FF] shrink-0" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search weather tools, AQI, forecasts, temperature, carbon, solar..."
+            aria-label="Search all tools"
+            className="flex-1 bg-transparent text-sm text-[#0F172A] dark:text-white placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="cursor-pointer">
+              <X className="w-4 h-4 text-[#64748B]" />
+            </button>
           )}
         </div>
 
-        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
-          <AdsterraBanner variant="160x300" slotName="all-tools-desktop-sidebar" desktopOnly />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <select
+            value={categorySlug}
+            onChange={(e) => setCategorySlug(e.target.value)}
+            aria-label="Filter by category"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white"
+          >
+            <option value="all">All 15 Categories</option>
+            {DISPLAY_CATEGORIES.map((c) => (
+              <option key={c.slug} value={c.slug}>{c.name}</option>
+            ))}
+          </select>
+
+          <select
+            value={toolType}
+            onChange={(e) => setToolType(e.target.value)}
+            aria-label="Filter by tool type"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white"
+          >
+            <option value="all">All Tool Types</option>
+            <option value="live">Live Meteorological API</option>
+            <option value="archive">Historical Dataset</option>
+            <option value="formula">Exact Formula / Converter</option>
+            <option value="estimate">Environmental Estimator</option>
+          </select>
+
+          <select
+            value={countrySlug}
+            onChange={(e) => setCountrySlug(e.target.value)}
+            aria-label="Filter by country"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white"
+          >
+            <option value="all">Global (All 10 Countries)</option>
+            {COUNTRIES_CATALOG.map((c) => (
+              <option key={c.slug} value={c.slug}>{c.flag} {c.name}</option>
+            ))}
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'relevance' | 'az')}
+            aria-label="Sort tools"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white"
+          >
+            <option value="relevance">Sort: Relevance</option>
+            <option value="az">Sort: A–Z</option>
+          </select>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#0F172A] dark:text-white">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#00E5FF]" />
+            Showing {filteredTools.length} of {TOOLS_CATALOG.length} tools
+          </span>
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={clearAll}
+              className="font-bold text-[#2563EB] dark:text-[#FACC15] hover:underline cursor-pointer"
+            >
+              Clear All Filters
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Results Grid */}
+      {filteredTools.length === 0 ? (
+        <div className="rounded-3xl p-12 text-center bg-white/88 dark:bg-[#101B5C]/70 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-3">
+          <p className="font-display text-xl font-bold text-[#0F172A] dark:text-white">
+            No tools matched your search
+          </p>
+          <p className="text-sm text-[#64748B] dark:text-[#CBD5E1]">
+            Try clearing your filters or searching for Live Weather, AQI, Forecast, Solar, or Temperature.
+          </p>
+          <button
+            type="button"
+            onClick={clearAll}
+            className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] cursor-pointer"
+          >
+            Show All {TOOLS_CATALOG.length} Tools
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredTools.map((tool) => (
+            <ToolOrbCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

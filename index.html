@@ -1,35 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RajClimateBox – Free Climate &amp; Environmental Tools | Understand Climate. Measure Impact.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RajClimateBox – Weather, Climate &amp; Air Quality Tools</title>
     <meta
       name="description"
-      content="Free international climate, weather, carbon footprint, energy, water, and sustainability calculators for users across 10 countries. Part of RajToolBox Network."
+      content="Get live weather updates, 7–15 day forecasts, air quality (AQI) analysis, weather alerts, climate data insights, and 53 free environmental calculators on RajClimateBox.online."
     />
     <link rel="canonical" href="https://rajclimatebox.online/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#15803D" />
+    <meta name="theme-color" content="#080E3B" />
     <meta name="monetag" content="f25a81bcf5236fc4472f815f040df259">
     <meta name="efd88f3089bb2daf466e7eec2b6cca6f5eb01789" content="efd88f3089bb2daf466e7eec2b6cca6f5eb01789" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RajClimateBox" />
-    <meta property="og:title" content="RajClimateBox – Free Climate &amp; Environmental Tools" />
+    <meta property="og:title" content="RajClimateBox – Weather, Climate &amp; Air Quality Tools" />
     <meta
       property="og:description"
-      content="Understand Climate. Measure Impact. Act Smarter. Access transparent carbon, energy, water, temperature, and weather calculators across 10 countries."
+      content="Weather. Climate. Air Quality. Environment Tools. Access live forecasts, AQI monitoring, weather alerts, climate analyzers, and 53 free tools across 10 countries."
     />
     <meta property="og:url" content="https://rajclimatebox.online/" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RajClimateBox – Free Climate &amp; Environmental Tools" />
+    <meta name="twitter:title" content="RajClimateBox – Weather, Climate &amp; Air Quality Tools" />
     <meta
       name="twitter:description"
-      content="Free climate, weather, carbon footprint, energy, water, and sustainability tools on RajClimateBox, part of RajToolBox Network."
+      content="Free live weather, 15-day forecast, air quality (AQI), climate data, and environmental calculators on RajClimateBox.online."
     />
 
     <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
@@ -47,7 +47,7 @@
         "@type": "WebSite",
         "name": "RajClimateBox",
         "url": "https://rajclimatebox.online",
-        "description": "Free international climate, weather, environment, and sustainability calculators. Understand Climate. Measure Impact. Act Smarter.",
+        "description": "Weather. Climate. Air Quality. Environment Tools. Free international weather, forecast, AQI, climate data, and environmental calculators.",
         "publisher": {
           "@type": "Organization",
           "name": "RajToolBox Network",
@@ -64,20 +64,21 @@
       }
     </script>
 
-    <!-- Prevent flash of wrong theme -->
+    <!-- Prevent flash of wrong theme (default to signature Midnight Blue dark theme) -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('rajclimatebox-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#F3FAF6] text-[#163326] dark:bg-[#0B1712] dark:text-[#EBF5EF] antialiased selection:bg-[#15803D]/20 selection:text-[#15803D] dark:selection:bg-[#84CC16]/25 dark:selection:text-[#84CC16]">
+  <body class="bg-[#EEF3FF] text-[#0F172A] dark:bg-[#080E3B] dark:text-[#F8FAFF] antialiased selection:bg-[#00E5FF]/25 selection:text-[#080E3B] dark:selection:bg-[#00E5FF]/30 dark:selection:text-[#F8FAFF]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

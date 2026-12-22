@@ -487,3 +487,398 @@ export async function fetchHistoricalWeather(
   setCached(cacheKey, days, 30 * 60 * 1000);
   return days;
 }
+
+export interface ExtendedForecastDay {
+  date: string;
+  weatherCode: number;
+  conditionLabel: string;
+  tempMaxC: number;
+  tempMinC: number;
+  precipitationSumMm: number;
+  precipitationProbMax: number;
+  windSpeedMaxKmh: number;
+  uvIndexMax: number;
+  sunrise: string;
+  sunset: string;
+}
+
+export interface ExtendedForecastResult {
+  location: GeoLocation;
+  days: ExtendedForecastDay[];
+  timezone: string;
+  fetchedAt: string;
+  source: string;
+}
+
+export async function fetchExtendedForecast(
+  location: GeoLocation,
+  forecastDays = 15
+): Promise<ExtendedForecastResult> {
+  const clampedDays = Math.min(16, Math.max(7, Math.round(forecastDays)));
+  const cacheKey = `ext:${location.latitude.toFixed(3)},${location.longitude.toFixed(3)}:${clampedDays}`;
+  const cached = getCached<ExtendedForecastResult>(cacheKey);
+  if (cached) return cached;
+
+  const params = new URLSearchParams({
+    latitude: location.latitude.toFixed(4),
+    longitude: location.longitude.toFixed(4),
+    daily: [
+      'weather_code',
+      'temperature_2m_max',
+      'temperature_2m_min',
+      'sunrise',
+      'sunset',
+      'uv_index_max',
+      'precipitation_sum',
+      'precipitation_probability_max',
+      'wind_speed_10m_max',
+    ].join(','),
+    timezone: 'auto',
+    forecast_days: String(clampedDays),
+  });
+
+  const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
+  const raw = await fetchJsonWithTimeout<{
+    timezone: string;
+    daily: {
+      time: string[];
+      weather_code: number[];
+      temperature_2m_max: Array<number | null>;
+      temperature_2m_min: Array<number | null>;
+      sunrise: string[];
+      sunset: string[];
+      uv_index_max: Array<number | null>;
+      precipitation_sum: Array<number | null>;
+      precipitation_probability_max: Array<number | null>;
+      wind_speed_10m_max: Array<number | null>;
+    };
+  }>(url, 12000);
+
+  const days: ExtendedForecastDay[] = raw.daily.time.map((date, i) => {
+    const code = raw.daily.weather_code[i] ?? 0;
+    return {
+      date,
+      weatherCode: code,
+      conditionLabel: decodeWmoWeather(code),
+      tempMaxC: Number((raw.daily.temperature_2m_max[i] ?? 0).toFixed(1)),
+      tempMinC: Number((raw.daily.temperature_2m_min[i] ?? 0).toFixed(1)),
+      precipitationSumMm: Number((raw.daily.precipitation_sum[i] ?? 0).toFixed(1)),
+      precipitationProbMax: Math.round(raw.daily.precipitation_probability_max[i] ?? 0),
+      windSpeedMaxKmh: Number((raw.daily.wind_speed_10m_max[i] ?? 0).toFixed(1)),
+      uvIndexMax: Number((raw.daily.uv_index_max[i] ?? 0).toFixed(1)),
+      sunrise: raw.daily.sunrise[i] ?? '',
+      sunset: raw.daily.sunset[i] ?? '',
+    };
+  });
+
+  const result: ExtendedForecastResult = {
+    location: { ...location, timezone: raw.timezone },
+    days,
+    timezone: raw.timezone,
+    fetchedAt: new Date().toISOString(),
+    source: 'Open-Meteo Extended Numerical Forecast API (NOAA GFS / ECMWF blends)',
+  };
+
+  setCached(cacheKey, result, 10 * 60 * 1000);
+  return result;
+}
+
+export interface AirQualityData {
+  location: GeoLocation;
+  usAqi: number | null;
+  europeanAqi: number | null;
+  pm2_5: number | null;
+  pm10: number | null;
+  ozone: number | null;
+  nitrogenDioxide: number | null;
+  sulphurDioxide: number | null;
+  carbonMonoxide: number | null;
+  dust: number | null;
+  observedAt: string;
+  fetchedAt: string;
+  timezone: string;
+  source: string;
+  hourly24h: Array<{
+    time: string;
+    label: string;
+    usAqi: number | null;
+    pm2_5: number | null;
+    pm10: number | null;
+  }>;
+}
+
+export function classifyUsAqi(aqi: number | null): {
+  label: string;
+  color: string;
+  bgClass: string;
+  guidance: string;
+} {
+  if (aqi === null || !Number.isFinite(aqi)) {
+    return {
+      label: 'Unavailable',
+      color: '#94A3B8',
+      bgClass: 'text-slate-300',
+      guidance: 'Air quality measurement is not currently reported for this coordinate.',
+    };
+  }
+  if (aqi <= 50) {
+    return {
+      label: 'Good',
+      color: '#22C55E',
+      bgClass: 'text-[#22C55E]',
+      guidance: 'Air quality is satisfactory with minimal health risk for normal outdoor activity.',
+    };
+  }
+  if (aqi <= 100) {
+    return {
+      label: 'Moderate',
+      color: '#FACC15',
+      bgClass: 'text-[#FACC15]',
+      guidance: 'Acceptable air quality; unusually sensitive individuals may consider limiting prolonged exertion.',
+    };
+  }
+  if (aqi <= 150) {
+    return {
+      label: 'Unhealthy for Sensitive Groups',
+      color: '#FB923C',
+      bgClass: 'text-orange-400',
+      guidance: 'People with asthma, lung, or heart conditions should reduce heavy outdoor activity.',
+    };
+  }
+  if (aqi <= 200) {
+    return {
+      label: 'Unhealthy',
+      color: '#EF4444',
+      bgClass: 'text-red-400',
+      guidance: 'Everyone may begin to experience health effects; limit prolonged outdoor exertion.',
+    };
+  }
+  if (aqi <= 300) {
+    return {
+      label: 'Very Unhealthy',
+      color: '#A855F7',
+      bgClass: 'text-purple-400',
+      guidance: 'Health alert: avoid prolonged outdoor physical activity and keep indoor air filtered if possible.',
+    };
+  }
+  return {
+    label: 'Hazardous',
+    color: '#991B1B',
+    bgClass: 'text-rose-400',
+    guidance: 'Emergency conditions: remain indoors and follow official public health advisories.',
+  };
+}
+
+export async function fetchAirQuality(location: GeoLocation): Promise<AirQualityData> {
+  const cacheKey = `aqi:${location.latitude.toFixed(3)},${location.longitude.toFixed(3)}`;
+  const cached = getCached<AirQualityData>(cacheKey);
+  if (cached) return cached;
+
+  const params = new URLSearchParams({
+    latitude: location.latitude.toFixed(4),
+    longitude: location.longitude.toFixed(4),
+    current: [
+      'us_aqi',
+      'european_aqi',
+      'pm10',
+      'pm2_5',
+      'carbon_monoxide',
+      'nitrogen_dioxide',
+      'sulphur_dioxide',
+      'ozone',
+      'dust',
+    ].join(','),
+    hourly: 'us_aqi,pm2_5,pm10',
+    timezone: 'auto',
+    forecast_days: '2',
+  });
+
+  const url = `https://air-quality-api.open-meteo.com/v1/air-quality?${params.toString()}`;
+  const raw = await fetchJsonWithTimeout<{
+    timezone: string;
+    current: {
+      time: string;
+      us_aqi: number | null;
+      european_aqi: number | null;
+      pm10: number | null;
+      pm2_5: number | null;
+      carbon_monoxide: number | null;
+      nitrogen_dioxide: number | null;
+      sulphur_dioxide: number | null;
+      ozone: number | null;
+      dust: number | null;
+    };
+    hourly: {
+      time: string[];
+      us_aqi: Array<number | null>;
+      pm2_5: Array<number | null>;
+      pm10: Array<number | null>;
+    };
+  }>(url, 12000);
+
+  const curPrefix = raw.current.time.slice(0, 13);
+  let idx = raw.hourly.time.findIndex((t) => t.startsWith(curPrefix));
+  if (idx < 0) idx = 0;
+
+  const hourly24h = raw.hourly.time.slice(idx, idx + 24).map((t, offset) => {
+    const i = idx + offset;
+    return {
+      time: t,
+      label: t.slice(11, 16),
+      usAqi: raw.hourly.us_aqi[i] ?? null,
+      pm2_5: raw.hourly.pm2_5[i] != null ? Number(raw.hourly.pm2_5[i]!.toFixed(1)) : null,
+      pm10: raw.hourly.pm10[i] != null ? Number(raw.hourly.pm10[i]!.toFixed(1)) : null,
+    };
+  });
+
+  const result: AirQualityData = {
+    location: { ...location, timezone: raw.timezone },
+    usAqi: raw.current.us_aqi != null ? Math.round(raw.current.us_aqi) : null,
+    europeanAqi: raw.current.european_aqi != null ? Math.round(raw.current.european_aqi) : null,
+    pm2_5: raw.current.pm2_5 != null ? Number(raw.current.pm2_5.toFixed(1)) : null,
+    pm10: raw.current.pm10 != null ? Number(raw.current.pm10.toFixed(1)) : null,
+    ozone: raw.current.ozone != null ? Number(raw.current.ozone.toFixed(1)) : null,
+    nitrogenDioxide: raw.current.nitrogen_dioxide != null ? Number(raw.current.nitrogen_dioxide.toFixed(1)) : null,
+    sulphurDioxide: raw.current.sulphur_dioxide != null ? Number(raw.current.sulphur_dioxide.toFixed(1)) : null,
+    carbonMonoxide: raw.current.carbon_monoxide != null ? Number(raw.current.carbon_monoxide.toFixed(1)) : null,
+    dust: raw.current.dust != null ? Number(raw.current.dust.toFixed(1)) : null,
+    observedAt: raw.current.time,
+    fetchedAt: new Date().toISOString(),
+    timezone: raw.timezone,
+    source: 'Open-Meteo Air Quality API (CAMS Global Atmospheric Service)',
+    hourly24h,
+  };
+
+  setCached(cacheKey, result, 10 * 60 * 1000);
+  return result;
+}
+
+export interface WeatherAdvisory {
+  id: string;
+  severity: 'Severe' | 'Moderate' | 'Advisory';
+  title: string;
+  metric: string;
+  detail: string;
+  window: string;
+}
+
+/**
+ * Evaluates transparent meteorological safety thresholds on REAL Open-Meteo
+ * forecast and AQI readings. These are model-derived informational advisories,
+ * not official government emergency warnings.
+ */
+export function evaluateWeatherAlerts(
+  weather: LiveWeatherData | null,
+  aqi: AirQualityData | null
+): WeatherAdvisory[] {
+  const alerts: WeatherAdvisory[] = [];
+
+  if (weather) {
+    const peakMax = Math.max(...weather.daily.map((d) => d.tempMaxC));
+    const minLow = Math.min(...weather.daily.map((d) => d.tempMinC));
+    const peakWind = Math.max(...weather.daily.map((d) => d.windSpeedMaxKmh), weather.windGustsKmh);
+    const peakRain = Math.max(...weather.daily.map((d) => d.precipitationSumMm));
+    const peakUv = Math.max(...weather.daily.map((d) => d.uvIndexMax), weather.uvIndex);
+    const thunderDay = weather.daily.find((d) => d.weatherCode >= 95);
+
+    if (peakMax >= 40) {
+      alerts.push({
+        id: 'extreme-heat',
+        severity: 'Severe',
+        title: 'Extreme Heat Threshold Reached',
+        metric: `Peak ${peakMax.toFixed(1)} °C`,
+        detail: 'Forecast highs reach or exceed 40 °C within the 7-day window. Stay hydrated and limit midday exposure.',
+        window: 'Next 7 days',
+      });
+    } else if (peakMax >= 35) {
+      alerts.push({
+        id: 'high-heat',
+        severity: 'Moderate',
+        title: 'High Heat Advisory',
+        metric: `Peak ${peakMax.toFixed(1)} °C`,
+        detail: 'Forecast daytime temperatures reach 35 °C or higher. Check Heat Index for apparent heat stress.',
+        window: 'Next 7 days',
+      });
+    }
+
+    if (minLow <= 0) {
+      alerts.push({
+        id: 'freeze-risk',
+        severity: minLow <= -10 ? 'Severe' : 'Moderate',
+        title: 'Sub-Freezing Temperature Outlook',
+        metric: `Low ${minLow.toFixed(1)} °C`,
+        detail: 'Temperatures drop at or below freezing (0 °C), creating potential frost or icy surface risk.',
+        window: 'Next 7 days',
+      });
+    }
+
+    if (thunderDay) {
+      alerts.push({
+        id: 'thunderstorm',
+        severity: thunderDay.weatherCode >= 96 ? 'Severe' : 'Moderate',
+        title: 'Thunderstorm Potential',
+        metric: thunderDay.conditionLabel,
+        detail: `Convective storm signals appear in the forecast around ${thunderDay.date}. Monitor official local radar alerts.`,
+        window: thunderDay.date,
+      });
+    }
+
+    if (peakRain >= 25) {
+      alerts.push({
+        id: 'heavy-rain',
+        severity: peakRain >= 60 ? 'Severe' : 'Moderate',
+        title: 'Heavy Daily Rainfall Potential',
+        metric: `${peakRain.toFixed(1)} mm/day`,
+        detail: 'Daily cumulative rainfall forecast exceeds 25 mm. Check local drainage and travel conditions.',
+        window: 'Next 7 days',
+      });
+    }
+
+    if (peakWind >= 50) {
+      alerts.push({
+        id: 'high-wind',
+        severity: peakWind >= 75 ? 'Severe' : 'Moderate',
+        title: 'Strong Wind / Gust Threshold',
+        metric: `Up to ${peakWind.toFixed(1)} km/h`,
+        detail: 'Forecast winds or gusts reach 50 km/h or higher. Secure loose outdoor objects.',
+        window: 'Next 7 days',
+      });
+    }
+
+    if (peakUv >= 8) {
+      alerts.push({
+        id: 'very-high-uv',
+        severity: peakUv >= 11 ? 'Severe' : 'Advisory',
+        title: peakUv >= 11 ? 'Extreme UV Exposure' : 'Very High UV Exposure',
+        metric: `UV Peak ${peakUv.toFixed(1)}`,
+        detail: 'Peak midday UV index reaches 8+. Broad-spectrum SPF, shade, and eye protection are advised.',
+        window: 'Midday window',
+      });
+    }
+  }
+
+  if (aqi && aqi.usAqi !== null) {
+    if (aqi.usAqi > 150) {
+      alerts.push({
+        id: 'aqi-unhealthy',
+        severity: aqi.usAqi > 200 ? 'Severe' : 'Moderate',
+        title: 'Elevated Air Quality Risk',
+        metric: `US AQI ${aqi.usAqi}`,
+        detail: classifyUsAqi(aqi.usAqi).guidance,
+        window: 'Current reading',
+      });
+    } else if (aqi.usAqi > 100) {
+      alerts.push({
+        id: 'aqi-sensitive',
+        severity: 'Advisory',
+        title: 'Sensitive Group Air Quality Advisory',
+        metric: `US AQI ${aqi.usAqi}`,
+        detail: classifyUsAqi(aqi.usAqi).guidance,
+        window: 'Current reading',
+      });
+    }
+  }
+
+  return alerts;
+}
+

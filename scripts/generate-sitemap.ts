@@ -12,6 +12,8 @@ function resolveDynamicLastmod(routePath: string, fallbackDate: string): string 
   const fileMap: Record<string, string> = {
     '/': 'src/pages/HomePage.tsx',
     '/all-tools': 'src/pages/AllToolsPage.tsx',
+    '/categories': 'src/pages/CategoriesIndexPage.tsx',
+    '/countries': 'src/pages/CountriesIndexPage.tsx',
     '/climate-insights': 'src/pages/ClimateInsightsPage.tsx',
     '/sitemap': 'src/pages/HtmlSitemapPage.tsx',
     '/about': 'src/pages/AboutPage.tsx',
@@ -23,7 +25,7 @@ function resolveDynamicLastmod(routePath: string, fallbackDate: string): string 
 
   let targetRel = fileMap[routePath];
   if (!targetRel && routePath.startsWith('/tools/')) targetRel = 'src/tools/toolsCatalog.ts';
-  if (!targetRel && routePath.startsWith('/category/')) targetRel = 'src/seo/siteRoutes.ts';
+  if (!targetRel && routePath.startsWith('/category/')) targetRel = 'src/data/displayCategories.ts';
   if (!targetRel && routePath.startsWith('/country/')) targetRel = 'src/data/countries.ts';
 
   if (targetRel) {

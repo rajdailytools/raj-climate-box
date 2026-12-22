@@ -14,15 +14,15 @@ const STORAGE_KEY = 'rajclimatebox-theme';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window === 'undefined') return 'light';
+    if (typeof window === 'undefined') return 'dark';
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === 'dark' || stored === 'light') return stored;
-      if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
+      if (stored === 'light' || stored === 'dark') return stored;
     } catch {
       // ignore storage errors
     }
-    return 'light';
+    // Default to Midnight Blue futuristic dark theme matching the reference design
+    return 'dark';
   });
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import { TOOLS_CATALOG, ToolCategoryId } from '../tools/toolsCatalog';
 import { COUNTRIES_CATALOG } from '../data/countries';
+import { DISPLAY_CATEGORIES } from '../data/displayCategories';
 
 export const SITE_ORIGIN = 'https://rajclimatebox.online';
 
@@ -127,7 +128,7 @@ export interface SitemapUrlEntry {
   title: string;
 }
 
-const DEFAULT_LASTMOD = '2026-12-19';
+const DEFAULT_LASTMOD = '2026-12-21';
 
 // Single source of truth for EVERY public indexable URL on RajClimateBox.online.
 // Tools-only platform: explicitly excludes removed /guides routes, 404s, drafts,
@@ -163,6 +164,24 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: 'Climate Insights & Global Data Observatory',
     },
     {
+      path: '/categories',
+      loc: `${SITE_ORIGIN}/categories`,
+      lastmod: DEFAULT_LASTMOD,
+      changefreq: 'weekly',
+      priority: '0.9',
+      section: 'core',
+      title: 'All 15 Weather, Climate & AQI Categories',
+    },
+    {
+      path: '/countries',
+      loc: `${SITE_ORIGIN}/countries`,
+      lastmod: DEFAULT_LASTMOD,
+      changefreq: 'weekly',
+      priority: '0.8',
+      section: 'core',
+      title: 'Explore Weather Tools Across 10 Countries',
+    },
+    {
       path: '/sitemap',
       loc: `${SITE_ORIGIN}/sitemap`,
       lastmod: DEFAULT_LASTMOD,
@@ -172,8 +191,8 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: 'HTML Sitemap',
     },
 
-    // Public category hub pages (5 canonical categories)
-    ...CATEGORY_PAGES.map((cat) => ({
+    // Public category hub pages (all 15 canonical glowing categories)
+    ...DISPLAY_CATEGORIES.map((cat) => ({
       path: cat.path,
       loc: `${SITE_ORIGIN}${cat.path}`,
       lastmod: cat.updatedAt,
@@ -255,7 +274,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
 
   // Deduplicate by canonical loc and filter out any accidental internal/invalid paths
   const seen = new Set<string>();
-  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404', '/guides'];
+  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404', '/guides', '/saved'];
 
   return rawEntries.filter((entry) => {
     if (!entry.loc.startsWith(`${SITE_ORIGIN}/`)) return false;

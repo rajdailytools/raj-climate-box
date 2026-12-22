@@ -61,6 +61,12 @@ import {
   WasteGenerationTool,
   WaterTankCapacityTool,
 } from './implementations/WaterWasteNewTools';
+import {
+  AirQualityCheckerTool,
+  ClimateDataAnalyzerTool,
+  FifteenDayForecastTool,
+  WeatherAlertCheckerTool,
+} from './implementations/AdvancedWeatherTools';
 
 const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   // Existing 25 preserved tools
@@ -115,6 +121,12 @@ const TOOL_COMPONENTS: Record<string, React.ComponentType> = {
   'waste-generation-calculator': WasteGenerationTool,
   'recycling-savings-estimator': RecyclingSavingsTool,
   'tree-carbon-absorption-estimator': TreeCarbonAbsorptionTool,
+
+  // 4 Advanced Weather, AQI, Alert & Climate Data tools (53 total)
+  '15-day-weather-forecast': FifteenDayForecastTool,
+  'air-quality-index-checker': AirQualityCheckerTool,
+  'weather-alert-checker': WeatherAlertCheckerTool,
+  'climate-data-analyzer': ClimateDataAnalyzerTool,
 };
 
 export function ToolRenderer({ slug }: { slug: string }) {

@@ -5,49 +5,60 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Permanent RajClimateBox Climate Theme Palette */
-  --color-climate-green: #15803D;
-  --color-forest-green: #166534;
-  --color-ocean-blue: #0284C7;
-  --color-sky-cyan: #06B6D4;
+  /* RajClimateBox Futuristic Weather-Tech Palette */
+  --color-midnight: #080E3B;
+  --color-royal-navy: #101B5C;
+  --color-electric-blue: #2563EB;
+  --color-neon-cyan: #00E5FF;
+  --color-electric-purple: #8B5CF6;
+  --color-climate-green: #22C55E;
+  --color-sunshine-yellow: #FACC15;
+  --color-cloud-white: #F8FAFF;
+
+  /* Aliases for compatibility across existing calculators */
+  --color-forest-green: #16A34A;
+  --color-ocean-blue: #2563EB;
+  --color-sky-cyan: #00E5FF;
   --color-earth-brown: #92400E;
-  --color-sustainability-lime: #84CC16;
-
-  --color-canvas-light: #F3FAF6;
-  --color-canvas-dark: #0B1712;
-  --color-surface-dark: #12261E;
-  --color-ink: #163326;
-  --color-ink-muted: #4A6B5C;
-  --color-border-light: #D2E7DC;
-  --color-border-dark: #214034;
-
-  /* Legacy alias mappings so existing modules align cleanly with the Climate Green theme */
-  --color-ocean: #15803D;
-  --color-teal: #0284C7;
-  --color-emerald-accent: #84CC16;
-  --color-solar: #F5C76B;
+  --color-sustainability-lime: #22C55E;
+  --color-ocean: #2563EB;
+  --color-teal: #00E5FF;
+  --color-emerald-accent: #22C55E;
+  --color-solar: #FACC15;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #F3FAF6;
-    color: #163326;
+    background-color: #EEF3FF;
+    color: #0F172A;
   }
 
   html.dark {
-    background-color: #0B1712;
-    color: #EBF5EF;
+    background-color: #080E3B;
+    color: #F8FAFF;
   }
 
   body {
     overflow-x: hidden;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -5%, rgba(37, 99, 235, 0.14), transparent 55%),
+      radial-gradient(ellipse 65% 45% at 88% 8%, rgba(139, 92, 246, 0.12), transparent 55%);
+    background-attachment: fixed;
   }
 
-  .dark body {
-    letter-spacing: 0.008em;
+  html.dark body {
+    letter-spacing: 0.006em;
+    background-color: #080E3B;
+    background-image:
+      radial-gradient(ellipse 75% 48% at 18% -4%, rgba(37, 99, 235, 0.34), transparent 58%),
+      radial-gradient(ellipse 60% 44% at 88% 6%, rgba(139, 92, 246, 0.30), transparent 56%),
+      radial-gradient(ellipse 55% 40% at 50% 62%, rgba(0, 229, 255, 0.10), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 80% 96%, rgba(34, 197, 94, 0.10), transparent 60%),
+      linear-gradient(180deg, #080E3B 0%, #0D1650 48%, #080E3B 100%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3 {
@@ -55,7 +66,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0284C7;
+    outline: 2px solid #00E5FF;
     outline-offset: 2px;
   }
 }
@@ -65,11 +76,79 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Scrollbar suppression for clean horizontal touch-swipe strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphic weather-tech surface utility */
+.rc-glass {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html.dark .rc-glass {
+  background: linear-gradient(155deg, rgba(20, 33, 102, 0.72) 0%, rgba(12, 20, 68, 0.78) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.34);
+  box-shadow: 0 10px 30px -12px rgba(4, 7, 30, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.rc-glow-border {
+  position: relative;
+}
+html.dark .rc-glow-border:hover {
+  box-shadow: 0 0 22px -6px rgba(0, 229, 255, 0.52), 0 0 18px -8px rgba(139, 92, 246, 0.55);
+}
+
+/* Slow gentle floating animation for 3D weather illustrations */
+@keyframes rc-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.animate-rc-float {
+  animation: rc-float 6.5s ease-in-out infinite;
+}
+
+/* Seamless slow right-to-left circular category marquee */
+@keyframes rc-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rc-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rc-marquee-rtl 68s linear infinite;
+}
+
+.rc-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .rc-marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 }

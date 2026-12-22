@@ -6,14 +6,17 @@ import {
   ChevronDown,
   Database,
   FlaskConical,
+  Heart,
   HelpCircle,
   ListChecks,
 } from 'lucide-react';
 import { getToolBySlug, TOOLS_CATALOG } from '../tools/toolsCatalog';
-import { getCategoryPageById } from '../seo/siteRoutes';
+import { getPrimaryDisplayCategoryForTool } from '../data/displayCategories';
 import { ToolRenderer } from '../tools/ToolRenderer';
-import { ToolCard, ToolIcon } from '../components/ToolCard';
+import { ToolCard } from '../components/ToolCard';
+import { ToolIcon } from '../components/ToolIcon';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { useSavedTools } from '../hooks/useSavedTools';
 import { useSeo } from '../hooks/useSeo';
 import { AdsterraBanner } from '../components/ads/AdsterraBanner';
 import { NotFoundPage } from './NotFoundPage';
@@ -21,19 +24,22 @@ import { NotFoundPage } from './NotFoundPage';
 export function ToolPage() {
   const { slug } = useParams<{ slug: string }>();
   const tool = slug ? getToolBySlug(slug) : undefined;
-  const categoryPage = tool ? getCategoryPageById(tool.category) : undefined;
+  const primaryDisplayCat = tool ? getPrimaryDisplayCategoryForTool(tool.slug) : undefined;
+  const { isSaved, toggleSaved } = useSavedTools();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const saved = tool ? isSaved(tool.slug) : false;
 
   const jsonLd = useMemo(() => {
     if (!tool) return undefined;
-    const catPath = categoryPage ? categoryPage.path : '/all-tools';
+    const catPath = primaryDisplayCat ? primaryDisplayCat.path : '/all-tools';
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajclimatebox.online/' },
-          { '@type': 'ListItem', position: 2, name: tool.categoryLabel, item: `https://rajclimatebox.online${catPath}` },
+          { '@type': 'ListItem', position: 2, name: primaryDisplayCat?.name ?? tool.categoryLabel, item: `https://rajclimatebox.online${catPath}` },
           { '@type': 'ListItem', position: 3, name: tool.name, item: `https://rajclimatebox.online${tool.path}` },
         ],
       },
@@ -56,7 +62,7 @@ export function ToolPage() {
         },
       },
     ];
-  }, [tool, categoryPage]);
+  }, [tool, primaryDisplayCat]);
 
   useSeo({
     title: tool ? tool.seoTitle : 'Tool Not Found | RajClimateBox',
@@ -77,169 +83,184 @@ export function ToolPage() {
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
-      {/* Breadcrumb Navigation */}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       <Breadcrumbs
         items={[
           { label: 'Home', to: '/' },
-          { label: tool.categoryLabel, to: categoryPage?.path ?? '/all-tools' },
+          { label: primaryDisplayCat?.name ?? tool.categoryLabel, to: primaryDisplayCat?.path ?? '/all-tools' },
           { label: tool.name },
         ]}
       />
 
       {/* Tool Header */}
       <header className="space-y-4">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#15803D] to-[#0284C7] text-white shrink-0">
-            <ToolIcon name={tool.icon} className="w-6 h-6" />
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div className="flex items-start gap-4">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#00E5FF] via-[#2563EB] to-[#8B5CF6] text-white shadow-[0_0_24px_rgba(0,229,255,0.35)] shrink-0">
+              <ToolIcon name={tool.icon} className="w-7 h-7" />
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-xs font-bold text-[#2563EB] dark:text-[#00E5FF]">
+                {primaryDisplayCat?.name ?? tool.categoryLabel} · {tool.dataNature}
+              </p>
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFF]">
+                {tool.name}
+              </h1>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <p className="text-xs font-medium text-[#4F6B5D] dark:text-[#8AA697]">
-              {tool.categoryLabel} · {tool.dataNature}
-            </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
-              {tool.name}
-            </h1>
-          </div>
+
+          <button
+            type="button"
+            onClick={() => toggleSaved(tool.slug)}
+            aria-label={saved ? `Remove ${tool.name} from saved tools` : `Save ${tool.name}`}
+            className={`self-start inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold border transition-all cursor-pointer shrink-0 ${
+              saved
+                ? 'bg-rose-500/18 border-rose-400/70 text-rose-500 dark:text-rose-400 shadow'
+                : 'bg-white/90 dark:bg-[#101B5C]/80 border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white hover:border-rose-400'
+            }`}
+          >
+            <Heart className="w-4 h-4" fill={saved ? 'currentColor' : 'none'} />
+            <span>{saved ? 'Saved' : 'Save Tool'}</span>
+          </button>
         </div>
-        <p className="text-base leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9] max-w-3xl">
+
+        <p className="text-base leading-relaxed text-[#475569] dark:text-[#CBD5E1] max-w-3xl">
           {tool.intro}
         </p>
       </header>
 
       {/* Interactive Tool Workspace */}
-      <section aria-label={`${tool.name} interactive calculator`} className="p-5 sm:p-7 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034]">
+      <section
+        aria-label={`${tool.name} interactive calculator`}
+        className="p-5 sm:p-7 rounded-3xl bg-white/95 dark:bg-[#0D164E]/88 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl"
+      >
         <ToolRenderer slug={tool.slug} />
       </section>
 
       <AdsterraBanner variant="320x50" slotName="tool-mobile-below-calculator" mobileOnly />
 
-      {/* Documentation & Reference with Desktop Sidebar (160x300) */}
+      {/* Documentation & Reference */}
       <div className="flex flex-col xl:flex-row xl:items-start gap-8">
-        <div className="flex-1 min-w-0 space-y-12">
-          {/* Scientific Reference Grid: Formula + Worked Example */}
+        <div className="flex-1 min-w-0 space-y-8">
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3.5">
-          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
-            <FlaskConical className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
-              Formula Explanation: {tool.formulaTitle}
-            </h2>
-          </div>
-          <div className="p-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] font-data text-xs sm:text-sm text-[#15803D] dark:text-[#84CC16] overflow-x-auto">
-            {tool.formulaExpression}
-          </div>
-          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-            {tool.formulaExplanation}
-          </p>
-        </div>
+            <div className="p-6 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-3.5">
+              <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#00E5FF]">
+                <FlaskConical className="w-4 h-4" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">
+                  Formula: {tool.formulaTitle}
+                </h2>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/25 font-data text-xs sm:text-sm text-[#2563EB] dark:text-[#00E5FF] overflow-x-auto">
+                {tool.formulaExpression}
+              </div>
+              <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                {tool.formulaExplanation}
+              </p>
+            </div>
 
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3.5">
-          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
-            <BookOpen className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
-              Example Calculation & How It Works
-            </h2>
-          </div>
-          <div className="p-3.5 rounded-xl bg-[#F3FAF6] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] text-sm text-[#163326] dark:text-[#E8F4ED] leading-relaxed">
-            {tool.exampleCalculation}
-          </div>
-          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-            {tool.howItWorks}
-          </p>
-        </div>
-      </section>
+            <div className="p-6 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-3.5">
+              <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#00E5FF]">
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">
+                  Example &amp; How It Works
+                </h2>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/25 text-sm text-[#0F172A] dark:text-white leading-relaxed">
+                {tool.exampleCalculation}
+              </div>
+              <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                {tool.howItWorks}
+              </p>
+            </div>
+          </section>
 
-      {/* How to Use + Assumptions & Data Attribution */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
-          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
-            <ListChecks className="w-4 h-4" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">How to Use</h2>
-          </div>
-          <ol className="space-y-2.5 text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
-            {tool.howToUse.map((step, i) => (
-              <li key={step} className="flex items-start gap-3">
-                <span className="font-data text-xs font-bold text-[#15803D] dark:text-[#84CC16] mt-0.5 shrink-0">
-                  0{i + 1}.
-                </span>
-                <span className="leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-6 p-6 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-4">
+              <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#00E5FF]">
+                <ListChecks className="w-4 h-4" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">How to Use</h2>
+              </div>
+              <ol className="space-y-2.5 text-sm text-[#475569] dark:text-[#CBD5E1]">
+                {tool.howToUse.map((step, i) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="font-data text-xs font-bold text-[#2563EB] dark:text-[#FACC15] mt-0.5 shrink-0">
+                      0{i + 1}.
+                    </span>
+                    <span className="leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
 
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[#D99B26] dark:text-[#F5C76B]">
-              <AlertCircle className="w-4 h-4" aria-hidden="true" />
-              <h2 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Assumptions & Scientific Limitations
+            <div className="lg:col-span-6 p-6 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-amber-500 dark:text-[#FACC15]">
+                  <AlertCircle className="w-4 h-4" aria-hidden="true" />
+                  <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">
+                    Assumptions &amp; Limitations
+                  </h2>
+                </div>
+                <p className="text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                  {tool.assumptionsAndLimitations}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#CBD5E1]/70 dark:border-[#38BDF8]/18 space-y-1.5">
+                <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#00E5FF]">
+                  <Database className="w-4 h-4" aria-hidden="true" />
+                  <h3 className="font-display text-sm font-bold text-[#0F172A] dark:text-white">
+                    Data Source Attribution
+                  </h3>
+                </div>
+                <p className="text-xs leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                  {tool.dataSourceAttribution}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="space-y-4">
+            <div className="flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-[#2563EB] dark:text-[#00E5FF]" aria-hidden="true" />
+              <h2 className="font-display text-xl font-extrabold text-[#0F172A] dark:text-white">
+                Frequently Asked Questions
               </h2>
             </div>
-            <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-              {tool.assumptionsAndLimitations}
-            </p>
-          </div>
 
-          <div className="pt-4 border-t border-[#E3F0E8] dark:border-[#1B352A] space-y-1.5">
-            <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
-              <Database className="w-4 h-4" aria-hidden="true" />
-              <h3 className="text-sm font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Data Source Attribution
-              </h3>
-            </div>
-            <p className="text-xs leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-              {tool.dataSourceAttribution}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Tool-Specific FAQs */}
-      <section className="space-y-4">
-        <div className="flex items-center gap-2">
-          <HelpCircle className="w-5 h-5 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-          <h2 className="text-xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div className="divide-y divide-[#D2E7DC] dark:divide-[#214034] rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] overflow-hidden">
-          {tool.faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={faq.question}>
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F3FAF6] dark:hover:bg-[#173227] transition-colors cursor-pointer"
-                >
-                  <span className="text-sm sm:text-base font-semibold text-[#163326] dark:text-[#E8F4ED]">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#15803D] dark:text-[#84CC16] shrink-0 transition-transform ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-5 text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-                    {faq.answer}
+            <div className="divide-y divide-[#CBD5E1]/70 dark:divide-[#38BDF8]/20 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 overflow-hidden">
+              {tool.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F8FAFC] dark:hover:bg-white/5 transition-colors cursor-pointer"
+                    >
+                      <span className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#2563EB] dark:text-[#FACC15] shrink-0 transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-sm leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+                        {faq.answer}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
           </section>
         </div>
 
-        {/* Desktop Sidebar (160x300) alongside reference & FAQ documentation */}
-        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-24">
+        <div className="hidden xl:block w-[196px] shrink-0 xl:sticky xl:top-28">
           <AdsterraBanner variant="160x300" slotName="tool-desktop-sidebar" desktopOnly />
         </div>
       </div>
@@ -248,9 +269,11 @@ export function ToolPage() {
       {relatedTools.length > 0 && (
         <section className="space-y-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-xl font-bold text-[#163326] dark:text-[#E8F4ED]">Related Climate & Weather Tools</h2>
-            <Link to="/all-tools" className="text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline">
-              Browse All {TOOLS_CATALOG.length} Tools
+            <h2 className="font-display text-xl font-extrabold text-[#0F172A] dark:text-white">
+              Related Climate &amp; Weather Tools
+            </h2>
+            <Link to="/all-tools" className="text-xs font-bold text-[#2563EB] dark:text-[#FACC15] hover:underline">
+              Browse All {TOOLS_CATALOG.length} Tools →
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

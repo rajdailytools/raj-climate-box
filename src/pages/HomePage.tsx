@@ -2,815 +2,674 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
-  ChevronDown,
+  Bell,
+  CalendarDays,
+  CheckCircle2,
   CloudSun,
-  Gauge,
   Globe2,
+  Layers,
   Leaf,
   Search,
-  ShieldCheck,
   SlidersHorizontal,
-  Sun,
-  Sunrise,
+  Star,
+  TrendingUp,
+  Users,
   Wind,
   X,
+  Zap,
 } from 'lucide-react';
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
 import { SITE_MEDIA } from '../assets/media';
-import { ResilientImage } from '../components/ResilientImage';
-import { LiveWeatherDashboard } from '../components/LiveWeatherDashboard';
-import { GlobalClimateMap } from '../components/GlobalClimateMap';
-import { ToolCard, ToolIcon } from '../components/ToolCard';
-import { AdsterraBanner } from '../components/ads/AdsterraBanner';
-import { AdsterraNativeBanner } from '../components/ads/AdsterraNativeBanner';
-import { useWeather, formatTemp, formatWind } from '../hooks/useWeather';
-import { useSeo } from '../hooks/useSeo';
-import { DEFAULT_LOCATIONS } from '../services/weatherApi';
-import {
-  CLIMATE_DATA_CITATIONS,
-  NASA_GISTEMP_SERIES,
-  NOAA_CO2_SERIES,
-} from '../services/climateData';
-import {
-  getToolsByCategory,
-  TOOL_CATEGORIES,
-  ToolCategoryId,
-  TOOLS_CATALOG,
-} from '../tools/toolsCatalog';
+import { TOOLS_CATALOG, type ToolDefinition } from '../tools/toolsCatalog';
+import { DISPLAY_CATEGORIES, getToolsForDisplayCategory } from '../data/displayCategories';
 import { COUNTRIES_CATALOG } from '../data/countries';
-import { CATEGORY_PAGES } from '../seo/siteRoutes';
-import { classifyUvIndex } from '../utils/calculations';
+import { CategoryCarousel } from '../components/CategoryCarousel';
+import { ResilientImage } from '../components/ResilientImage';
+import { ToolIcon } from '../components/ToolIcon';
+import { useSeo } from '../hooks/useSeo';
 
-const HOMEPAGE_FAQS = [
-  {
-    q: 'Are all tools on RajClimateBox free to use without an account?',
-    a: 'Yes. All 49 climate, temperature, carbon footprint, energy, water, recycling, and live weather tools run directly in your browser with no sign-up, subscription, or API key required.',
-  },
-  {
-    q: 'Where does RajClimateBox get its live weather and climate data?',
-    a: 'Live weather observations, 7-day forecasts, UV curves, and global station map readings are fetched directly from the Open-Meteo meteorological API. Long-term planetary charts cite published NASA GISS GISTEMP v4, NOAA Mauna Loa CO₂, and CSIRO/NASA sea level datasets with clear labels separating historical archives from live data.',
-  },
-  {
-    q: 'Do the carbon and recycling calculators use fixed hidden country assumptions?',
-    a: 'No. Every carbon footprint, travel, electricity, business, and recycling calculator exposes editable emission factor fields so you can enter official factors disclosed by your local utility or regional agency. Illustrative sample defaults are transparently labelled.',
-  },
-  {
-    q: 'Do country pages automatically redirect or track my location?',
-    a: 'Never. All 10 country pages (India, USA, UK, Canada, Australia, Germany, France, UAE, Singapore, and Japan) are manually selected by you. You can optionally save a preferred country in your browser storage and clear it anytime.',
-  },
-  {
-    q: 'Who operates RajClimateBox?',
-    a: 'RajClimateBox (rajclimatebox.online) is part of the RajToolBox Network, founded and owned by Raj Singh Sengar. It is a dedicated tools-only platform focused on clarity, scientific honesty, and practical everyday utility.',
-  },
+const QUICK_FEATURES = [
+  { label: 'Live Weather', sub: 'Now', to: '/tools/live-weather', icon: CloudSun, glow: 'from-[#38BDF8] to-[#2563EB]' },
+  { label: '7–15 Day', sub: 'Forecast', to: '/tools/15-day-weather-forecast', icon: CalendarDays, glow: 'from-[#A78BFA] to-[#7C3AED]' },
+  { label: 'Air Quality', sub: '(AQI)', to: '/tools/air-quality-index-checker', icon: Leaf, glow: 'from-[#4ADE80] to-[#16A34A]' },
+  { label: 'Climate', sub: 'Insights', to: '/climate-insights', icon: TrendingUp, glow: 'from-[#22D3EE] to-[#0284C7]' },
+  { label: 'Weather', sub: 'Alerts', to: '/tools/weather-alert-checker', icon: Bell, glow: 'from-[#FACC15] to-[#F97316]' },
+];
+
+const FEATURED_SLUGS = [
+  { slug: 'live-weather', label: 'Weather Now', accent: 'from-[#38BDF8] to-[#2563EB]' },
+  { slug: 'temperature-converter', label: 'Temperature Converter', accent: 'from-[#FB7185] to-[#E11D48]' },
+  { slug: 'wind-speed-converter', label: 'Wind Speed Calculator', accent: 'from-[#22D3EE] to-[#0284C7]' },
+  { slug: 'air-quality-index-checker', label: 'AQI Checker', accent: 'from-[#4ADE80] to-[#16A34A]' },
+  { slug: '15-day-weather-forecast', label: '15-Day Forecast', accent: 'from-[#A78BFA] to-[#6366F1]' },
 ];
 
 export function HomePage() {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedType, setSelectedType] = useState<string>('all');
+  const [selectedCountry, setSelectedCountry] = useState<string>('all');
+  const [selectedSort, setSelectedSort] = useState<'relevance' | 'az'>('relevance');
+
   useSeo({
-    title: 'RajClimateBox – Free Climate & Environmental Tools | Understand Climate. Measure Impact. Act Smarter.',
-    description:
-      'Use 49 free climate, weather, carbon footprint, energy, water, recycling, and temperature calculators across 10 countries. Explore live weather and NASA/NOAA records on RajClimateBox.',
+    title: 'RajClimateBox — Weather, Climate, Air Quality & Environment Tools',
+    description: `Explore ${TOOLS_CATALOG.length} free browser-based weather, 7–15 day forecast, air quality (AQI), weather alert, temperature, solar, water, and climate tools across 15 categories and 10 countries.`,
     canonicalPath: '/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'RajClimateBox',
+      url: 'https://rajclimatebox.online/',
+      description: 'Weather. Climate. Air Quality. Environment Tools. Part of RajToolBox Network.',
+      founder: { '@type': 'Person', name: 'Raj Singh Sengar' },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://rajclimatebox.online/all-tools?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
   });
 
-  const navigate = useNavigate();
-  const weatherState = useWeather(DEFAULT_LOCATIONS[0]);
-  const { weather, unit } = weatherState;
+  const activeFiltersCount =
+    (selectedCategory !== 'all' ? 1 : 0) +
+    (selectedType !== 'all' ? 1 : 0) +
+    (selectedCountry !== 'all' ? 1 : 0) +
+    (selectedSort !== 'relevance' ? 1 : 0);
 
-  const [heroQuery, setHeroQuery] = useState('');
-  const [heroSearchFocused, setHeroSearchFocused] = useState(false);
-  const [activeCategory, setActiveCategory] = useState<ToolCategoryId>('temperature');
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const filteredTools = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list: ToolDefinition[] =
+      selectedCategory === 'all'
+        ? [...TOOLS_CATALOG]
+        : getToolsForDisplayCategory(selectedCategory);
 
-  const popularTools = useMemo(() => TOOLS_CATALOG.filter((t) => t.popular).slice(0, 8), []);
-  const featuredTools = useMemo(() => {
-    const flagged = TOOLS_CATALOG.filter((t) => t.featured);
-    if (flagged.length >= 6) return flagged.slice(0, 6);
-    const fallbackSlugs = [
-      'live-weather',
-      'solar-energy-savings-calculator',
-      'rainwater-harvesting-calculator',
-      'car-carbon-emissions-calculator',
-      'energy-efficiency-calculator',
-      'global-temperature-tracker',
-    ];
-    return fallbackSlugs
-      .map((s) => TOOLS_CATALOG.find((t) => t.slug === s))
-      .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  }, []);
-  const recentlyAddedTools = useMemo(
-    () => TOOLS_CATALOG.filter((t) => t.recentlyAdded).slice(0, 9),
-    []
-  );
-  const categoryTools = getToolsByCategory(activeCategory);
-  const activeCategoryPage = CATEGORY_PAGES.find((c) => c.id === activeCategory);
-
-  const heroMatches = useMemo(() => {
-    const q = heroQuery.trim().toLowerCase();
-    if (!q) return [];
-    return TOOLS_CATALOG.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.summary.toLowerCase().includes(q) ||
-        t.categoryLabel.toLowerCase().includes(q) ||
-        t.keywords.some((k) => k.toLowerCase().includes(q)) ||
-        (t.countryTags ?? []).some((c) => c.toLowerCase().includes(q))
-    ).slice(0, 6);
-  }, [heroQuery]);
-
-  const handleHeroSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = heroQuery.trim();
-    if (!q) {
-      navigate('/all-tools');
-      return;
+    if (selectedType !== 'all') {
+      list = list.filter((t) => {
+        if (selectedType === 'live') return t.dataNature === 'Live Meteorological API';
+        if (selectedType === 'archive') return t.dataNature === 'Historical Observed Dataset';
+        if (selectedType === 'formula') return t.dataNature === 'Exact Scientific Formula';
+        return t.dataNature === 'Environmental Estimate Model';
+      });
     }
-    if (heroMatches.length === 1) {
-      navigate(heroMatches[0].path);
-    } else {
-      navigate(`/all-tools?q=${encodeURIComponent(q)}`);
+
+    if (selectedCountry !== 'all') {
+      const country = COUNTRIES_CATALOG.find((c) => c.slug === selectedCountry);
+      if (country) {
+        list = list.filter(
+          (t) =>
+            country.recommendedToolSlugs.includes(t.slug) ||
+            (t.countryTags && t.countryTags.includes(selectedCountry))
+        );
+      }
     }
+
+    if (q) {
+      list = list.filter(
+        (t) =>
+          t.name.toLowerCase().includes(q) ||
+          t.shortTitle.toLowerCase().includes(q) ||
+          t.summary.toLowerCase().includes(q) ||
+          t.categoryLabel.toLowerCase().includes(q) ||
+          t.keywords.some((k) => k.toLowerCase().includes(q))
+      );
+    }
+
+    if (selectedSort === 'az') {
+      list.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    return list;
+  }, [query, selectedCategory, selectedType, selectedCountry, selectedSort]);
+
+  const featuredTools = FEATURED_SLUGS.map((item) => ({
+    ...item,
+    tool: TOOLS_CATALOG.find((t) => t.slug === item.slug),
+  })).filter((item): item is { slug: string; label: string; accent: string; tool: ToolDefinition } => Boolean(item.tool));
+
+  const showInlineResults = query.trim().length > 0 || activeFiltersCount > 0;
+
+  const clearAllFilters = () => {
+    setQuery('');
+    setSelectedCategory('all');
+    setSelectedType('all');
+    setSelectedCountry('all');
+    setSelectedSort('relevance');
   };
 
-  const uvInfo = weather ? classifyUvIndex(weather.uvIndex) : null;
-  const daylightHours = weather ? weather.daylightDurationSec / 3600 : 12;
-
   return (
-    <div className="space-y-20 sm:space-y-24">
-      {/* SECTION 1: HERO SECTION + PROMINENT GLOBAL SEARCH BAR */}
-      <section className="relative pt-10 sm:pt-14 lg:pt-16 pb-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <p className="text-sm font-semibold text-[#15803D] dark:text-[#84CC16]">
-                RajClimateBox · Part of RajToolBox Network
-              </p>
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 space-y-8 sm:space-y-10">
+      {/* 1. HERO SECTION */}
+      <section className="relative overflow-hidden rounded-[2rem] border border-[#CBD5E1]/90 dark:border-[#38BDF8]/30 bg-gradient-to-br from-white via-[#EFF6FF] to-[#E0E7FF] dark:from-[#0E1856] dark:via-[#111E68] dark:to-[#1E1458] shadow-[0_18px_52px_rgba(8,14,59,0.12)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.58)]">
+        {/* Ambient decorative glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#00E5FF]/20 dark:bg-[#00E5FF]/18 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-[#8B5CF6]/20 blur-3xl"
+        />
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.08] text-[#163326] dark:text-[#E8F4ED]">
-                Free Climate & Environmental Tools
-              </h1>
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center p-6 sm:p-9 lg:p-11">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5 z-10">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FACC15] text-[#080E3B] shadow-[0_4px_14px_rgba(250,204,21,0.45)]">
+              All-In-One
+            </span>
 
-              <p className="text-base sm:text-lg leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9] max-w-xl">
-                Understand Climate. Measure Impact. Act Smarter. Fast, transparent calculators for temperature, carbon footprint, home energy, solar savings, water conservation, recycling, and live weather.
-              </p>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold leading-[1.08] tracking-tight text-[#0F172A] dark:text-[#F8FAFF]">
+              Weather, Climate &amp; Air Quality{' '}
+              <span className="bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#F59E0B] dark:from-[#FACC15] dark:via-[#FDE047] dark:to-[#F59E0B] bg-clip-text text-transparent">
+                Tools
+              </span>
+            </h1>
 
-              {/* Prominent Global Inline Search Bar */}
-              <div className="relative max-w-xl">
-                <form onSubmit={handleHeroSearchSubmit} role="search" aria-label="Search climate and environmental tools">
-                  <div className="relative flex items-center">
-                    <Search className="w-5 h-5 text-[#15803D] dark:text-[#84CC16] absolute left-4 pointer-events-none" aria-hidden="true" />
-                    <input
-                      type="text"
-                      value={heroQuery}
-                      onFocus={() => setHeroSearchFocused(true)}
-                      onBlur={() => setTimeout(() => setHeroSearchFocused(false), 160)}
-                      onChange={(e) => setHeroQuery(e.target.value)}
-                      placeholder={`Search ${TOOLS_CATALOG.length} tools (e.g. Celsius, carbon, solar, rainwater, LED)...`}
-                      className="w-full h-14 pl-12 pr-28 rounded-2xl bg-white dark:bg-[#12261E] border border-[#C6E2D2] dark:border-[#214034] shadow-sm text-sm text-[#163326] dark:text-[#E8F4ED] placeholder:text-[#6B8778] focus:border-[#15803D] dark:focus:border-[#84CC16] focus:outline-none"
-                    />
-                    {heroQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setHeroQuery('')}
-                        aria-label="Clear search"
-                        className="absolute right-[5.5rem] p-1.5 text-[#6B8778] hover:text-[#163326] dark:hover:text-white cursor-pointer"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-                    <button
-                      type="submit"
-                      className="absolute right-2 h-10 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      Search
-                    </button>
-                  </div>
-                </form>
+            <p className="text-sm sm:text-base leading-relaxed text-[#334155] dark:text-[#E2E8F0]/90 max-w-xl">
+              Get real-time weather updates, 7–15 day forecasts, air quality (AQI), climate data analysis, and {TOOLS_CATALOG.length} environmental tools — all in one fast, free platform.
+            </p>
 
-                {/* Instant Dropdown Suggestions */}
-                {heroSearchFocused && heroQuery.trim().length > 0 && (
-                  <div className="absolute z-30 inset-x-0 mt-2 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] shadow-xl overflow-hidden">
-                    {heroMatches.length === 0 ? (
-                      <p className="px-4 py-3 text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
-                        No instant matches for “{heroQuery}”. Press Search to filter the full directory.
-                      </p>
-                    ) : (
-                      <ul className="divide-y divide-[#E3F0E8] dark:divide-[#1B352A]">
-                        {heroMatches.map((tool) => (
-                          <li key={tool.slug}>
-                            <Link
-                              to={tool.path}
-                              className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-[#F3FAF6] dark:hover:bg-[#0B1712] transition-colors"
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <span className="w-8 h-8 rounded-lg bg-[#EAF5EE] dark:bg-[#0B1712] text-[#15803D] dark:text-[#84CC16] flex items-center justify-center shrink-0">
-                                  <ToolIcon name={tool.icon} className="w-4 h-4" />
-                                </span>
-                                <div className="min-w-0">
-                                  <p className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED] truncate">
-                                    {tool.name}
-                                  </p>
-                                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] truncate">
-                                    {tool.categoryLabel}
-                                  </p>
-                                </div>
-                              </div>
-                              <ArrowRight className="w-4 h-4 text-[#6B8778] shrink-0" aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/all-tools"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-extrabold text-white bg-gradient-to-r from-[#F97316] via-[#EC4899] to-[#8B5CF6] hover:brightness-110 shadow-[0_8px_24px_rgba(236,72,153,0.45)] transition-all"
+              >
+                <span>Explore Climate Tools</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/categories"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-[#0F172A] dark:text-white bg-white/90 dark:bg-[#080E3B]/70 border border-[#CBD5E1] dark:border-[#38BDF8]/40 hover:border-[#2563EB] dark:hover:border-[#00E5FF] transition-all"
+              >
+                <span>Browse Categories</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 relative">
+            <div className="relative rounded-3xl overflow-hidden border border-white/50 dark:border-[#38BDF8]/35 shadow-[0_20px_50px_rgba(8,14,59,0.45)]">
+              <ResilientImage
+                src={SITE_MEDIA.heroTech3d.src}
+                alt={SITE_MEDIA.heroTech3d.alt}
+                priority
+                className="w-full h-[220px] sm:h-[300px] lg:h-[330px] object-cover"
+              />
+              <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#080E3B]/80 backdrop-blur-md border border-white/20 text-[10px] font-medium text-[#E2E8F0]">
+                {SITE_MEDIA.heroTech3d.caption}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. FIVE QUICK WEATHER FEATURE CARDS */}
+      <section aria-label="Quick weather features" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
+        {QUICK_FEATURES.map((feat, idx) => {
+          const Icon = feat.icon;
+          return (
+            <Link
+              key={feat.to}
+              to={feat.to}
+              className={`group flex items-center gap-3 p-3.5 rounded-2xl bg-white/92 dark:bg-[#101B5C]/78 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 hover:border-[#2563EB] dark:hover:border-[#00E5FF] shadow-md hover:-translate-y-0.5 transition-all ${
+                idx === 4 ? 'col-span-2 sm:col-span-1' : ''
+              }`}
+            >
+              <span className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${feat.glow} flex items-center justify-center text-white shadow-[0_4px_14px_rgba(0,0,0,0.28)] shrink-0 group-hover:scale-105 transition-transform`}>
+                <Icon className="w-5 h-5" />
+              </span>
+              <div className="min-w-0 leading-tight">
+                <span className="block font-display text-[13.5px] font-bold text-[#0F172A] dark:text-white truncate">
+                  {feat.label}
+                </span>
+                <span className="block text-[12px] font-semibold text-[#475569] dark:text-[#00E5FF] truncate">
+                  {feat.sub}
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* 3. HOMEPAGE SEARCH & FILTERS BAR */}
+      <section aria-label="Search and filter tools" className="space-y-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="relative flex-1">
+            <div className="flex items-center gap-3 px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white dark:bg-[#F8FAFF] border-2 border-[#CBD5E1] dark:border-[#00E5FF]/55 shadow-[0_10px_28px_rgba(8,14,59,0.22)] focus-within:border-[#2563EB] dark:focus-within:border-[#00E5FF]">
+              <Search className="w-5 h-5 text-[#1E293B] shrink-0" />
+              <input
+                type="text"
+                value={query}
+                onFocus={() => setDropdownOpen(true)}
+                onBlur={() => setTimeout(() => setDropdownOpen(false), 160)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setDropdownOpen(true);
+                }}
+                placeholder="Search weather tools, climate tools or categories..."
+                aria-label="Search weather tools, climate tools or categories"
+                className="flex-1 bg-transparent text-sm sm:text-[15px] font-medium text-[#0F172A] placeholder:text-[#64748B] focus:outline-none min-w-0"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="p-1 rounded-full text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Instant Autocomplete Dropdown */}
+            {dropdownOpen && query.trim().length > 0 && (
+              <div className="absolute left-0 right-0 mt-2 rounded-2xl bg-white dark:bg-[#0D164E] border border-[#CBD5E1] dark:border-[#38BDF8]/40 shadow-2xl overflow-hidden z-30 max-h-72 overflow-y-auto">
+                {filteredTools.length === 0 ? (
+                  <p className="p-4 text-xs text-center text-[#64748B] dark:text-[#94A3B8]">
+                    No tools matched “{query}”. Try Live Weather, AQI, Forecast, or Carbon.
+                  </p>
+                ) : (
+                  <ul className="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                    {filteredTools.slice(0, 7).map((tool) => (
+                      <li key={tool.slug}>
+                        <button
+                          type="button"
+                          onMouseDown={() => navigate(tool.path)}
+                          className="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#EEF2FF] dark:hover:bg-[#2563EB]/25 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="w-8 h-8 rounded-lg bg-[#EEF2FF] dark:bg-[#080E3B] text-[#2563EB] dark:text-[#00E5FF] flex items-center justify-center shrink-0">
+                              <ToolIcon name={tool.icon} className="w-4 h-4" />
+                            </span>
+                            <div className="min-w-0">
+                              <p className="text-sm font-bold text-[#0F172A] dark:text-white truncate">{tool.name}</p>
+                              <p className="text-[11px] text-[#64748B] dark:text-[#CBD5E1]/80 truncate">{tool.categoryLabel}</p>
+                            </div>
+                          </div>
+                          <ArrowRight className="w-4 h-4 text-[#2563EB] dark:text-[#FACC15] shrink-0" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </div>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <Link
-                  to="/all-tools"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl bg-gradient-to-r from-[#15803D] to-[#0284C7] hover:from-[#166534] hover:to-[#0369A1] text-white text-sm font-semibold shadow-sm transition-all whitespace-nowrap shrink-0"
-                >
-                  <span>Explore All {TOOLS_CATALOG.length} Tools</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <a
-                  href="#countries"
-                  className="inline-flex items-center gap-2 h-12 px-6 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#12261E] text-[#163326] dark:text-[#E8F4ED] hover:border-[#15803D] dark:hover:border-[#84CC16] text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Globe2 className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-                  <span>Browse 10 Countries</span>
-                </a>
-              </div>
-
-              {/* Clean unboxed quantitative anchors */}
-              <div className="pt-5 border-t border-[#D2E7DC] dark:border-[#214034] grid grid-cols-3 gap-4 max-w-lg">
-                <div>
-                  <p className="text-2xl font-bold font-data text-[#163326] dark:text-[#E8F4ED]">{TOOLS_CATALOG.length}</p>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] mt-0.5">Climate & Eco Tools</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16]">10</p>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] mt-0.5">Country Editions</p>
-                </div>
-                <div>
-                  <p className="text-2xl font-bold font-data text-[#0284C7] dark:text-[#06B6D4]">144 yrs</p>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] mt-0.5">NASA Temp Record</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right 3-Visual Editorial Climate Composition */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="relative rounded-2xl overflow-hidden border border-[#D2E7DC] dark:border-[#214034] bg-[#0B1712]">
-                <ResilientImage
-                  src={SITE_MEDIA.heroEarth.src}
-                  alt={SITE_MEDIA.heroEarth.alt}
-                  fallbackLabel={SITE_MEDIA.heroEarth.caption}
-                  priority
-                  className="w-full aspect-[16/9] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1712]/88 via-[#0B1712]/20 to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-medium text-[#84CC16]">Planetary Observation</p>
-                    <p className="text-sm sm:text-base font-semibold text-white">
-                      Earth Atmosphere & Global Climate Baseline
-                    </p>
-                  </div>
-                  <div className="px-3.5 py-2 rounded-xl bg-[#0B1712]/80 backdrop-blur-sm border border-white/15 text-right">
-                    <p className="text-[11px] text-[#B9DAC9]">NASA 2024 Anomaly</p>
-                    <p className="text-sm font-bold font-data text-[#84CC16]">+1.28 °C vs 1951–80</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="relative rounded-2xl overflow-hidden border border-[#D2E7DC] dark:border-[#214034] bg-[#0B1712]">
-                  <ResilientImage
-                    src={SITE_MEDIA.heroNature.src}
-                    alt={SITE_MEDIA.heroNature.alt}
-                    fallbackLabel={SITE_MEDIA.heroNature.caption}
-                    priority
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1712]/88 via-[#0B1712]/20 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5">
-                    <p className="text-[11px] font-medium text-[#84CC16]">Live Meteorology</p>
-                    <p className="text-sm font-semibold text-white">
-                      {weather
-                        ? `${weather.location.name}: ${formatTemp(weather.temperatureC, unit)} · ${weather.conditionLabel}`
-                        : 'Live Global Conditions'}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative rounded-2xl overflow-hidden border border-[#D2E7DC] dark:border-[#214034] bg-[#0B1712]">
-                  <ResilientImage
-                    src={SITE_MEDIA.heroDataViz.src}
-                    alt={SITE_MEDIA.heroDataViz.alt}
-                    fallbackLabel={SITE_MEDIA.heroDataViz.caption}
-                    priority
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1712]/88 via-[#0B1712]/20 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5">
-                    <p className="text-[11px] font-medium text-[#06B6D4]">Scientific Telemetry</p>
-                    <p className="text-sm font-semibold text-white">
-                      Mauna Loa CO₂ <span className="font-data text-[#84CC16]">424.6 ppm</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2: POPULAR CLIMATE TOOLS */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Most Used Instruments</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Popular Climate Tools
-              </h2>
-            </div>
-            <Link
-              to="/all-tools?popular=1"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Browse All Popular Tools</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {popularTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: 10 VISIBLE COUNTRY CARDS WITH FLAGS */}
-      <section id="countries" className="scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
-                International Editions · Manual Selection Only
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Explore Tools by Country
-              </h2>
-              <p className="text-sm text-[#4F6B5D] dark:text-[#9DB8A9] max-w-2xl">
-                Choose your country to open tailored tool recommendations aligned with local unit conventions (°C/°F, km/miles, currency) without automatic redirects or fabricated regional data.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {COUNTRIES_CATALOG.map((country) => (
-              <Link
-                key={country.slug}
-                to={country.path}
-                className="group p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] hover:border-[#15803D] dark:hover:border-[#84CC16] hover:shadow-md transition-all flex flex-col justify-between gap-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-3xl leading-none" role="img" aria-label={`${country.name} flag`}>
-                    {country.flag}
-                  </span>
-                  <ArrowRight
-                    className="w-4 h-4 text-[#6B8778] group-hover:text-[#15803D] dark:group-hover:text-[#84CC16] group-hover:translate-x-0.5 transition-all"
-                    aria-hidden="true"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED] group-hover:text-[#15803D] dark:group-hover:text-[#84CC16] transition-colors">
-                    {country.shortName}
-                  </h3>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697] mt-0.5">
-                    {country.temperatureUnit.split(' ')[0]} · {country.distanceUnit} · {country.currencyCode}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AdsterraBanner variant="320x50" slotName="homepage-mobile-mid" mobileOnly />
-      </div>
-
-      {/* SECTION 4: 5 CLIMATE TOOL CATEGORIES */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
-                Complete {TOOLS_CATALOG.length}-Tool Suite
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                5 Climate Tool Categories
-              </h2>
-            </div>
-            {activeCategoryPage && (
-              <Link
-                to={activeCategoryPage.path}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-              >
-                <span>Open {activeCategoryPage.name} Hub</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-            {TOOL_CATEGORIES.map((cat) => {
-              const active = activeCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCategory(cat.id)}
-                  className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
-                    active
-                      ? 'bg-[#15803D] border-[#15803D] text-white shadow-sm'
-                      : 'bg-white dark:bg-[#12261E] border-[#D2E7DC] dark:border-[#214034] text-[#163326] dark:text-[#E8F4ED] hover:border-[#15803D] dark:hover:border-[#84CC16]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold">{cat.shortName}</span>
-                    <span
-                      className={`text-xs font-data font-semibold ${
-                        active ? 'text-[#D9F99D]' : 'text-[#15803D] dark:text-[#84CC16]'
-                      }`}
-                    >
-                      {cat.count}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-[11px] leading-relaxed line-clamp-2 ${
-                      active ? 'text-[#E6F4EC]' : 'text-[#4F6B5D] dark:text-[#9DB8A9]'
-                    }`}
-                  >
-                    {cat.description}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
+          <button
+            type="button"
+            onClick={() => setFilterOpen((v) => !v)}
+            aria-label="Toggle filters"
+            aria-expanded={filterOpen}
+            className={`relative w-12 h-12 sm:w-14 sm:h-12 rounded-2xl flex items-center justify-center border transition-all shrink-0 cursor-pointer shadow-lg ${
+              filterOpen || activeFiltersCount > 0
+                ? 'bg-gradient-to-br from-[#2563EB] to-[#8B5CF6] border-[#00E5FF] text-white'
+                : 'bg-white/95 dark:bg-[#101B5C] border-[#CBD5E1] dark:border-[#38BDF8]/40 text-[#0F172A] dark:text-white hover:border-[#00E5FF]'
+            }`}
+          >
+            <SlidersHorizontal className="w-5 h-5" />
+            {activeFiltersCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#FACC15] text-[#080E3B] text-[10px] font-extrabold flex items-center justify-center">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {categoryTools.slice(0, 6).map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-
-          {categoryTools.length > 6 && activeCategoryPage && (
-            <div className="text-center pt-1">
-              <Link
-                to={activeCategoryPage.path}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#12261E] text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:border-[#15803D] transition-colors"
+        {/* Collapsible Filter Panel */}
+        {filterOpen && (
+          <div className="rounded-3xl p-4 sm:p-5 bg-white/95 dark:bg-[#101B5C]/90 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+              <span>Category (15)</span>
+              <select
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-sm text-[#0F172A] dark:text-white"
               >
-                <span>View all {categoryTools.length} {activeCategoryPage.name}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
+                <option value="all">All Categories</option>
+                {DISPLAY_CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>{c.name}</option>
+                ))}
+              </select>
+            </label>
 
-      {/* SECTION 5: FEATURED TOOLS */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#0284C7] dark:text-[#06B6D4]">Flagship Calculators</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Featured Tools
-              </h2>
-            </div>
-            <Link
-              to="/all-tools"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>View All {TOOLS_CATALOG.length} Tools</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+              <span>Tool / Measurement Type</span>
+              <select
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-sm text-[#0F172A] dark:text-white"
+              >
+                <option value="all">All Types</option>
+                <option value="live">Live Meteorological API</option>
+                <option value="archive">Historical Dataset</option>
+                <option value="formula">Exact Formula / Converter</option>
+                <option value="estimate">Environmental Estimator</option>
+              </select>
+            </label>
+
+            <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+              <span>Country Hub</span>
+              <select
+                value={selectedCountry}
+                onChange={(e) => setSelectedCountry(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-sm text-[#0F172A] dark:text-white"
+              >
+                <option value="all">Global (All 10)</option>
+                {COUNTRIES_CATALOG.map((c) => (
+                  <option key={c.slug} value={c.slug}>{c.flag} {c.name}</option>
+                ))}
+              </select>
+            </label>
+
+            <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
+              <span>Sort Order</span>
+              <select
+                value={selectedSort}
+                onChange={(e) => setSelectedSort(e.target.value as 'relevance' | 'az')}
+                className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-sm text-[#0F172A] dark:text-white"
+              >
+                <option value="relevance">Relevance</option>
+                <option value="az">Alphabetical (A–Z)</option>
+              </select>
+            </label>
           </div>
+        )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {featuredTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: RECENTLY ADDED TOOLS */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Freshly Released Calculators</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Recently Added Tools
-              </h2>
-            </div>
-            <Link
-              to="/all-tools?recent=1"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>See All New Tools</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {recentlyAddedTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Native Editorial Ad Placement */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AdsterraNativeBanner slotName="homepage-tools-native" />
-      </div>
-
-      {/* SECTION 7: LIVE WEATHER SEARCH DASHBOARD (Preserved Working Feature) */}
-      <section id="live-weather-dashboard" className="scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#0284C7] dark:text-[#06B6D4]">
-                Live Atmospheric Station · Open-Meteo API
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Live Weather Dashboard
-              </h2>
-              <p className="text-sm text-[#4F6B5D] dark:text-[#9DB8A9] max-w-2xl">
-                Search any city worldwide or use optional browser geolocation for real-time temperature, wind, pressure, UV index, visibility, and solar timings.
-              </p>
-            </div>
-            <Link
-              to="/tools/7-day-weather-forecast"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Open 7-Day Forecast</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <LiveWeatherDashboard externalWeatherState={weatherState} />
-
-          {/* Compact Today's Weather Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">UV Exposure</span>
-                <Sun className="w-4 h-4 text-[#92400E] dark:text-[#F5C76B]" aria-hidden="true" />
+        {/* Active Filter Chips & Instant Results Preview */}
+        {showInlineResults && (
+          <div className="rounded-3xl p-4 sm:p-5 bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-[#0F172A] dark:text-white">
+                  {filteredTools.length} matching {filteredTools.length === 1 ? 'tool' : 'tools'}
+                </span>
+                {selectedCategory !== 'all' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#2563EB]/15 text-[#2563EB] dark:text-[#00E5FF]">
+                    {DISPLAY_CATEGORIES.find((c) => c.slug === selectedCategory)?.shortName}
+                    <button type="button" onClick={() => setSelectedCategory('all')} className="cursor-pointer"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                {selectedType !== 'all' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300">
+                    {selectedType}
+                    <button type="button" onClick={() => setSelectedType('all')} className="cursor-pointer"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
+                {selectedCountry !== 'all' && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                    {COUNTRIES_CATALOG.find((c) => c.slug === selectedCountry)?.shortName}
+                    <button type="button" onClick={() => setSelectedCountry('all')} className="cursor-pointer"><X className="w-3 h-3" /></button>
+                  </span>
+                )}
               </div>
-              <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16]">
-                {weather ? weather.uvIndex.toFixed(1) : '--'}
-              </p>
-              <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
-                {uvInfo ? `${uvInfo.category} · Peak ${weather?.uvMaxToday}` : 'Awaiting live reading'}
-              </p>
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="text-xs font-bold text-[#2563EB] dark:text-[#FACC15] hover:underline cursor-pointer"
+              >
+                Clear All
+              </button>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">Wind & Gusts</span>
-                <Wind className="w-4 h-4 text-[#0284C7] dark:text-[#06B6D4]" aria-hidden="true" />
+            {filteredTools.length === 0 ? (
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8] py-4 text-center">
+                No tools matched your search and filters. Click Clear All to see all {TOOLS_CATALOG.length} tools.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {filteredTools.slice(0, 9).map((tool) => (
+                  <Link
+                    key={tool.slug}
+                    to={tool.path}
+                    className="flex items-center gap-3 p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B]/70 border border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 hover:border-[#2563EB] dark:hover:border-[#00E5FF] transition-all"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#8B5CF6] text-white flex items-center justify-center shrink-0">
+                      <ToolIcon name={tool.icon} className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[#0F172A] dark:text-white truncate">{tool.name}</p>
+                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">{tool.categoryLabel}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
-              <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16]">
-                {weather ? formatWind(weather.windSpeedKmh, unit) : '--'}
-              </p>
-              <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
-                {weather ? `${weather.windDirectionCardinal} · Gusts ${formatWind(weather.windGustsKmh, unit)}` : 'Awaiting live reading'}
-              </p>
-            </div>
+            )}
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">Barometric & Dew Point</span>
-                <Gauge className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-              </div>
-              <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16]">
-                {weather ? `${weather.pressureHpa} hPa` : '--'}
-              </p>
-              <p className="text-xs text-[#4F6B5D] dark:text-[#9DB8A9]">
-                {weather ? `RH ${weather.humidity}% · Dew point ${formatTemp(weather.dewPointC, unit)}` : 'Awaiting live reading'}
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] flex flex-col justify-between gap-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]">Solar & Daylight</span>
-                <Sunrise className="w-4 h-4 text-[#92400E] dark:text-[#F5C76B]" aria-hidden="true" />
-              </div>
-              <p className="text-2xl font-bold font-data text-[#15803D] dark:text-[#84CC16]">
-                {weather ? `${daylightHours.toFixed(1)} hrs` : '--'}
-              </p>
-              <p className="text-xs font-data text-[#4F6B5D] dark:text-[#9DB8A9]">
-                {weather ? `Rise ${weather.sunrise.slice(11, 16)} · Set ${weather.sunset.slice(11, 16)}` : 'Awaiting ephemeris'}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: GLOBAL CLIMATE MAP & OBSERVATORY CHARTS (Preserved) */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Verified Planetary Datasets</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Global Climate Map & Indicators
-              </h2>
-            </div>
-            <Link
-              to="/climate-insights"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap shrink-0"
-            >
-              <span>Open Full Climate Observatory</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <GlobalClimateMap />
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
-                    Global Temperature Anomaly (1880–2024)
-                  </h3>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697]">
-                    {CLIMATE_DATA_CITATIONS.temperature.source}
-                  </p>
-                </div>
-                <Link to="/tools/global-temperature-tracker" className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap">
-                  Inspect Tool
+            {filteredTools.length > 9 && (
+              <div className="text-center pt-1">
+                <Link
+                  to={query.trim() ? `/all-tools?q=${encodeURIComponent(query.trim())}` : '/all-tools'}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2563EB] dark:text-[#00E5FF] hover:underline"
+                >
+                  <span>View all {filteredTools.length} matching tools</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-              <div className="h-56 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={NASA_GISTEMP_SERIES} margin={{ top: 8, right: 10, left: -16, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="homeTempGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#84CC16" stopOpacity={0.45} />
-                        <stop offset="95%" stopColor="#84CC16" stopOpacity={0.04} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#6B8778" strokeOpacity={0.2} />
-                    <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
-                    <YAxis tick={{ fontSize: 11 }} stroke="#6B8778" unit="°C" />
-                    <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
-                    <Area type="monotone" dataKey="anomalyC" name="Anomaly (°C)" stroke="#15803D" strokeWidth={2.2} fill="url(#homeTempGrad)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-4">
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">
-                    Mauna Loa Atmospheric CO₂ (1960–2024)
-                  </h3>
-                  <p className="text-xs text-[#5A7567] dark:text-[#8AA697]">
-                    {CLIMATE_DATA_CITATIONS.co2.source}
-                  </p>
-                </div>
-                <Link to="/tools/climate-change-explorer" className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16] hover:underline whitespace-nowrap">
-                  Inspect Tool
-                </Link>
-              </div>
-              <div className="h-56 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={NOAA_CO2_SERIES} margin={{ top: 8, right: 10, left: -10, bottom: 0 }}>
-                    <defs>
-                      <linearGradient id="homeCo2Grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#0284C7" stopOpacity={0.42} />
-                        <stop offset="95%" stopColor="#0284C7" stopOpacity={0.04} />
-                      </linearGradient>
-                    </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#6B8778" strokeOpacity={0.2} />
-                    <XAxis dataKey="year" tick={{ fontSize: 11 }} stroke="#6B8778" />
-                    <YAxis domain={[310, 435]} tick={{ fontSize: 11 }} stroke="#6B8778" unit=" ppm" />
-                    <Tooltip contentStyle={{ backgroundColor: '#0B1712', borderColor: '#214034', borderRadius: 10, color: '#E8F4ED', fontSize: 12 }} />
-                    <Area type="monotone" dataKey="ppm" name="CO₂ (ppm)" stroke="#0284C7" strokeWidth={2.2} fill="url(#homeCo2Grad)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
+            )}
           </div>
-        </div>
+        )}
       </section>
 
-      {/* SECTION 9: WHY CHOOSE RAJCLIMATEBOX */}
-      <section>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-10 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-8">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Scientific Integrity First</p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-                Why Choose RajClimateBox?
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: 'No Fabricated Data',
-                  desc: 'Live dashboards fetch real Open-Meteo readings, and no tool invents hidden country emission factors or fake reviews.',
-                },
-                {
-                  icon: SlidersHorizontal,
-                  title: 'Editable Emission Factors',
-                  desc: 'Customize grid intensity, fuel factors, electricity tariffs, and runoff ratios to match real local conditions.',
-                },
-                {
-                  icon: Globe2,
-                  title: '10 Country Editions',
-                  desc: 'Dedicated metric, imperial, and mixed-unit tool guides for India, USA, UK, Canada, Australia, Germany, France, UAE, Singapore, and Japan.',
-                },
-                {
-                  icon: Leaf,
-                  title: 'Tools-Only Simplicity',
-                  desc: 'Fast, distraction-free calculators with clear governing formulas, worked examples, and instant browser-side computation.',
-                },
-              ].map((item) => (
-                <div key={item.title} className="space-y-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#EAF5EE] dark:bg-[#0B1712] border border-[#D2E7DC] dark:border-[#214034] flex items-center justify-center text-[#15803D] dark:text-[#84CC16]">
-                    <item.icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#163326] dark:text-[#E8F4ED]">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 10: FAQ SECTION */}
-      <section>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="text-center space-y-2">
-            <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">Questions & Answers</p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#163326] dark:text-[#E8F4ED]">
-              Frequently Asked Questions
+      {/* 4. 15-CATEGORY AUTO-SCROLLING CIRCULAR CAROUSEL */}
+      <section aria-labelledby="popular-categories-heading" className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#A78BFA] to-[#7C3AED] text-white flex items-center justify-center shadow shrink-0">
+              <Layers className="w-4 h-4" />
+            </span>
+            <h2
+              id="popular-categories-heading"
+              className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFF] truncate"
+            >
+              Popular Climate Tool Categories
             </h2>
           </div>
 
-          <div className="divide-y divide-[#D2E7DC] dark:divide-[#214034] rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] overflow-hidden">
-            {HOMEPAGE_FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={item.q}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#F3FAF6] dark:hover:bg-[#173227] transition-colors cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-[#163326] dark:text-[#E8F4ED]">
-                      {item.q}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#15803D] dark:text-[#84CC16] shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-6 pb-5 text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-                      {item.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          <Link
+            to="/categories"
+            className="shrink-0 inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#2563EB] border border-[#00E5FF]/40 shadow hover:brightness-110 transition"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <CategoryCarousel />
+      </section>
+
+      {/* 5. EXPLORE WEATHER TOOLS BY COUNTRY (10 FLAGS) */}
+      <section aria-labelledby="countries-heading" className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#8B5CF6] text-white flex items-center justify-center shadow shrink-0">
+              <Globe2 className="w-4 h-4" />
+            </span>
+            <h2
+              id="countries-heading"
+              className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFF] truncate"
+            >
+              Explore Weather Tools by Country
+            </h2>
           </div>
+
+          <Link
+            to="/countries"
+            className="shrink-0 inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#2563EB] border border-[#00E5FF]/40 shadow hover:brightness-110 transition"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-5 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
+          {COUNTRIES_CATALOG.map((country) => (
+            <Link
+              key={country.slug}
+              to={country.path}
+              className="group flex flex-col items-center justify-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 hover:border-[#2563EB] dark:hover:border-[#00E5FF] shadow-md hover:-translate-y-0.5 transition-all"
+            >
+              <span className="text-2xl sm:text-3xl leading-none group-hover:scale-110 transition-transform" aria-hidden="true">
+                {country.flag}
+              </span>
+              <span className="text-[10.5px] sm:text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] truncate max-w-full">
+                {country.shortName}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. TWO 3D CLIMATE FEATURE BANNERS */}
+      <section aria-label="Featured experiences" className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {/* Banner 1: Check Live Weather & Forecast */}
+        <Link
+          to="/tools/live-weather"
+          className="group relative overflow-hidden rounded-[1.75rem] border border-[#38BDF8]/40 bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#7C3AED] p-5 sm:p-6 shadow-[0_14px_38px_rgba(37,99,235,0.32)] flex items-center gap-4 min-h-[175px]"
+        >
+          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border border-white/30 shadow-lg">
+            <ResilientImage
+              src={SITE_MEDIA.bannerLiveGlobe3d.src}
+              alt={SITE_MEDIA.bannerLiveGlobe3d.alt}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div className="min-w-0 space-y-2 text-white">
+            <h3 className="font-display text-lg sm:text-2xl font-extrabold leading-tight">
+              Check Live Weather &amp; Forecast
+            </h3>
+            <p className="text-xs sm:text-sm text-white/90 leading-relaxed line-clamp-2">
+              Real-time conditions, hourly trends &amp; 15-day outlooks for any location worldwide.
+            </p>
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-[#080E3B] bg-gradient-to-r from-[#67E8F9] to-[#00E5FF] shadow-md">
+              <span>Check Now</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </div>
+        </Link>
+
+        {/* Banner 2: Explore Climate Data */}
+        <Link
+          to="/tools/climate-data-analyzer"
+          className="group relative overflow-hidden rounded-[1.75rem] border border-[#4ADE80]/40 bg-gradient-to-r from-[#065F46] via-[#047857] to-[#0F766E] p-5 sm:p-6 shadow-[0_14px_38px_rgba(16,185,129,0.28)] flex items-center gap-4 min-h-[175px]"
+        >
+          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shrink-0 border border-white/30 shadow-lg">
+            <ResilientImage
+              src={SITE_MEDIA.bannerClimateEnergy3d.src}
+              alt={SITE_MEDIA.bannerClimateEnergy3d.alt}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+          <div className="min-w-0 space-y-2 text-white">
+            <h3 className="font-display text-lg sm:text-2xl font-extrabold leading-tight">
+              Explore Climate Data
+            </h3>
+            <p className="text-xs sm:text-sm text-white/90 leading-relaxed line-clamp-2">
+              Track global temperature anomalies, CO₂ trends, sea level rise &amp; clean energy metrics.
+            </p>
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold text-[#080E3B] bg-gradient-to-r from-[#BEF264] to-[#4ADE80] shadow-md">
+              <span>View Insights</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </div>
+        </Link>
+      </section>
+
+      {/* 7. TRUST & FEATURE STRIP (HONEST DYNAMIC COUNTS ONLY) */}
+      <section aria-label="Platform highlights" className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 rounded-3xl p-4 sm:p-5 bg-white/90 dark:bg-[#101B5C]/75 border border-[#CBD5E1] dark:border-[#38BDF8]/25 shadow-md">
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center shrink-0">
+            <Zap className="w-5 h-5" />
+          </span>
+          <div className="leading-tight min-w-0">
+            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white">
+              {TOOLS_CATALOG.length}+ Climate &amp; Eco Tools
+            </p>
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Across 15 categories</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </span>
+          <div className="leading-tight min-w-0">
+            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white">
+              Accurate &amp; Verified
+            </p>
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Open-Meteo, NASA &amp; NOAA</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center shrink-0">
+            <Wind className="w-5 h-5" />
+          </span>
+          <div className="leading-tight min-w-0">
+            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white">
+              Live AQI &amp; Forecasts
+            </p>
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">15-day global coverage</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0">
+            <Users className="w-5 h-5" />
+          </span>
+          <div className="leading-tight min-w-0">
+            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white">
+              10 Country Hubs
+            </p>
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Students, travelers &amp; teams</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. FEATURED CLIMATE TOOLS ROW */}
+      <section aria-labelledby="featured-tools-heading" className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#FACC15] to-[#F59E0B] text-[#080E3B] flex items-center justify-center shadow shrink-0">
+              <Star className="w-4 h-4 fill-current" />
+            </span>
+            <h2
+              id="featured-tools-heading"
+              className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFF] truncate"
+            >
+              Featured Climate Tools
+            </h2>
+          </div>
+
+          <Link
+            to="/all-tools"
+            className="shrink-0 inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#2563EB] border border-[#00E5FF]/40 shadow hover:brightness-110 transition"
+          >
+            <span>View All</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {featuredTools.map(({ tool, label, accent }) => (
+            <Link
+              key={tool.slug}
+              to={tool.path}
+              className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#F8FAFF] border border-[#CBD5E1] dark:border-[#00E5FF]/40 shadow-md hover:-translate-y-0.5 hover:shadow-xl transition-all"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className={`w-10 h-10 rounded-xl bg-gradient-to-br ${accent} text-white flex items-center justify-center shrink-0 shadow-sm`}>
+                  <ToolIcon name={tool.icon} className="w-5 h-5" />
+                </span>
+                <span className="font-display text-[13px] font-extrabold text-[#0F172A] leading-tight line-clamp-2">
+                  {label}
+                </span>
+              </div>
+              <span className="w-8 h-8 rounded-full bg-[#FACC15] text-[#080E3B] flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform shadow-sm">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
     </div>
