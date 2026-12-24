@@ -1,11 +1,23 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Database, Globe2, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  Database,
+  ExternalLink,
+  Globe2,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { NetworkSection } from '../components/NetworkSection';
+import { ResilientImage } from '../components/ResilientImage';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
 import { SITE_MEDIA } from '../assets/media';
-import { ResilientImage } from '../components/ResilientImage';
 import { TOOLS_CATALOG } from '../tools/toolsCatalog';
+import { CLIMATE_GUIDES } from '../data/guides';
+import { PARENT_NETWORK, RAJTOOLBOX_NETWORK } from '../data/network';
 
 export function AboutPage() {
   const jsonLd = useMemo(
@@ -18,30 +30,31 @@ export function AboutPage() {
   );
 
   useSeo({
-    title: 'About RajClimateBox – Mission & Founder | RajToolBox Network',
-    description:
-      'Learn about RajClimateBox, founded and owned by Raj Singh Sengar as part of the RajToolBox Network to provide free climate, weather, environment, and sustainability tools.',
+    title: 'About RajClimateBox – Mission, Data Principles & Network | RajToolBox Network',
+    description: `Learn about RajClimateBox, part of RajToolBox Network founded by Raj Singh Sengar (B.Sc. Physics). Explore ${TOOLS_CATALOG.length} weather, climate, air quality, and environmental tools plus ${CLIMATE_GUIDES.length} educational guides.`,
     canonicalPath: '/about',
     jsonLd,
   });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
-      <header className="space-y-4">
-        <p className="text-xs font-semibold text-[#15803D] dark:text-[#84CC16]">
-          About RajClimateBox · Part of RajToolBox Network
+      <header className="space-y-4 max-w-4xl">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#00E5FF]">
+          About RajClimateBox · Part of {PARENT_NETWORK.name}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#163326] dark:text-[#E8F4ED]">
-          Understand Climate. Measure Impact. Act Smarter.
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-tight">
+          Explore Weather. Understand Climate. Measure Impact.
         </h1>
-        <p className="text-base sm:text-lg leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-          RajClimateBox (rajclimatebox.online) is an international, tools-only climate, weather, environment, and sustainability platform featuring {TOOLS_CATALOG.length} free calculators and live atmospheric instruments across 10 country editions.
+        <p className="text-base sm:text-lg leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+          RajClimateBox (<span className="font-semibold text-[#0F172A] dark:text-white">www.rajclimatebox.online</span>) is an international weather, climate, air quality, environmental data, and sustainability platform featuring{' '}
+          <strong className="text-[#0F172A] dark:text-white">{TOOLS_CATALOG.length} working browser-based tools</strong> and{' '}
+          <strong className="text-[#0F172A] dark:text-white">{CLIMATE_GUIDES.length} educational reference guides</strong>.
         </p>
       </header>
 
-      <div className="rounded-2xl overflow-hidden border border-[#D2E7DC] dark:border-[#214034] bg-[#0B1712]">
+      <div className="rounded-[2rem] overflow-hidden border border-[#CBD5E1] dark:border-[#38BDF8]/30 bg-[#080E3B] shadow-xl">
         <ResilientImage
           src={SITE_MEDIA.heroEarth.src}
           alt={SITE_MEDIA.heroEarth.alt}
@@ -50,66 +63,141 @@ export function AboutPage() {
       </div>
 
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3">
-          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
+        <div className="p-6 sm:p-7 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 shadow-md space-y-3">
+          <div className="flex items-center gap-2.5 text-[#2563EB] dark:text-[#00E5FF]">
             <Globe2 className="w-5 h-5" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">Our Mission</h2>
+            <h2 className="font-display text-xl font-extrabold text-[#0F172A] dark:text-white">Our Mission</h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-            Everyday climate and sustainability decisions should rely on clear equations, transparent assumptions, and honest units—not guesswork. RajClimateBox delivers fast, distraction-free browser tools for temperature, carbon footprint, home energy, solar savings, water conservation, recycling, and live weather.
+          <p className="text-sm sm:text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+            Everyday weather planning, environmental learning, and sustainability decisions should rely on transparent formulas, clear units, and honest data boundaries—never guesswork. RajClimateBox delivers fast, distraction-free tools for live weather, 7–15 day forecasts, air quality (AQI), heat stress, temperature conversion, solar energy, water conservation, carbon footprint estimates, and climate analysis.
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-3">
-          <div className="flex items-center gap-2 text-[#15803D] dark:text-[#84CC16]">
+        <div className="p-6 sm:p-7 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 shadow-md space-y-4">
+          <div className="flex items-center gap-2.5 text-[#2563EB] dark:text-[#00E5FF]">
             <Compass className="w-5 h-5" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-[#163326] dark:text-[#E8F4ED]">Founder & RajToolBox Network</h2>
+            <h2 className="font-display text-xl font-extrabold text-[#0F172A] dark:text-white">
+              Founder &amp; {PARENT_NETWORK.name}
+            </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[#4F6B5D] dark:text-[#9DB8A9]">
-            RajClimateBox was founded and is owned by <strong>Raj Singh Sengar</strong> as part of the <strong>RajToolBox Network</strong>—a growing family of fast, focused, international web utility platforms built with consistent design quality and accessible everyday tools.
+          <p className="text-sm sm:text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+            RajClimateBox is part of the{' '}
+            <a
+              href={PARENT_NETWORK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#2563EB] dark:text-[#00E5FF] hover:underline"
+            >
+              {PARENT_NETWORK.name}
+            </a>{' '}
+            ({RAJTOOLBOX_NETWORK.length} specialized online tool websites), founded by{' '}
+            <strong className="text-[#0F172A] dark:text-white">Raj Singh Sengar</strong> (B.Sc. Physics).
           </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <Link
+              to="/about-founder"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2563EB] dark:text-[#FACC15] hover:underline"
+            >
+              <UserCheck className="w-4 h-4" />
+              <span>Read Founder Profile</span>
+            </Link>
+            <a
+              href={PARENT_NETWORK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#475569] dark:text-[#CBD5E1] hover:text-[#2563EB] dark:hover:text-[#00E5FF]"
+            >
+              <span>Visit RajToolBox.com</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] space-y-6">
-        <h2 className="text-xl font-bold text-[#163326] dark:text-[#E8F4ED]">Our Data & Accuracy Commitments</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#4F6B5D] dark:text-[#9DB8A9] leading-relaxed">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[#163326] dark:text-[#E8F4ED] font-semibold">
-              <Database className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-              <span>Transparent Sourcing</span>
-            </div>
-            <p>
-              Live weather observations and forecasts come from the Open-Meteo API, while long-term climate charts reference published NASA GISS, NOAA Global Monitoring Laboratory, CSIRO, IPCC AR6, and WMO datasets. Periodic historical archives are never labelled as live streams.
+      {/* Scientific Transparency: Distinguishing Data Types */}
+      <section className="p-6 sm:p-8 rounded-3xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 shadow-md space-y-6">
+        <div className="space-y-2">
+          <h2 className="font-display text-2xl font-extrabold text-[#0F172A] dark:text-white">
+            Data Transparency &amp; Scientific Boundaries
+          </h2>
+          <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
+            We keep every tool clearly labeled so users can distinguish live meteorological data, multi-decade climate records, scientific equations, and educational estimates.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B]/70 border border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 space-y-2">
+            <p className="font-display font-bold text-[#0F172A] dark:text-white">Weather vs. Climate</p>
+            <p className="text-xs">
+              Weather tools track short-term atmospheric conditions and 7–15 day forecasts. Climate tools analyze long-term averages, anomalies, and multi-decade environmental trends.
             </p>
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[#163326] dark:text-[#E8F4ED] font-semibold">
-              <ShieldCheck className="w-4 h-4 text-[#15803D] dark:text-[#84CC16]" aria-hidden="true" />
-              <span>Editable Factors & Honest Estimates</span>
-            </div>
-            <p>
-              We do not fabricate country-specific emission factors, fake reviews, or local policies. Every carbon footprint, utility cost, and recycling estimator exposes editable assumptions so you can input real local figures and understand clear estimation boundaries.
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B]/70 border border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 space-y-2">
+            <p className="font-display font-bold text-[#0F172A] dark:text-white">Observations vs. Archives</p>
+            <p className="text-xs">
+              Live conditions and air quality come from Open-Meteo and CAMS APIs. Historical datasets (NASA GISS, NOAA, CSIRO, IPCC, WMO) are labeled as periodic archives, never live streams.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B]/70 border border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 space-y-2">
+            <p className="font-display font-bold text-[#0F172A] dark:text-white">Formulas vs. Estimates</p>
+            <p className="text-xs">
+              Unit converters and thermodynamic formulas (Magnus-Tetens dew point, heat index, wind chill) use exact equations. Carbon, water, and solar calculators provide modeled estimates.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#080E3B]/70 border border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 space-y-2">
+            <p className="font-display font-bold text-[#0F172A] dark:text-white">User-Provided Inputs</p>
+            <p className="text-xs">
+              Emission factors, utility bills, roof area, and appliance wattage can be adjusted with your local figures. Values are computed locally inside your browser.
             </p>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#E3F0E8] dark:border-[#1B352A] flex flex-wrap items-center gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+          <div className="flex items-start gap-3">
+            <Database className="w-5 h-5 text-[#2563EB] dark:text-[#00E5FF] shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-bold text-[#0F172A] dark:text-white">Authoritative Public Sources</p>
+              <p className="text-xs sm:text-sm mt-1">
+                Meteorological dashboards and forecast endpoints rely on Open-Meteo (open-meteo.com) and Copernicus Atmosphere Monitoring Service (CAMS) air quality models, alongside published historical climate datasets.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
+            <div>
+              <p className="font-bold text-[#0F172A] dark:text-white">Non-Emergency Educational Use</p>
+              <p className="text-xs sm:text-sm mt-1">
+                RajClimateBox supplements—and never replaces—official national meteorological agencies, aviation briefings, or emergency storm alerts. Always follow local authority guidance during severe weather.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-5 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center gap-3">
           <Link
             to="/all-tools"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white text-sm font-bold transition shadow-md"
           >
             <span>Explore All {TOOLS_CATALOG.length} Tools</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
           <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D2E7DC] dark:border-[#214034] text-sm font-semibold text-[#163326] dark:text-[#E8F4ED] hover:border-[#15803D]"
+            to="/guides"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#CBD5E1] dark:border-[#38BDF8]/35 bg-white dark:bg-[#080E3B] text-sm font-bold text-[#0F172A] dark:text-white hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
           >
-            <span>Contact RajClimateBox</span>
+            <BookOpen className="w-4 h-4" aria-hidden="true" />
+            <span>Read {CLIMATE_GUIDES.length} Guides</span>
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#CBD5E1] dark:border-[#38BDF8]/35 bg-white dark:bg-[#080E3B] text-sm font-bold text-[#0F172A] dark:text-white hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
+          >
+            <span>Contact Us</span>
           </Link>
         </div>
       </section>
+
+      <NetworkSection compactHeading />
     </div>
   );
 }

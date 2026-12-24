@@ -11,13 +11,14 @@ import { HomePage } from './pages/HomePage';
 const ToolPage = lazy(() => import('./pages/ToolPage').then((m) => ({ default: m.ToolPage })));
 const AllToolsPage = lazy(() => import('./pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage })));
 const CategoriesIndexPage = lazy(() => import('./pages/CategoriesIndexPage').then((m) => ({ default: m.CategoriesIndexPage })));
-const CountriesIndexPage = lazy(() => import('./pages/CountriesIndexPage').then((m) => ({ default: m.CountriesIndexPage })));
+const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
+const GuideDetailPage = lazy(() => import('./pages/GuideDetailPage').then((m) => ({ default: m.GuideDetailPage })));
 const SavedToolsPage = lazy(() => import('./pages/SavedToolsPage').then((m) => ({ default: m.SavedToolsPage })));
 const ClimateInsightsPage = lazy(() => import('./pages/ClimateInsightsPage').then((m) => ({ default: m.ClimateInsightsPage })));
 const CategoryPage = lazy(() => import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
-const CountryPage = lazy(() => import('./pages/CountryPage').then((m) => ({ default: m.CountryPage })));
 const HtmlSitemapPage = lazy(() => import('./pages/HtmlSitemapPage').then((m) => ({ default: m.HtmlSitemapPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const AboutFounderPage = lazy(() => import('./pages/AboutFounderPage').then((m) => ({ default: m.AboutFounderPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
@@ -63,11 +64,11 @@ export default function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/tools/:slug" element={<ToolPage />} />
                   <Route path="/categories" element={<CategoriesIndexPage />} />
-                  <Route path="/countries" element={<CountriesIndexPage />} />
+                  <Route path="/guides" element={<GuidesPage />} />
+                  <Route path="/guides/:slug" element={<GuideDetailPage />} />
                   <Route path="/saved" element={<SavedToolsPage />} />
-                  <Route path="/country/:countrySlug" element={<CountryPage />} />
 
-                  {/* Legacy category slug redirects mapped to new 15 display categories */}
+                  {/* Legacy category slug redirects mapped to existing 15 display categories */}
                   <Route path="/category/weather-tools" element={<Navigate to="/category/live-weather-tools" replace />} />
                   <Route path="/category/climate-tools" element={<Navigate to="/category/climate-data-tools" replace />} />
                   <Route path="/category/temperature-climate-tools" element={<Navigate to="/category/temperature-calculators" replace />} />
@@ -82,6 +83,7 @@ export default function App() {
                   <Route path="/all-tools" element={<AllToolsPage />} />
                   <Route path="/climate-insights" element={<ClimateInsightsPage />} />
                   <Route path="/about" element={<AboutPage />} />
+                  <Route path="/about-founder" element={<AboutFounderPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                   <Route path="/terms-and-conditions" element={<TermsPage />} />

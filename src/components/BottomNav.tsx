@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe2, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useSavedTools } from '../hooks/useSavedTools';
 
 interface NavTab {
@@ -14,7 +14,7 @@ const TABS: NavTab[] = [
   { to: '/', label: 'Home', icon: Home, match: (p) => p === '/' },
   { to: '/all-tools', label: 'Tools', icon: Wrench, match: (p) => p === '/all-tools' || p.startsWith('/tools/') },
   { to: '/categories', label: 'Categories', icon: LayoutGrid, match: (p) => p === '/categories' || p.startsWith('/category/') },
-  { to: '/countries', label: 'Countries', icon: Globe2, match: (p) => p === '/countries' || p.startsWith('/country/') },
+  { to: '/guides', label: 'Guides', icon: BookOpen, match: (p) => p === '/guides' || p.startsWith('/guides/') },
   { to: '/saved', label: 'Saved', icon: Bookmark, match: (p) => p === '/saved' },
 ];
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajclimatebox.online/sitemap.xml
+Sitemap: https://www.rajclimatebox.online/sitemap.xml

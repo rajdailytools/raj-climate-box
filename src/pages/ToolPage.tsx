@@ -38,9 +38,9 @@ export function ToolPage() {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://rajclimatebox.online/' },
-          { '@type': 'ListItem', position: 2, name: primaryDisplayCat?.name ?? tool.categoryLabel, item: `https://rajclimatebox.online${catPath}` },
-          { '@type': 'ListItem', position: 3, name: tool.name, item: `https://rajclimatebox.online${tool.path}` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.rajclimatebox.online/' },
+          { '@type': 'ListItem', position: 2, name: primaryDisplayCat?.name ?? tool.categoryLabel, item: `https://www.rajclimatebox.online${catPath}` },
+          { '@type': 'ListItem', position: 3, name: tool.name, item: `https://www.rajclimatebox.online${tool.path}` },
         ],
       },
       {
@@ -49,7 +49,7 @@ export function ToolPage() {
         name: tool.name,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Web Browser',
-        url: `https://rajclimatebox.online${tool.path}`,
+        url: `https://www.rajclimatebox.online${tool.path}`,
         description: tool.seoDescription,
         publisher: {
           '@type': 'Organization',

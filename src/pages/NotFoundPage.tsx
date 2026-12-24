@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
-
 import { TOOLS_CATALOG } from '../tools/toolsCatalog';
 
 export function NotFoundPage() {
@@ -14,31 +13,39 @@ export function NotFoundPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-24 text-center space-y-6">
-      <div className="w-14 h-14 mx-auto rounded-2xl bg-white dark:bg-[#12261E] border border-[#D2E7DC] dark:border-[#214034] flex items-center justify-center text-[#15803D] dark:text-[#84CC16]">
-        <Compass className="w-7 h-7" aria-hidden="true" />
+      <div className="w-16 h-16 mx-auto rounded-2xl bg-white/95 dark:bg-[#101B5C] border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-lg flex items-center justify-center text-[#2563EB] dark:text-[#00E5FF]">
+        <Compass className="w-8 h-8" aria-hidden="true" />
       </div>
       <div className="space-y-2">
-        <p className="text-xs font-data font-semibold text-[#15803D] dark:text-[#84CC16]">404 · Route Not Found</p>
-        <h1 className="text-3xl font-extrabold text-[#163326] dark:text-[#E8F4ED]">
+        <p className="text-xs font-data font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#00E5FF]">
+          404 · Route Not Found
+        </p>
+        <h1 className="font-display text-3xl font-extrabold text-[#0F172A] dark:text-white">
           We couldn’t find that climate page
         </h1>
-        <p className="text-sm text-[#4F6B5D] dark:text-[#9DB8A9]">
-          The URL may have moved or been mistyped. Return to the homepage or browse all {TOOLS_CATALOG.length} RajClimateBox tools.
+        <p className="text-sm text-[#475569] dark:text-[#CBD5E1]">
+          The URL may have moved or been mistyped. Return to the homepage or browse all {TOOLS_CATALOG.length} RajClimateBox tools and educational guides.
         </p>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-sm font-semibold transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:brightness-110 text-white text-sm font-bold transition shadow-md"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
         <Link
           to="/all-tools"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D2E7DC] dark:border-[#214034] bg-white dark:bg-[#12261E] text-sm font-semibold text-[#163326] dark:text-[#E8F4ED]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#CBD5E1] dark:border-[#38BDF8]/35 bg-white dark:bg-[#101B5C] text-sm font-bold text-[#0F172A] dark:text-white hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
         >
           <span>Browse All {TOOLS_CATALOG.length} Tools</span>
+        </Link>
+        <Link
+          to="/guides"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#CBD5E1] dark:border-[#38BDF8]/35 bg-white dark:bg-[#101B5C] text-sm font-bold text-[#0F172A] dark:text-white hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
+        >
+          <span>Explore Guides</span>
         </Link>
       </div>
     </div>

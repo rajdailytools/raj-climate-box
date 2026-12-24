@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, LayoutGrid, Search, X } from 'lucide-react';
+import { ArrowRight, BookOpen, LayoutGrid, Search, X } from 'lucide-react';
 import { TOOLS_CATALOG, type ToolDefinition } from '../tools/toolsCatalog';
 import { DISPLAY_CATEGORIES, getDisplayCategoryCount, type DisplayCategory } from '../data/displayCategories';
-import { COUNTRIES_CATALOG, type CountryProfile } from '../data/countries';
+import { CLIMATE_GUIDES, type ClimateGuide } from '../data/guides';
 import { ToolIcon } from './ToolIcon';
 
 interface SearchModalProps {
@@ -19,12 +19,12 @@ const SUGGESTED = [
   'Temperature',
   'Carbon Footprint',
   'Solar Savings',
-  'India',
+  'Dew Point Guide',
 ];
 
 type SearchResultItem =
   | { type: 'category'; key: string; category: DisplayCategory }
-  | { type: 'country'; key: string; country: CountryProfile }
+  | { type: 'guide'; key: string; guide: ClimateGuide }
   | { type: 'tool'; key: string; tool: ToolDefinition };
 
 function scoreTool(tool: ToolDefinition, q: string): number {
@@ -33,13 +33,11 @@ function scoreTool(tool: ToolDefinition, q: string): number {
   const cat = tool.categoryLabel.toLowerCase();
   const summary = tool.summary.toLowerCase();
   const keywords = tool.keywords.map((k) => k.toLowerCase());
-  const countries = (tool.countryTags ?? []).map((c) => c.toLowerCase());
 
   if (name === q || shortTitle === q) return 100;
   if (name.startsWith(q) || shortTitle.startsWith(q)) return 80;
   if (name.includes(q)) return 60;
   if (keywords.some((k) => k.includes(q))) return 45;
-  if (countries.some((c) => c.includes(q))) return 40;
   if (cat.includes(q)) return 35;
   if (summary.includes(q)) return 25;
   return 0;
@@ -61,13 +59,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
   }, [open]);
 
-  const { matchedCategories, matchedCountries, matchedTools, flatResults } = useMemo(() => {
+  const { matchedCategories, matchedGuides, matchedTools, flatResults } = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
       const popular = TOOLS_CATALOG.filter((t) => t.popular).slice(0, 7);
       return {
         matchedCategories: [] as DisplayCategory[],
-        matchedCountries: [] as CountryProfile[],
+        matchedGuides: [] as ClimateGuide[],
         matchedTools: popular,
         flatResults: popular.map((tool): SearchResultItem => ({
           type: 'tool',
@@ -84,12 +82,11 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         c.description.toLowerCase().includes(q)
     ).slice(0, 4);
 
-    const cMatches = COUNTRIES_CATALOG.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.shortName.toLowerCase().includes(q) ||
-        c.currencyCode.toLowerCase().includes(q) ||
-        c.keywords.some((k) => k.toLowerCase().includes(q))
+    const gMatches = CLIMATE_GUIDES.filter(
+      (g) =>
+        g.title.toLowerCase().includes(q) ||
+        g.summary.toLowerCase().includes(q) ||
+        g.group.toLowerCase().includes(q)
     ).slice(0, 4);
 
     const tMatches = TOOLS_CATALOG.map((tool) => ({ tool, score: scoreTool(tool, q) }))
@@ -103,10 +100,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         key: `cat-${category.slug}`,
         category,
       })),
-      ...cMatches.map((country): SearchResultItem => ({
-        type: 'country',
-        key: `country-${country.slug}`,
-        country,
+      ...gMatches.map((guide): SearchResultItem => ({
+        type: 'guide',
+        key: `guide-${guide.slug}`,
+        guide,
       })),
       ...tMatches.map((tool): SearchResultItem => ({
         type: 'tool',
@@ -117,7 +114,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
     return {
       matchedCategories: catMatches,
-      matchedCountries: cMatches,
+      matchedGuides: gMatches,
       matchedTools: tMatches,
       flatResults: flat,
     };
@@ -147,7 +144,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               ? chosen.tool.path
               : chosen.type === 'category'
                 ? chosen.category.path
-                : chosen.country.path;
+                : chosen.guide.path;
           onClose();
           navigate(targetPath);
         }
@@ -164,13 +161,13 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     navigate(path);
   };
 
-  const totalCount = matchedCategories.length + matchedCountries.length + matchedTools.length;
+  const totalCount = matchedCategories.length + matchedGuides.length + matchedTools.length;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search RajClimateBox tools, categories, and countries"
+      aria-label="Search RajClimateBox tools, categories, and guides"
       className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-12 sm:pt-20 bg-[#040720]/78 backdrop-blur-sm"
       onClick={onClose}
     >
@@ -178,7 +175,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#0D164E] border border-[#CBD5E1] dark:border-[#38BDF8]/35 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Search Input */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#CBD5E1] dark:border-[#38BDF8]/20">
           <Search className="w-5 h-5 text-[#2563EB] dark:text-[#00E5FF] shrink-0" aria-hidden="true" />
           <input
@@ -186,8 +182,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${TOOLS_CATALOG.length} tools, ${DISPLAY_CATEGORIES.length} categories, or 10 countries...`}
-            aria-label="Search weather tools, climate tools or categories"
+            placeholder={`Search ${TOOLS_CATALOG.length} tools, ${DISPLAY_CATEGORIES.length} categories, or ${CLIMATE_GUIDES.length} guides...`}
+            aria-label="Search weather tools, climate tools, categories, or guides"
             className="flex-1 bg-transparent text-sm text-[#0F172A] dark:text-[#F8FAFF] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none"
           />
           {query && (
@@ -212,7 +208,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           </button>
         </div>
 
-        {/* Suggested */}
         {!query.trim() && (
           <div className="px-4 py-3 border-b border-[#CBD5E1]/70 dark:border-[#38BDF8]/15 flex flex-wrap items-center gap-2 bg-[#F8FAFC] dark:bg-[#080E3B]/60">
             <span className="text-[11px] font-bold text-[#64748B] dark:text-[#00E5FF]">Popular:</span>
@@ -229,7 +224,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           </div>
         )}
 
-        {/* Results */}
         <div className="max-h-[58vh] overflow-y-auto p-3 space-y-3">
           {query.trim() && totalCount === 0 ? (
             <div className="p-8 text-center space-y-2">
@@ -237,7 +231,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 No results found for “{query}”
               </p>
               <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
-                Try Live Weather, AQI, 15-Day Forecast, Temperature, Carbon, Solar, or a country name.
+                Try Live Weather, AQI, 15-Day Forecast, Temperature, Carbon, Solar, or Dew Point.
               </p>
             </div>
           ) : (
@@ -283,31 +277,33 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 </div>
               )}
 
-              {matchedCountries.length > 0 && (
+              {matchedGuides.length > 0 && (
                 <div>
                   <p className="px-2.5 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#00E5FF]">
-                    Countries ({matchedCountries.length})
+                    Guides ({matchedGuides.length})
                   </p>
                   <ul className="space-y-1">
-                    {matchedCountries.map((country, idx) => {
+                    {matchedGuides.map((guide, idx) => {
                       const gIdx = matchedCategories.length + idx;
                       const active = activeIndex === gIdx;
                       return (
-                        <li key={country.slug}>
+                        <li key={guide.slug}>
                           <button
                             type="button"
                             onMouseEnter={() => setActiveIndex(gIdx)}
-                            onClick={() => handleSelect(country.path)}
+                            onClick={() => handleSelect(guide.path)}
                             className={`w-full px-3 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                               active ? 'bg-[#EEF2FF] dark:bg-[#2563EB]/30' : 'hover:bg-[#F8FAFC] dark:hover:bg-white/5'
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
-                              <span className="text-xl leading-none shrink-0" aria-hidden="true">{country.flag}</span>
+                              <span className="w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-br from-[#22D3EE] to-[#0284C7] text-white shrink-0">
+                                <BookOpen className="w-4 h-4" />
+                              </span>
                               <div className="min-w-0">
-                                <p className="text-sm font-bold text-[#0F172A] dark:text-white truncate">{country.name} Weather &amp; Climate Tools</p>
+                                <p className="text-sm font-bold text-[#0F172A] dark:text-white truncate">{guide.title}</p>
                                 <p className="text-xs text-[#64748B] dark:text-[#CBD5E1]/80 truncate">
-                                  {country.unitSystem} · {country.temperatureUnit} · {country.currencyCode}
+                                  {guide.group} · {guide.readingTime}
                                 </p>
                               </div>
                             </div>
@@ -326,7 +322,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 </p>
                 <ul className="space-y-1">
                   {matchedTools.map((tool, tIdx) => {
-                    const globalIdx = matchedCategories.length + matchedCountries.length + tIdx;
+                    const globalIdx = matchedCategories.length + matchedGuides.length + tIdx;
                     const active = activeIndex === globalIdx;
                     return (
                       <li key={tool.slug}>
@@ -358,7 +354,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           )}
         </div>
 
-        {/* Footer */}
         <div className="px-4 py-2.5 border-t border-[#CBD5E1]/70 dark:border-[#38BDF8]/15 bg-[#F8FAFC] dark:bg-[#080E3B]/70 flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B] dark:text-[#94A3B8]">
           <span>↑↓ Navigate · Enter Open · ESC Close</span>
           <button

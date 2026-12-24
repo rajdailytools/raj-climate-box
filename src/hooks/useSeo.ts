@@ -9,7 +9,7 @@ export interface SeoConfig {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const DOMAIN = 'https://rajclimatebox.online';
+const DOMAIN = 'https://www.rajclimatebox.online';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;

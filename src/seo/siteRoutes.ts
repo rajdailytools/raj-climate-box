@@ -1,8 +1,8 @@
 import { TOOLS_CATALOG, ToolCategoryId } from '../tools/toolsCatalog';
-import { COUNTRIES_CATALOG } from '../data/countries';
+import { CLIMATE_GUIDES } from '../data/guides';
 import { DISPLAY_CATEGORIES } from '../data/displayCategories';
 
-export const SITE_ORIGIN = 'https://rajclimatebox.online';
+export const SITE_ORIGIN = 'https://www.rajclimatebox.online';
 
 export interface CategoryPageDefinition {
   id: ToolCategoryId;
@@ -66,7 +66,7 @@ export const CATEGORY_PAGES: CategoryPageDefinition[] = [
     intro:
       'Quantify household kilowatt-hour consumption, utility costs in any currency, renewable electricity share, thermal/electrical efficiency, rooftop solar savings, and LED lighting upgrades with transparent engineering formulas.',
     highlights: [
-      'Flexible tariff and currency inputs suitable for users across 10+ countries.',
+      'Flexible tariff and currency inputs suitable for international households and businesses.',
       'Clear kWh, watt-hour, power-factor, and efficiency ratio equations.',
       'Solar irradiance and photovoltaic output modeling with honest loss factors.',
     ],
@@ -124,14 +124,14 @@ export interface SitemapUrlEntry {
   lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
   priority: string;
-  section: 'core' | 'category' | 'country' | 'tool' | 'trust';
+  section: 'core' | 'category' | 'guide' | 'tool' | 'trust';
   title: string;
 }
 
-const DEFAULT_LASTMOD = '2026-12-21';
+const DEFAULT_LASTMOD = '2026-12-24';
 
-// Single source of truth for EVERY public indexable URL on RajClimateBox.online.
-// Tools-only platform: explicitly excludes removed /guides routes, 404s, drafts,
+// Single source of truth for EVERY public indexable URL on RajClimateBox (www.rajclimatebox.online).
+// Explicitly excludes /saved (noindex), removed /countries & /country/ routes, 404s, drafts,
 // search query URLs, private/admin/internal API paths, and duplicate URLs.
 export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
   const rawEntries: SitemapUrlEntry[] = [
@@ -173,13 +173,13 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: 'All 15 Weather, Climate & AQI Categories',
     },
     {
-      path: '/countries',
-      loc: `${SITE_ORIGIN}/countries`,
+      path: '/guides',
+      loc: `${SITE_ORIGIN}/guides`,
       lastmod: DEFAULT_LASTMOD,
       changefreq: 'weekly',
-      priority: '0.8',
+      priority: '0.9',
       section: 'core',
-      title: 'Explore Weather Tools Across 10 Countries',
+      title: `Educational Climate & Weather Guides (${CLIMATE_GUIDES.length})`,
     },
     {
       path: '/sitemap',
@@ -202,18 +202,18 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: cat.name,
     })),
 
-    // Public international country pages (10 countries)
-    ...COUNTRIES_CATALOG.map((country) => ({
-      path: country.path,
-      loc: `${SITE_ORIGIN}${country.path}`,
-      lastmod: DEFAULT_LASTMOD,
-      changefreq: 'weekly' as const,
+    // Public educational guides (25 guides)
+    ...CLIMATE_GUIDES.map((guide) => ({
+      path: guide.path,
+      loc: `${SITE_ORIGIN}${guide.path}`,
+      lastmod: guide.updatedAt || DEFAULT_LASTMOD,
+      changefreq: 'monthly' as const,
       priority: '0.8',
-      section: 'country' as const,
-      title: `${country.name} Climate & Environmental Tools`,
+      section: 'guide' as const,
+      title: guide.title,
     })),
 
-    // All published interactive tools (49 tools)
+    // All published interactive tools
     ...TOOLS_CATALOG.map((tool) => ({
       path: tool.path,
       loc: `${SITE_ORIGIN}${tool.path}`,
@@ -224,15 +224,24 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
       title: tool.name,
     })),
 
-    // Trust & legal pages
+    // Trust, founder & legal pages
     {
       path: '/about',
       loc: `${SITE_ORIGIN}/about`,
       lastmod: DEFAULT_LASTMOD,
       changefreq: 'monthly',
-      priority: '0.6',
+      priority: '0.7',
       section: 'trust',
       title: 'About Us',
+    },
+    {
+      path: '/about-founder',
+      loc: `${SITE_ORIGIN}/about-founder`,
+      lastmod: DEFAULT_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.8',
+      section: 'trust',
+      title: 'About Founder – Raj Singh Sengar',
     },
     {
       path: '/contact',
@@ -274,7 +283,7 @@ export function getIndexableSitemapEntries(): SitemapUrlEntry[] {
 
   // Deduplicate by canonical loc and filter out any accidental internal/invalid paths
   const seen = new Set<string>();
-  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404', '/guides', '/saved'];
+  const blockedPrefixes = ['/admin', '/login', '/api', '/preview', '/draft', '/404', '/saved', '/countries', '/country/'];
 
   return rawEntries.filter((entry) => {
     if (!entry.loc.startsWith(`${SITE_ORIGIN}/`)) return false;

@@ -3,17 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Bell,
+  BookOpen,
   CalendarDays,
   CheckCircle2,
   CloudSun,
-  Globe2,
   Layers,
   Leaf,
   Search,
   SlidersHorizontal,
   Star,
   TrendingUp,
-  Users,
   Wind,
   X,
   Zap,
@@ -21,8 +20,9 @@ import {
 import { SITE_MEDIA } from '../assets/media';
 import { TOOLS_CATALOG, type ToolDefinition } from '../tools/toolsCatalog';
 import { DISPLAY_CATEGORIES, getToolsForDisplayCategory } from '../data/displayCategories';
-import { COUNTRIES_CATALOG } from '../data/countries';
+import { CLIMATE_GUIDES } from '../data/guides';
 import { CategoryCarousel } from '../components/CategoryCarousel';
+import { NetworkSection } from '../components/NetworkSection';
 import { ResilientImage } from '../components/ResilientImage';
 import { ToolIcon } from '../components/ToolIcon';
 import { useSeo } from '../hooks/useSeo';
@@ -50,23 +50,22 @@ export function HomePage() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedType, setSelectedType] = useState<string>('all');
-  const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [selectedSort, setSelectedSort] = useState<'relevance' | 'az'>('relevance');
 
   useSeo({
     title: 'RajClimateBox — Weather, Climate, Air Quality & Environment Tools',
-    description: `Explore ${TOOLS_CATALOG.length} free browser-based weather, 7–15 day forecast, air quality (AQI), weather alert, temperature, solar, water, and climate tools across 15 categories and 10 countries.`,
+    description: `Explore ${TOOLS_CATALOG.length} free browser-based weather, 7–15 day forecast, air quality (AQI), weather alert, temperature, solar, water, and climate tools plus ${CLIMATE_GUIDES.length} educational climate guides.`,
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'RajClimateBox',
-      url: 'https://rajclimatebox.online/',
+      url: 'https://www.rajclimatebox.online/',
       description: 'Weather. Climate. Air Quality. Environment Tools. Part of RajToolBox Network.',
       founder: { '@type': 'Person', name: 'Raj Singh Sengar' },
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://rajclimatebox.online/all-tools?q={search_term_string}',
+        target: 'https://www.rajclimatebox.online/all-tools?q={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },
@@ -75,7 +74,6 @@ export function HomePage() {
   const activeFiltersCount =
     (selectedCategory !== 'all' ? 1 : 0) +
     (selectedType !== 'all' ? 1 : 0) +
-    (selectedCountry !== 'all' ? 1 : 0) +
     (selectedSort !== 'relevance' ? 1 : 0);
 
   const filteredTools = useMemo(() => {
@@ -94,17 +92,6 @@ export function HomePage() {
       });
     }
 
-    if (selectedCountry !== 'all') {
-      const country = COUNTRIES_CATALOG.find((c) => c.slug === selectedCountry);
-      if (country) {
-        list = list.filter(
-          (t) =>
-            country.recommendedToolSlugs.includes(t.slug) ||
-            (t.countryTags && t.countryTags.includes(selectedCountry))
-        );
-      }
-    }
-
     if (q) {
       list = list.filter(
         (t) =>
@@ -121,12 +108,14 @@ export function HomePage() {
     }
 
     return list;
-  }, [query, selectedCategory, selectedType, selectedCountry, selectedSort]);
+  }, [query, selectedCategory, selectedType, selectedSort]);
 
   const featuredTools = FEATURED_SLUGS.map((item) => ({
     ...item,
     tool: TOOLS_CATALOG.find((t) => t.slug === item.slug),
   })).filter((item): item is { slug: string; label: string; accent: string; tool: ToolDefinition } => Boolean(item.tool));
+
+  const previewGuides = CLIMATE_GUIDES.slice(0, 4);
 
   const showInlineResults = query.trim().length > 0 || activeFiltersCount > 0;
 
@@ -134,7 +123,6 @@ export function HomePage() {
     setQuery('');
     setSelectedCategory('all');
     setSelectedType('all');
-    setSelectedCountry('all');
     setSelectedSort('relevance');
   };
 
@@ -318,9 +306,9 @@ export function HomePage() {
 
         {/* Collapsible Filter Panel */}
         {filterOpen && (
-          <div className="rounded-3xl p-4 sm:p-5 bg-white/95 dark:bg-[#101B5C]/90 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="rounded-3xl p-4 sm:p-5 bg-white/95 dark:bg-[#101B5C]/90 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl grid grid-cols-1 sm:grid-cols-3 gap-3">
             <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
-              <span>Category (15)</span>
+              <span>Category ({DISPLAY_CATEGORIES.length})</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
@@ -345,20 +333,6 @@ export function HomePage() {
                 <option value="archive">Historical Dataset</option>
                 <option value="formula">Exact Formula / Converter</option>
                 <option value="estimate">Environmental Estimator</option>
-              </select>
-            </label>
-
-            <label className="space-y-1 text-xs font-bold text-[#334155] dark:text-[#CBD5E1]">
-              <span>Country Hub</span>
-              <select
-                value={selectedCountry}
-                onChange={(e) => setSelectedCountry(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-sm text-[#0F172A] dark:text-white"
-              >
-                <option value="all">Global (All 10)</option>
-                {COUNTRIES_CATALOG.map((c) => (
-                  <option key={c.slug} value={c.slug}>{c.flag} {c.name}</option>
-                ))}
               </select>
             </label>
 
@@ -394,12 +368,6 @@ export function HomePage() {
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-300">
                     {selectedType}
                     <button type="button" onClick={() => setSelectedType('all')} className="cursor-pointer"><X className="w-3 h-3" /></button>
-                  </span>
-                )}
-                {selectedCountry !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-                    {COUNTRIES_CATALOG.find((c) => c.slug === selectedCountry)?.shortName}
-                    <button type="button" onClick={() => setSelectedCountry('all')} className="cursor-pointer"><X className="w-3 h-3" /></button>
                   </span>
                 )}
               </div>
@@ -478,43 +446,52 @@ export function HomePage() {
         <CategoryCarousel />
       </section>
 
-      {/* 5. EXPLORE WEATHER TOOLS BY COUNTRY (10 FLAGS) */}
-      <section aria-labelledby="countries-heading" className="space-y-4">
+      {/* 5. EDUCATIONAL CLIMATE GUIDES PREVIEW */}
+      <section aria-labelledby="guides-heading" className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#38BDF8] to-[#8B5CF6] text-white flex items-center justify-center shadow shrink-0">
-              <Globe2 className="w-4 h-4" />
+              <BookOpen className="w-4 h-4" />
             </span>
             <h2
-              id="countries-heading"
+              id="guides-heading"
               className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFF] truncate"
             >
-              Explore Weather Tools by Country
+              Educational Climate &amp; Weather Guides
             </h2>
           </div>
 
           <Link
-            to="/countries"
+            to="/guides"
             className="shrink-0 inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#2563EB] border border-[#00E5FF]/40 shadow hover:brightness-110 transition"
           >
-            <span>View All</span>
+            <span>All {CLIMATE_GUIDES.length} Guides</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-5 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-          {COUNTRIES_CATALOG.map((country) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {previewGuides.map((guide) => (
             <Link
-              key={country.slug}
-              to={country.path}
-              className="group flex flex-col items-center justify-center gap-1.5 p-2.5 sm:p-3 rounded-2xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 hover:border-[#2563EB] dark:hover:border-[#00E5FF] shadow-md hover:-translate-y-0.5 transition-all"
+              key={guide.slug}
+              to={`/guides/${guide.slug}`}
+              className="group flex flex-col justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-white/92 dark:bg-[#101B5C]/78 border border-[#CBD5E1] dark:border-[#38BDF8]/25 hover:border-[#2563EB] dark:hover:border-[#00E5FF] shadow-md hover:-translate-y-0.5 transition-all"
             >
-              <span className="text-2xl sm:text-3xl leading-none group-hover:scale-110 transition-transform" aria-hidden="true">
-                {country.flag}
-              </span>
-              <span className="text-[10.5px] sm:text-xs font-bold text-[#0F172A] dark:text-[#F1F5F9] truncate max-w-full">
-                {country.shortName}
-              </span>
+              <div className="space-y-2">
+                <span className="inline-block text-[10.5px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#00E5FF]">
+                  {guide.group}
+                </span>
+                <h3 className="font-display text-sm sm:text-[15px] font-extrabold text-[#0F172A] dark:text-white leading-snug group-hover:text-[#2563EB] dark:group-hover:text-[#FACC15] transition-colors">
+                  {guide.title}
+                </h3>
+                <p className="text-xs text-[#475569] dark:text-[#CBD5E1]/90 leading-relaxed line-clamp-2">
+                  {guide.summary}
+                </p>
+              </div>
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#2563EB] dark:text-[#00E5FF]">
+                <span>Read Guide</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </div>
             </Link>
           ))}
         </div>
@@ -613,17 +590,17 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0">
-            <Users className="w-5 h-5" />
+        <Link to="/guides" className="flex items-center gap-3 group">
+          <span className="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <BookOpen className="w-5 h-5" />
           </span>
           <div className="leading-tight min-w-0">
-            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white">
-              10 Country Hubs
+            <p className="font-display text-sm font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#2563EB] dark:group-hover:text-[#00E5FF]">
+              {CLIMATE_GUIDES.length} Climate Guides
             </p>
-            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Students, travelers &amp; teams</p>
+            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Clear science references</p>
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* 8. FEATURED CLIMATE TOOLS ROW */}
@@ -672,6 +649,9 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* 9. EXPLORE THE RAJTOOLBOX NETWORK (ALL 26 WEBSITES) */}
+      <NetworkSection compactHeading />
     </div>
   );
 }

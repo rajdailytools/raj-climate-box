@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { TOOLS_CATALOG, type ToolDefinition } from '../tools/toolsCatalog';
 import { DISPLAY_CATEGORIES, getToolsForDisplayCategory } from '../data/displayCategories';
-import { COUNTRIES_CATALOG } from '../data/countries';
 import { ToolOrbCard } from '../components/ToolOrbCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { buildBreadcrumbJsonLd, useSeo } from '../hooks/useSeo';
@@ -16,7 +15,6 @@ export function AllToolsPage() {
   const [query, setQuery] = useState(initialQuery);
   const [categorySlug, setCategorySlug] = useState(initialCat);
   const [toolType, setToolType] = useState('all');
-  const [countrySlug, setCountrySlug] = useState('all');
   const [sortBy, setSortBy] = useState<'relevance' | 'az'>('relevance');
 
   useSeo({
@@ -42,17 +40,6 @@ export function AllToolsPage() {
       });
     }
 
-    if (countrySlug !== 'all') {
-      const c = COUNTRIES_CATALOG.find((item) => item.slug === countrySlug);
-      if (c) {
-        list = list.filter(
-          (t) =>
-            c.recommendedToolSlugs.includes(t.slug) ||
-            (t.countryTags && t.countryTags.includes(countrySlug))
-        );
-      }
-    }
-
     const q = query.trim().toLowerCase();
     if (q) {
       list = list.filter(
@@ -70,13 +57,12 @@ export function AllToolsPage() {
     }
 
     return list;
-  }, [query, categorySlug, toolType, countrySlug, sortBy]);
+  }, [query, categorySlug, toolType, sortBy]);
 
   const clearAll = () => {
     setQuery('');
     setCategorySlug('all');
     setToolType('all');
-    setCountrySlug('all');
     setSortBy('relevance');
     setSearchParams({});
   };
@@ -85,7 +71,6 @@ export function AllToolsPage() {
     query.trim().length > 0 ||
     categorySlug !== 'all' ||
     toolType !== 'all' ||
-    countrySlug !== 'all' ||
     sortBy !== 'relevance';
 
   return (
@@ -100,11 +85,11 @@ export function AllToolsPage() {
           Complete Climate &amp; Weather <span className="text-[#2563EB] dark:text-[#00E5FF]">Toolkit</span>
         </h1>
         <p className="text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]">
-          Filter across 15 specialized categories, live APIs, historical archives, exact formulas, and 10 international hubs.
+          Filter across all 15 existing categories, live weather APIs, historical climate datasets, exact formulas, and environmental estimators.
         </p>
       </div>
 
-      {/* Search & Multi-Filter Control Panel */}
+      {/* Search & Filter Panel */}
       <div className="rounded-3xl p-4 sm:p-5 bg-white/92 dark:bg-[#101B5C]/80 backdrop-blur-md border border-[#CBD5E1] dark:border-[#38BDF8]/30 shadow-xl space-y-4">
         <div className="flex items-center gap-3 px-4 py-3 rounded-full bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30">
           <Search className="w-5 h-5 text-[#2563EB] dark:text-[#00E5FF] shrink-0" />
@@ -123,7 +108,7 @@ export function AllToolsPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <select
             value={categorySlug}
             onChange={(e) => setCategorySlug(e.target.value)}
@@ -147,18 +132,6 @@ export function AllToolsPage() {
             <option value="archive">Historical Dataset</option>
             <option value="formula">Exact Formula / Converter</option>
             <option value="estimate">Environmental Estimator</option>
-          </select>
-
-          <select
-            value={countrySlug}
-            onChange={(e) => setCountrySlug(e.target.value)}
-            aria-label="Filter by country"
-            className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#F8FAFC] dark:bg-[#080E3B] border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-white"
-          >
-            <option value="all">Global (All 10 Countries)</option>
-            {COUNTRIES_CATALOG.map((c) => (
-              <option key={c.slug} value={c.slug}>{c.flag} {c.name}</option>
-            ))}
           </select>
 
           <select

@@ -3,19 +3,20 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Bell,
   Bookmark,
-  CalendarDays,
+  BookOpen,
   CloudSun,
-  Globe2,
   Heart,
+  Home,
+  Info,
   LayoutGrid,
-  Leaf,
-  MapPin,
+  Mail,
   Menu,
   Moon,
   Search,
   ShieldAlert,
   Sun,
   TrendingUp,
+  UserCircle2,
   Wrench,
   X,
 } from 'lucide-react';
@@ -23,23 +24,22 @@ import { BrandLogo } from './BrandLogo';
 import { SearchModal } from './SearchModal';
 import { useTheme } from '../hooks/useTheme';
 import { useSavedTools } from '../hooks/useSavedTools';
-import { COUNTRIES_CATALOG } from '../data/countries';
 import { DISPLAY_CATEGORIES, getDisplayCategoryCount } from '../data/displayCategories';
+import { CLIMATE_GUIDES } from '../data/guides';
 import { TOOLS_CATALOG } from '../tools/toolsCatalog';
 
-const QUICK_NAV = [
-  { to: '/tools/live-weather', label: 'Live Weather', icon: CloudSun, accent: 'from-[#38BDF8] to-[#2563EB]' },
-  { to: '/tools/15-day-weather-forecast', label: 'Forecast', icon: CalendarDays, accent: 'from-[#A78BFA] to-[#7C3AED]' },
-  { to: '/all-tools', label: 'Climate Tools', icon: Leaf, accent: 'from-[#4ADE80] to-[#16A34A]' },
-  { to: '/tools/air-quality-index-checker', label: 'Air Quality', icon: WindIcon, accent: 'from-[#22D3EE] to-[#0284C7]' },
-  { to: '/tools/climate-data-analyzer', label: 'Climate Data', icon: TrendingUp, accent: 'from-[#60A5FA] to-[#4F46E5]' },
-  { to: '/category/maps-location-tools', label: 'Maps', icon: MapPin, accent: 'from-[#FB7185] to-[#E11D48]' },
-  { to: '/categories', label: 'More Tools', icon: LayoutGrid, accent: 'from-[#C084FC] to-[#7C3AED]' },
+/**
+ * Main navigation bar matching the exact required items without duplicates:
+ * 1. Home, 2. Tools, 3. Categories, 4. Guides, 5. About, 6. Saved Tools
+ */
+const PRIMARY_NAV = [
+  { to: '/', label: 'Home', icon: Home, accent: 'from-[#38BDF8] to-[#2563EB]', match: (p: string) => p === '/' },
+  { to: '/all-tools', label: 'Tools', icon: Wrench, accent: 'from-[#4ADE80] to-[#16A34A]', match: (p: string) => p === '/all-tools' || p.startsWith('/tools/') },
+  { to: '/categories', label: 'Categories', icon: LayoutGrid, accent: 'from-[#C084FC] to-[#7C3AED]', match: (p: string) => p === '/categories' || p.startsWith('/category/') },
+  { to: '/guides', label: 'Guides', icon: BookOpen, accent: 'from-[#22D3EE] to-[#0284C7]', match: (p: string) => p === '/guides' || p.startsWith('/guides/') },
+  { to: '/about', label: 'About', icon: Info, accent: 'from-[#60A5FA] to-[#4F46E5]', match: (p: string) => p === '/about' || p === '/about-founder' },
+  { to: '/saved', label: 'Saved Tools', icon: Bookmark, accent: 'from-[#FB7185] to-[#E11D48]', match: (p: string) => p === '/saved' },
 ];
-
-function WindIcon({ className }: { className?: string }) {
-  return <Leaf className={className} />;
-}
 
 export function Header() {
   const { pathname } = useLocation();
@@ -116,7 +116,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search weather and climate tools"
+              aria-label="Search weather tools, climate tools, and guides"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#F1F5F9] dark:bg-[#101B5C]/90 border border-[#CBD5E1] dark:border-[#38BDF8]/30 text-[#0F172A] dark:text-[#F8FAFF] hover:border-[#2563EB] dark:hover:border-[#00E5FF] transition-all cursor-pointer"
             >
               <Search className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
@@ -193,20 +193,21 @@ export function Header() {
           </div>
         </div>
 
-        {/* Top Quick Navigation Bar (Horizontally Scrollable & Touch-Swipeable) */}
+        {/* Main Navigation Bar (Home, Tools, Categories, Guides, About, Saved Tools) */}
         <div className="border-t border-[#CBD5E1]/60 dark:border-[#38BDF8]/18 bg-[#F8FAFC]/80 dark:bg-[#0B144A]/70">
           <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2">
             <nav
-              aria-label="Quick navigation bar"
+              aria-label="Main navigation"
               className="flex items-center lg:justify-center gap-2 overflow-x-auto no-scrollbar snap-x"
             >
-              {QUICK_NAV.map((item) => {
+              {PRIMARY_NAV.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.to;
+                const active = item.match(pathname);
                 return (
                   <Link
                     key={item.to}
                     to={item.to}
+                    aria-current={active ? 'page' : undefined}
                     className={`snap-start shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all whitespace-nowrap ${
                       active
                         ? 'text-white bg-gradient-to-r from-[#2563EB] to-[#8B5CF6] border-[#00E5FF]/70 shadow-[0_0_16px_rgba(0,229,255,0.4)]'
@@ -214,7 +215,7 @@ export function Header() {
                     }`}
                   >
                     <span className={`w-5 h-5 rounded-full bg-gradient-to-br ${item.accent} flex items-center justify-center text-white shrink-0`}>
-                      <Icon className="w-3 h-3" />
+                      <Icon className="w-3 h-3" aria-hidden="true" />
                     </span>
                     <span>{item.label}</span>
                   </Link>
@@ -225,7 +226,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Slide-out Navigation Drawer */}
+      {/* Slide-out Mobile & Desktop Navigation Drawer */}
       {drawerOpen && (
         <div
           className="fixed inset-0 z-50 flex"
@@ -254,16 +255,19 @@ export function Header() {
               {/* Primary Links */}
               <div className="space-y-1">
                 <p className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#00E5FF]">
-                  Explore
+                  Navigation
                 </p>
                 {[
-                  { to: '/', label: 'Home', icon: CloudSun },
-                  { to: '/all-tools', label: `All ${TOOLS_CATALOG.length} Tools`, icon: Wrench },
-                  { to: '/categories', label: 'All 15 Categories', icon: LayoutGrid },
-                  { to: '/countries', label: '10 Countries', icon: Globe2 },
+                  { to: '/', label: 'Home', icon: Home },
+                  { to: '/all-tools', label: `Tools (${TOOLS_CATALOG.length})`, icon: Wrench },
+                  { to: '/categories', label: `Categories (${DISPLAY_CATEGORIES.length})`, icon: LayoutGrid },
+                  { to: '/guides', label: `Guides (${CLIMATE_GUIDES.length})`, icon: BookOpen },
+                  { to: '/about', label: 'About', icon: Info },
+                  { to: '/about-founder', label: 'About Founder', icon: UserCircle2 },
                   { to: '/saved', label: `Saved Tools (${savedSlugs.length})`, icon: Bookmark },
-                  { to: '/tools/weather-alert-checker', label: 'Weather Alert Checker', icon: ShieldAlert },
+                  { to: '/contact', label: 'Contact', icon: Mail },
                   { to: '/climate-insights', label: 'Climate Data Observatory', icon: TrendingUp },
+                  { to: '/tools/live-weather', label: 'Live Weather Checker', icon: CloudSun },
                 ].map((link) => {
                   const Icon = link.icon;
                   return (
@@ -272,7 +276,7 @@ export function Header() {
                       to={link.to}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#EEF2FF] dark:hover:bg-[#101B5C] transition-colors"
                     >
-                      <Icon className="w-4 h-4 text-[#2563EB] dark:text-[#00E5FF]" />
+                      <Icon className="w-4 h-4 text-[#2563EB] dark:text-[#00E5FF]" aria-hidden="true" />
                       <span>{link.label}</span>
                     </Link>
                   );
@@ -300,32 +304,12 @@ export function Header() {
                 </div>
               </div>
 
-              {/* 10 Countries */}
-              <div>
-                <p className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#00E5FF]">
-                  Countries (10)
-                </p>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {COUNTRIES_CATALOG.map((c) => (
-                    <Link
-                      key={c.slug}
-                      to={c.path}
-                      className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#334155] dark:text-[#E2E8F0] bg-[#F8FAFC] dark:bg-[#101B5C]/70 border border-[#CBD5E1]/60 dark:border-[#38BDF8]/20 hover:border-[#2563EB] dark:hover:border-[#00E5FF]"
-                    >
-                      <span aria-hidden="true">{c.flag}</span>
-                      <span className="truncate">{c.shortName}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Info Links */}
+              {/* Legal Links */}
               <div className="pt-2 border-t border-[#CBD5E1]/70 dark:border-[#38BDF8]/20 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-[#475569] dark:text-[#CBD5E1]">
-                <Link to="/about" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">About</Link>
-                <Link to="/contact" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Contact</Link>
-                <Link to="/privacy-policy" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Privacy</Link>
+                <Link to="/privacy-policy" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Privacy Policy</Link>
                 <Link to="/terms-and-conditions" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Terms</Link>
                 <Link to="/disclaimer" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Disclaimer</Link>
+                <Link to="/sitemap" className="hover:text-[#2563EB] dark:hover:text-[#00E5FF]">Sitemap</Link>
               </div>
             </div>
           </aside>
